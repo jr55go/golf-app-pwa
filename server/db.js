@@ -1,0 +1,240 @@
+import fs from "node:fs";
+import path from "node:path";
+import { openSqlite } from "./sqlite.js";
+import { isoNow } from "./clock.js";
+
+const SCHEMA = `
+PRAGMA foreign_keys = ON;
+PRAGMA journal_mode = WAL;
+
+CREATE TABLE IF NOT EXISTS settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS items (
+  id INTEGER PRIMARY KEY,
+  title TEXT NOT NULL,
+  kind TEXT NOT NULL CHECK(kind IN ('check', 'practice')),
+  weekdays TEXT NOT NULL,
+  time_of_day TEXT,
+  deadline TEXT,
+  reward_cents INTEGER NOT NULL DEFAULT 0,
+  penalty_text TEXT,
+  practice_target_kind TEXT CHECK(practice_target_kind IN ('minutes', 'count')),
+  practice_target_value INTEGER,
+  practice_target_unit TEXT,
+  archived INTEGER NOT NULL DEFAULT 0,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS practice_areas (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  archived INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS drills (
+  id INTEGER PRIMARY KEY,
+  item_id INTEGER NOT NULL REFERENCES items(id) ON DELETE CASCADE,
+  area_id INTEGER REFERENCES practice_areas(id) ON DELETE SET NULL,
+  title TEXT NOT NULL,
+  score_enabled INTEGER NOT NULL DEFAULT 0,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  archived INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS completions (
+  item_id INTEGER NOT NULL REFERENCES items(id) ON DELETE CASCADE,
+  date TEXT NOT NULL,
+  completed_at TEXT NOT NULL,
+  note TEXT,
+  PRIMARY KEY (item_id, date)
+);
+
+CREATE TABLE IF NOT EXISTS practice_sessions (
+  id INTEGER PRIMARY KEY,
+  item_id INTEGER NOT NULL REFERENCES items(id) ON DELETE CASCADE,
+  area_id INTEGER REFERENCES practice_areas(id) ON DELETE SET NULL,
+  date TEXT NOT NULL,
+  started_at TEXT,
+  ended_at TEXT,
+  duration_seconds INTEGER NOT NULL DEFAULT 0,
+  count_value INTEGER NOT NULL DEFAULT 0,
+  note TEXT,
+  source TEXT NOT NULL CHECK(source IN ('timer', 'manual')),
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS drill_checks (
+  drill_id INTEGER NOT NULL REFERENCES drills(id) ON DELETE CASCADE,
+  date TEXT NOT NULL,
+  checked_at TEXT NOT NULL,
+  PRIMARY KEY (drill_id, date)
+);
+
+CREATE TABLE IF NOT EXISTS drill_scores (
+  id INTEGER PRIMARY KEY,
+  drill_id INTEGER NOT NULL REFERENCES drills(id) ON DELETE CASCADE,
+  date TEXT NOT NULL,
+  makes INTEGER NOT NULL,
+  attempts INTEGER NOT NULL,
+  note TEXT,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS timer (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  item_id INTEGER REFERENCES items(id) ON DELETE SET NULL,
+  area_id INTEGER REFERENCES practice_areas(id) ON DELETE SET NULL,
+  started_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS day_log (
+  date TEXT PRIMARY KEY,
+  kind TEXT NOT NULL CHECK(kind IN ('closed', 'rest')),
+  closed_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS penalties (
+  id INTEGER PRIMARY KEY,
+  item_id INTEGER,
+  item_title TEXT NOT NULL,
+  date TEXT NOT NULL,
+  text TEXT NOT NULL,
+  status TEXT NOT NULL CHECK(status IN ('owed', 'done', 'waived')),
+  created_at TEXT NOT NULL,
+  resolved_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS ledger (
+  id INTEGER PRIMARY KEY,
+  kind TEXT NOT NULL CHECK(kind IN ('earn', 'unearn', 'transfer', 'spend')),
+  amount_cents INTEGER NOT NULL CHECK(amount_cents >= 0),
+  item_id INTEGER,
+  date TEXT,
+  note TEXT,
+  reversed INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS active_earn
+  ON ledger(item_id, date)
+  WHERE kind = 'earn' AND reversed = 0;
+
+CREATE INDEX IF NOT EXISTS sessions_item_date ON practice_sessions(item_id, date);
+CREATE INDEX IF NOT EXISTS sessions_area_date ON practice_sessions(area_id, date);
+CREATE INDEX IF NOT EXISTS drill_scores_drill ON drill_scores(drill_id, date);
+CREATE INDEX IF NOT EXISTS penalties_status ON penalties(status);
+CREATE INDEX IF NOT EXISTS ledger_kind ON ledger(kind);
+`;
+
+const DEFAULTS = {
+  timezone: "America/Phoenix",
+  daily_penalty_cap: "2",
+  weekly_earning_cap_cents: "",
+  savings_goal_cents: "",
+  started_on: "",
+  onboarding_complete: "",
+  theme: "system",
+};
+
+export const DEFAULT_AREAS = [
+  "Putting",
+  "Short game",
+  "Wedges",
+  "Irons",
+  "Driver / woods",
+  "On-course",
+];
+
+export function openDatabase(dataDir) {
+  fs.mkdirSync(dataDir, { recursive: true });
+  const dbPath = path.join(dataDir, "keep.sqlite");
+  const db = openSqlite(dbPath);
+  db.pragma("foreign_keys = ON");
+  db.exec(SCHEMA);
+  db.prepare("INSERT OR IGNORE INTO timer (id, item_id, area_id, started_at) VALUES (1, NULL, NULL, NULL)").run();
+  const insertSetting = db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)");
+  for (const [key, value] of Object.entries(DEFAULTS)) {
+    insertSetting.run(key, value);
+  }
+  seedIfEmpty(db);
+  return db;
+}
+
+export async function backupDatabase(db, destPath) {
+  await db.backup(destPath);
+}
+
+function seedIfEmpty(db) {
+  const count = db.prepare("SELECT COUNT(*) AS n FROM items").get().n;
+  if (count > 0) return;
+
+  const areaInsert = db.prepare("INSERT INTO practice_areas (name, sort_order, archived) VALUES (?, ?, 0)");
+  const areaIds = {};
+  DEFAULT_AREAS.forEach((name, i) => {
+    const result = areaInsert.run(name, i + 1);
+    areaIds[name] = Number(result.lastInsertRowid);
+  });
+
+  const created = isoNow();
+  const insert = db.prepare(`
+    INSERT INTO items (
+      title, kind, weekdays, time_of_day, deadline, reward_cents, penalty_text,
+      practice_target_kind, practice_target_value, practice_target_unit,
+      archived, sort_order, created_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?, ?)
+  `);
+
+  const examples = [
+    ["Practice", "practice", "[0,1,2,3,4,5,6]", null, null, 200, "Run 1 mile", "minutes", 45, "minutes", 1],
+    ["Mobility and stretch", "check", "[0,1,2,3,4,5,6]", "07:30", null, 50, "15 bodyweight squats", null, null, null, 2],
+    ["Strength session", "check", "[1,3,5]", "17:30", null, 150, "Add 12 push-ups tomorrow", null, null, null, 3],
+    ["Easy walk", "check", "[0,1,2,3,4,5,6]", null, "20:00", 50, "10 minute easy jog", null, null, null, 4],
+    ["Plan tomorrow", "check", "[0,1,2,3,4]", "21:00", null, 50, "12 reverse lunges", null, null, null, 5],
+  ];
+
+  const ids = [];
+  for (const row of examples) {
+    const result = insert.run(...row, created);
+    ids.push(Number(result.lastInsertRowid));
+  }
+
+  const practiceId = ids[0];
+  const drill = db.prepare(`
+    INSERT INTO drills (item_id, area_id, title, score_enabled, sort_order, archived)
+    VALUES (?, ?, ?, ?, ?, 0)
+  `);
+  const drills = [
+    ["Gate drill", areaIds["Putting"], 1, 1],
+    ["3-6-9 ladder", areaIds["Putting"], 1, 2],
+    ["Up-and-down challenge", areaIds["Short game"], 1, 3],
+    ["Clock chips", areaIds["Short game"], 1, 4],
+    ["Wedge distance ladder", areaIds["Wedges"], 1, 5],
+    ["9-shot drill", areaIds["Irons"], 0, 6],
+    ["Fairway finder", areaIds["Driver / woods"], 1, 7],
+    ["Pre-shot routine", null, 0, 8],
+  ];
+  for (const [title, areaId, scored, order] of drills) {
+    drill.run(practiceId, areaId, title, scored, order);
+  }
+}
+
+export function getSetting(db, key) {
+  const row = db.prepare("SELECT value FROM settings WHERE key = ?").get(key);
+  return row ? row.value : "";
+}
+
+export function setSetting(db, key, value) {
+  db.prepare(
+    "INSERT INTO settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value"
+  ).run(key, String(value ?? ""));
+}
+
+export function allSettings(db) {
+  const rows = db.prepare("SELECT key, value FROM settings").all();
+  return Object.fromEntries(rows.map((r) => [r.key, r.value]));
+}

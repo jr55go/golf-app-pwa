@@ -1,0 +1,15 @@
+[Unit]
+Description=Keep accountability PWA
+After=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/keep-accountability/env
+WorkingDirectory=%h/src/keep
+ExecStart=/usr/bin/env node %h/src/keep/server/index.js
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
