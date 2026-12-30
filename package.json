@@ -1,0 +1,21 @@
+{
+  "name": "keep",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal accountability PWA: daily ticks, practice timer, penalties, and a reward ledger.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --watch server/index.js",
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js && KEEP_SQLITE=sql.js node --test test/core.test.js test/time.test.js test/sqlite.test.js && bash test/setup-scripts.test.sh",
+    "icons": "node scripts/generate-icons.js",
+    "update": "bash scripts/update.sh"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "sql.js": "^1.13.0"
+  }
+}

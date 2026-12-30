@@ -1,0 +1,21 @@
+name: keep-accountability
+
+services:
+  keep:
+    build: .
+    image: keep-accountability:local
+    container_name: keep-accountability
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${KEEP_HOST_PORT:?KEEP_HOST_PORT must be set}:18787"
+    volumes:
+      - keep-data:/data
+    environment:
+      DATA_DIR: /data
+      HOST: "0.0.0.0"
+      PORT: "18787"
+      TZ: America/Phoenix
+
+volumes:
+  keep-data:
+    name: keep-accountability-data
