@@ -99,7 +99,7 @@ app.post("/api/week", wrap(async (req) => {
   const week = saveWeekSettings(db, req.body || {});
   if (req.body?.skipThreshold != null) week.skipThreshold = saveSkipThreshold(db, req.body.skipThreshold);
   const date = todayDate(db);
-  applyDailyPlan(db, date);
+  applyDailyPlan(db, date, { rebuild: true });
   resetStream(db, date);
   if (supabaseConfigured()) await syncSupabase(db, "push").catch((err) => console.error("Supabase push failed", err.message));
   return week;

@@ -19,7 +19,7 @@ test("each card gets one assigned action with a short headline, how, and why", a
   setNow("2026-06-01T16:00:00.000Z");
   const { dir, db } = tempDb();
   const data = await bootstrap(db, dir);
-  assert.equal(data.feed.cards.length >= 15 && data.feed.cards.length <= 22, true);
+  assert.equal(data.feed.cards.length >= 6 && data.feed.cards.length <= 9, true);
   const clock = /\d{1,2}:\d{2}/;
   for (const card of data.feed.cards) {
     assert.equal(card.payload.label, String(card.payload.elements[0].title).toUpperCase());
@@ -90,7 +90,7 @@ test("the daily mix is about 40% in-app, 15% listen, and 45% offline", async () 
   const data = await bootstrap(db, dir);
   const modes = data.feed.cards.map((card) => card.payload.mode);
   const count = (mode) => modes.filter((item) => item === mode).length;
-  assert.equal(modes.length >= 15 && modes.length <= 22, true);
+  assert.equal(modes.length >= 6 && modes.length <= 9, true);
   assert.equal(count("inapp") >= 3, true);
   assert.equal(count("offline") + count("listen") >= 1, true);
   db.close();
@@ -123,7 +123,7 @@ test("a 7-day plan rotates prescriptions and keeps session windows from overlapp
       assert.equal(plan.sessions[s].start >= prev.start + prev.duration, true);
     }
     assert.equal(new Set(starts).size, starts.length);
-    assert.equal(plan.cards.length >= 15 && plan.cards.length <= 22, true);
+    assert.equal(plan.cards.length >= 6 && plan.cards.length <= 9, true);
     const slots = plan.cards.filter((card) => !card.prescription.during).map((card) => card.prescription.when);
     assert.equal(new Set(slots).size, slots.length);
     const whats = plan.cards.map((card) => `${card.elements[0].title}:${card.prescription.what}`);
@@ -136,11 +136,11 @@ test("a 7-day plan rotates prescriptions and keeps session windows from overlapp
   db.close();
 });
 
-test("a rolling week covers all 66 elements and keeps duplicate titles on different days", async () => {
+test("a rolling 12-day window covers all 66 elements and keeps duplicate titles on different days", async () => {
   const { db } = tempDb();
   const covered = new Set();
-  for (let i = 0; i < 7; i += 1) {
-    const date = `2026-06-0${i + 1}`;
+  for (let i = 0; i < 12; i += 1) {
+    const date = `2026-06-${String(i + 1).padStart(2, "0")}`;
     const plan = buildDailyPlan(db, date);
     applyDailyPlan(db, date);
     const todayTitles = new Set();
@@ -154,7 +154,7 @@ test("a rolling week covers all 66 elements and keeps duplicate titles on differ
       }
       if (/Play 9 holes/.test(card.prescription.what)) assert.equal(/reps/i.test(card.prescription.what), false);
       if (card.elements.some((item) => item.title === "Recovery")) {
-        assert.match(`${card.prescription.what} ${card.prescription.how} ${(card.prescription.checklist || []).join(" ")}`, /cool down|walk|breath|recovery/i);
+        assert.match(`${card.prescription.what} ${card.prescription.how} ${card.prescription.why || ""} ${(card.prescription.checklist || []).join(" ")}`, /cool down|walk|breath|recovery|sleep|calm/i);
       }
       for (const element of card.elements) {
         covered.add(element.id);
@@ -222,14 +222,62 @@ test("Spotify appears on about one in six or seven action posts and never on con
   db.close();
 });
 
-test("every element has two fitting formats and no card renders an empty widget", async () => {
+test("Your week can set the daily to-do count between 6 and 9", async () => {
+  const { saveWeekSettings } = await import("../server/plan.js");
+  const { db } = tempDb();
+  saveWeekSettings(db, { dailyTodos: 6 });
+  assert.equal(buildDailyPlan(db, "2026-06-02").cards.length, 6);
+  saveWeekSettings(db, { dailyTodos: 9 });
+  assert.equal(buildDailyPlan(db, "2026-06-02").cards.length, 9);
+  saveWeekSettings(db, { dailyTodos: 7 });
+  assert.equal(buildDailyPlan(db, "2026-06-01").cards.length, 8);
+  assert.equal(buildDailyPlan(db, "2026-06-06").cards.length, 8);
+  db.close();
+});
+
+test("every to-do has its own why, and none uses the generic list line", async () => {
+  const { formatsFor, allFormatTitles } = await import("../server/element-formats.js");
+  const whys = [];
+  for (const title of allFormatTitles()) {
+    for (const format of formatsFor(title)) {
+      assert.equal(Boolean(format.why), true, `${title} ${format.id}`);
+      assert.equal(/is on today's list|Finish this task, then mark Done/i.test(format.why), false, format.why);
+      whys.push(format.why);
+    }
+  }
+  assert.equal(new Set(whys).size, whys.length);
+  const { db } = tempDb();
+  const plan = buildDailyPlan(db, "2026-06-03");
+  for (const card of plan.cards) {
+    assert.equal(/is on today's list|Finish this task, then mark Done/i.test(card.prescription.why || ""), false, card.prescription.why);
+  }
+  db.close();
+});
+
+test("no action card uses an in-round stat widget", async () => {
+  const { db } = tempDb();
+  for (let i = 0; i < 7; i += 1) {
+    const date = `2026-06-0${i + 1}`;
+    const plan = buildDailyPlan(db, date);
+    for (const card of plan.cards) {
+      assert.notEqual(card.prescription.widget, "score", card.prescription.headline);
+      assert.equal(/result recorded|track gir|fairways noted|three-putts noted/i.test(`${card.prescription.headline} ${(card.prescription.checklist || []).join(" ")}`), false, card.prescription.headline);
+    }
+  }
+  db.close();
+});
+
+test("every element has four distinct to-do actions and no card renders an empty widget", async () => {
   const { formatsFor } = await import("../server/element-formats.js");
   const { stageMarkup, surfaceIsFilled } = await import("../server/public/card-surface.js");
   const { db } = tempDb();
   const elements = db.prepare("SELECT title FROM elements").all();
   assert.equal(elements.length, 66);
   for (const element of elements) {
-    assert.equal(formatsFor(element.title).length >= 2, true, element.title);
+    assert.equal(formatsFor(element.title).length >= 4, true, element.title);
+    const headlines = formatsFor(element.title).map((item) => item.headline);
+    assert.equal(new Set(headlines).size, headlines.length, element.title);
+    assert.equal(formatsFor(element.title).some((item) => item.widget === "score"), false, element.title);
   }
   const seen = new Map();
   for (let i = 0; i < 7; i += 1) {

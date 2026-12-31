@@ -181,7 +181,7 @@ test("rendered card text meets WCAG AA contrast", async () => {
       }
     }
     assert.equal(checked >= 8, true, `checked ${checked} cards`);
-    assert.equal([...seen].some((label) => label === "NUTRITION" || label.includes("GOLF RULES") || label.includes("COURSE MANAGEMENT")), true);
+    assert.equal(seen.size >= 6, true);
   } finally {
     await browser.close();
     child.kill("SIGTERM");

@@ -74,6 +74,7 @@ export const DEFAULT_WEEK = {
   playDays: ["sat"],
   mealPrepDay: "sun",
   tournamentDate: "",
+  dailyTodos: 7,
   setupComplete: false,
 };
 
@@ -99,6 +100,8 @@ export function weekSettings(db) {
 
 export function saveWeekSettings(db, body = {}) {
   const next = { ...weekSettings(db), ...body, setupComplete: true };
+  const todos = Number(next.dailyTodos);
+  next.dailyTodos = Number.isFinite(todos) ? Math.min(9, Math.max(6, Math.round(todos))) : 7;
   setSetting(db, "week_plan", JSON.stringify(next));
   return next;
 }
@@ -631,18 +634,37 @@ export function buildDailyPlan(db, date) {
   return buildAssignedPlan(db, date);
 }
 
-export function applyDailyPlan(db, date) {
+const PLAN_VERSION = 13;
+
+function cardPlanVersion(payload) {
+  try { return JSON.parse(payload).planVersion; } catch { return 0; }
+}
+
+export function dayPlanIsCurrent(db, date) {
+  const day = db.prepare("SELECT plan_version FROM feed_days WHERE date = ?").get(date);
+  if (!day || Number(day.plan_version) !== PLAN_VERSION) return false;
+  const active = db.prepare("SELECT payload FROM feed_cards WHERE date = ? AND status = 'active'").all(date);
+  if (active.length > 9) return false;
+  return active.every((row) => cardPlanVersion(row.payload) === PLAN_VERSION);
+}
+
+export function applyDailyPlan(db, date, { rebuild = false } = {}) {
+  db.prepare("INSERT OR IGNORE INTO feed_days (date, created_at, refresh_count) VALUES (?, ?, 0)").run(date, new Date().toISOString());
+  if (!rebuild && dayPlanIsCurrent(db, date)) {
+    const saved = db.prepare("SELECT payload FROM daily_plans WHERE date = ?").get(date);
+    if (saved) {
+      try { return JSON.parse(saved.payload); } catch { /* rebuild below */ }
+    }
+  }
   const plan = buildDailyPlan(db, date);
   db.prepare(`
     INSERT INTO daily_plans (date, payload, created_at) VALUES (?, ?, ?)
     ON CONFLICT(date) DO UPDATE SET payload = excluded.payload
   `).run(date, JSON.stringify(plan), new Date().toISOString());
 
-  db.prepare("INSERT OR IGNORE INTO feed_days (date, created_at, refresh_count) VALUES (?, ?, 0)").run(date, new Date().toISOString());
   const existing = db.prepare("SELECT id, status, payload FROM feed_cards WHERE date = ?").all(date);
-  const stale = existing.some((row) => {
-    try { return JSON.parse(row.payload).planVersion !== 8; } catch { return true; }
-  }) || existing.filter((row) => row.status === "active").length > 22;
+  const stale = rebuild || existing.some((row) => row.status === "active" && cardPlanVersion(row.payload) !== PLAN_VERSION)
+    || existing.filter((row) => row.status === "active").length > 9;
   if (stale && existing.length) {
     db.prepare("DELETE FROM feed_cards WHERE date = ? AND status = 'active'").run(date);
     try { db.prepare("DELETE FROM feed_stream WHERE date = ?").run(date); } catch { /* stream table may not exist yet */ }
@@ -682,6 +704,7 @@ export function applyDailyPlan(db, date) {
       if (!still) db.prepare("DELETE FROM feed_cards WHERE id = ? AND status = 'active'").run(row.id);
     }
   }
+  db.prepare("UPDATE feed_days SET plan_version = ? WHERE date = ?").run(PLAN_VERSION, date);
   return plan;
 }
 

@@ -7,7 +7,7 @@ import { getSetting } from "./db.js";
 import { dateInZone } from "./time.js";
 import { refreshContentCache } from "./curator.js";
 import { CENTRAL_GOAL } from "./harada.js";
-import { applyDailyPlan, swapCard, weekSettings } from "./plan.js";
+import { applyDailyPlan, dayPlanIsCurrent, swapCard, weekSettings } from "./plan.js";
 import { awardCompletion, gameView, weeklySummary } from "./game.js";
 import { clearLock, lockState, resetStream } from "./stream.js";
 import { spotifyStatus } from "./soloist.js";
@@ -106,10 +106,7 @@ export async function ensureTodayFeed(db, dataDir) {
     await buildFeedFromCache(db, date);
     kickCurator(dataDir);
   } else {
-    const sample = db.prepare("SELECT payload FROM feed_cards WHERE date = ? LIMIT 1").get(date);
-    const payload = sample ? JSON.parse(sample.payload) : {};
-    const count = db.prepare("SELECT COUNT(*) AS n FROM feed_cards WHERE date = ? AND status = 'active'").get(date).n;
-    if (payload.planVersion !== 8 || count > 22) applyDailyPlan(db, date);
+    if (!dayPlanIsCurrent(db, date)) applyDailyPlan(db, date);
   }
   return date;
 }
@@ -157,7 +154,6 @@ export function refreshFeed(db) {
   const day = db.prepare("SELECT * FROM feed_days WHERE date = ?").get(date);
   if (!day) throw httpError(409, "Today's feed is not ready yet.");
   const active = db.prepare("SELECT id FROM feed_cards WHERE date = ? AND status = 'active' ORDER BY position, id").all(date);
-  applyDailyPlan(db, date);
   resetStream(db, date);
   db.prepare("UPDATE feed_days SET refresh_count = refresh_count + 1 WHERE date = ?").run(date);
   return feedView(db);
