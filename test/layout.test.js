@@ -53,9 +53,9 @@ async function measure(page) {
       progress: box(post.querySelector(".todo-progress")),
       banner: box(post.querySelector(".skip-banner")),
       headline: box(post.querySelector(".prompt, .question, .action-title, .music-meta h2")),
-      widget: box(post.querySelector("textarea, .chips, .check-row, .plate-grid, .widget-ring, .music-art, .pacer, .timer, .gratitude, .fact-toggle")),
+      widget: box(post.querySelector("textarea, .chips, .check-row, .plate-grid, .widget-ring, .music-art, .pacer, .timer, .gratitude, .fact-toggle, .day-ring, .day-list")),
       why: box(post.querySelector(".todo-why")),
-      done: box(post.querySelector(".todo-done, .lock-done")),
+      done: box(post.querySelector(".todo-done, .lock-done, .day-complete-actions")),
       label: post.querySelector(".type-pill")?.textContent || "",
     };
   });
@@ -104,6 +104,11 @@ test("every card format stays clear of the header and itself in WebKit", async (
       { width: 375, height: 667 },
     ];
     for (const viewport of viewports) {
+      const reset = openDatabase(dir);
+      reset.prepare("UPDATE feed_cards SET status = 'active' WHERE date = '2026-06-01'").run();
+      reset.prepare("DELETE FROM goal_completions WHERE date = '2026-06-01'").run();
+      reset.prepare("DELETE FROM feed_stream WHERE date = '2026-06-01'").run();
+      reset.close();
       const page = await browser.newPage({ viewport });
       for (const format of FORMATS) {
         const store = openDatabase(dir);
@@ -170,7 +175,11 @@ test("every card format stays clear of the header and itself in WebKit", async (
       assertClear(await measure(page), `lock ${viewport.width}`);
       const unlock = openDatabase(dir);
       unlock.prepare("UPDATE feed_stream SET locked = 0 WHERE date = '2026-06-01'").run();
+      unlock.prepare("UPDATE feed_cards SET status = 'done' WHERE date = '2026-06-01'").run();
       unlock.close();
+      await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle" });
+      await page.waitForSelector("article.day-complete");
+      assertClear(await measure(page), `complete ${viewport.width}`);
       await page.close();
     }
   } finally {

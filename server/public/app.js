@@ -64,6 +64,8 @@ const state = {
   nextCursor: 0,
   blocked: false,
   locked: false,
+  browseFacts: false,
+  dayComplete: false,
   passed: {},
   activeIndex: 0,
   loadingPage: false,
@@ -411,10 +413,18 @@ async function loadPage(reset = false) {
   state.loadingPage = true;
   try {
     const cursor = reset ? 0 : state.nextCursor;
-    const page = await api(`/api/feed/page?cursor=${cursor}&limit=20`);
-    state.stream = reset ? page.cards : state.stream.concat(page.cards);
+    const browse = state.browseFacts ? "&browse=1" : "";
+    const page = await api(`/api/feed/page?cursor=${cursor}&limit=20${browse}`);
+    state.dayComplete = Boolean(page.dayComplete);
+    if (page.dayComplete && !state.browseFacts) {
+      state.stream = page.cards;
+    } else if (state.browseFacts && reset) {
+      state.stream = page.cards;
+    } else {
+      state.stream = reset ? page.cards : state.stream.concat(page.cards);
+    }
     state.nextCursor = page.nextCursor;
-    state.blocked = Boolean(page.blocked);
+    state.blocked = Boolean(page.blocked) && !state.browseFacts;
     state.locked = Boolean(page.locked);
     if (state.data?.feed) {
       state.data.feed.game = page.game;
@@ -510,6 +520,37 @@ function renderFeed() {
   }
   const keepTop = feedEl.scrollTop;
   feedEl.innerHTML = cards.map((card) => {
+    if (card.kind === "complete") {
+      const done = card.payload || {};
+      return `
+        <article class="post todo-post day-complete" data-complete-day="1" style="--pillar:#2f9e44">
+          <div class="todo-shell">
+            <header class="post-head">
+              <div class="todo-meta">
+                <span class="type-pill">TODAY</span>
+                <span class="todo-progress">${Number(done.done || 0)} of ${Number(done.total || 0)}</span>
+              </div>
+              <small>${escapeHtml(formatDay(done.date))}</small>
+            </header>
+            <div class="todo-body">
+              <div class="todo-card day-complete-card">
+                <div class="day-ring" aria-hidden="true">✓</div>
+                <h2 class="prompt">You're done for the day</h2>
+                <p class="todo-why">${Number(done.done || 0)} of ${Number(done.total || 0)} to-dos finished. ${Number(done.xpToday || 0)} XP today. Streak ${Number(done.streak || 0)} ${Number(done.streak || 0) === 1 ? "day" : "days"}. Level ${Number(done.level || 1)}, ${Number(done.combo || 1).toFixed(1)}× combo.</p>
+                <p class="note">${Number(done.covered || 0)} of ${Number(done.elementTotal || 66)} elements covered today. ${escapeHtml(done.resetLabel || "Tomorrow's list arrives at midnight.")}</p>
+                <div class="day-level" aria-hidden="true"><i style="width:${Math.round(((done.levelProgress || 0) / (done.levelXp || 120)) * 100)}%"></i></div>
+                <ul class="day-list">
+                  ${(done.items || []).map((item) => `<li><span>${escapeHtml(formatStamp(item.completedAt))}</span><strong>${escapeHtml(item.headline || item.goal)}</strong><button type="button" data-undo="${item.cardId}">Undo</button></li>`).join("")}
+                </ul>
+                <div class="day-complete-actions">
+                  <button type="button" data-browse-facts>Browse golf facts</button>
+                  <button type="button" data-view-history>View history</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>`;
+    }
     if (card.kind === "filler") {
       return `
         <article class="post todo-post" data-slot="${escapeHtml(card.slotId)}" data-filler="1" style="--pillar:#2f9e44">
@@ -523,7 +564,7 @@ function renderFeed() {
             <div class="todo-body">
               <div class="todo-card">
                 ${fillerStage(card)}
-                <p class="todo-why">${escapeHtml((card.fillerKind === "trivia" || card.fillerKind === "poll" || card.fillerKind === "rules") && !state.revealed[card.slotId] ? "Choose an answer." : (card.payload?.explain || card.payload?.body || ""))}</p>
+                <p class="todo-why">${escapeHtml((card.fillerKind === "trivia" || card.fillerKind === "poll" || card.fillerKind === "rules") && !state.revealed[card.slotId] ? "Choose an answer." : (card.payload?.explain && card.payload.explain !== card.payload.body ? card.payload.explain : ""))}</p>
               </div>
             </div>
           </div>
@@ -658,6 +699,13 @@ function elementLine(card) {
   const elements = card.payload?.elements || [];
   if (elements.length > 1) return elements.map((item) => item.title).join(" · ");
   return card.element?.pillar || "";
+}
+
+function formatDay(value) {
+  if (!value) return "";
+  const date = new Date(`${value}T12:00:00-07:00`);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("en-US", { timeZone: "America/Phoenix", weekday: "long", month: "long", day: "numeric" }).format(date);
 }
 
 function formatStamp(value) {
@@ -842,9 +890,10 @@ async function complete(cardId) {
     feedEl.classList.remove("locked");
     state.stream = [];
     state.nextCursor = 0;
+    state.browseFacts = false;
     await loadPage(true);
     renderFeed();
-    showConfetti();
+    if (!state.dayComplete) showConfetti();
     if (navigator.vibrate) navigator.vibrate(12);
   } finally {
     state.completing = false;
@@ -908,9 +957,43 @@ function tickTimers() {
   }
 }
 
-feedEl.addEventListener("click", (event) => {
+feedEl.addEventListener("click", async (event) => {
   const open = event.target.closest("[data-open]");
   const reflect = event.target.closest("[data-reflect]");
+  const browseFacts = event.target.closest("[data-browse-facts]");
+  if (browseFacts) {
+    state.browseFacts = true;
+    state.blocked = false;
+    state.nextCursor = 0;
+    await loadPage(true);
+    let guard = 0;
+    while (!state.stream.some((card) => card.kind === "filler") && guard < 8) {
+      const before = state.stream.length;
+      await loadPage(false);
+      guard += 1;
+      if (state.stream.length === before) break;
+    }
+    renderFeed();
+    const filler = feedEl.querySelector("article[data-filler]");
+    if (filler) feedEl.scrollTop = filler.offsetTop;
+    return;
+  }
+  const historyBtn = event.target.closest("[data-view-history]");
+  if (historyBtn) {
+    showHistory();
+    return;
+  }
+  const undo = event.target.closest("[data-undo]");
+  if (undo) {
+    await api(`/api/cards/${undo.dataset.undo}/undo`, { method: "POST", body: {} });
+    state.browseFacts = false;
+    state.data = await api("/api/bootstrap");
+    state.stream = [];
+    state.nextCursor = 0;
+    await loadPage(true);
+    renderFeed();
+    return;
+  }
   const done = event.target.closest("[data-complete]");
   const more = event.target.closest("[data-more]");
   const choice = event.target.closest("[data-choice]");
