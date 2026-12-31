@@ -226,13 +226,20 @@ function appendSlot(db, date) {
     }
   }
   if (!chosen) {
-    const minute = phoenixMinutes();
-    const ranked = actions
-      .map((card) => ({ card, score: actionScore(card, history, minute) }))
-      .sort((a, b) => b.score - a.score || a.card.id - b.card.id);
-    chosen = ranked.find((row) => !pillarViolates(history, row.card.pillar))?.card
-      || ranked.find((row) => history[history.length - 1]?.pillar !== row.card.pillar)?.card
-      || ranked[0].card;
+    const unseen = actions
+      .filter((card) => !history.some((row) => row.card_id === card.id))
+      .sort((a, b) => (Number(a.payload.startMin) || 0) - (Number(b.payload.startMin) || 0) || a.position - b.position);
+    if (unseen.length) {
+      chosen = unseen[0];
+    } else {
+      const minute = phoenixMinutes();
+      const ranked = actions
+        .map((card) => ({ card, score: actionScore(card, history, minute) }))
+        .sort((a, b) => b.score - a.score || a.card.id - b.card.id);
+      chosen = ranked.find((row) => !pillarViolates(history, row.card.pillar))?.card
+        || ranked.find((row) => history[history.length - 1]?.pillar !== row.card.pillar)?.card
+        || ranked[0].card;
+    }
     const skips = db.prepare("SELECT skips FROM card_skips WHERE date = ? AND card_id = ?").get(date, chosen.id);
     if (skips?.skips) banner = bannerFor(skips.skips, threshold);
   }

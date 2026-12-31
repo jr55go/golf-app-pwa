@@ -282,7 +282,7 @@ const CATALOG = [
         mode: "inapp",
         kind: "reflection",
         widget: "checklist",
-        what: `Lights out at ${ctx.week.bedtime || RECOVERY.lightsOut}: phone away, write tomorrow's first session, 5 minutes of breathing`,
+        what: "Lights out on schedule: phone away, write tomorrow's first session, 5 minutes of breathing",
         how: RECOVERY.windDown.join(". ") + ".",
         why: "Sleep is when speed and skill consolidate. A fixed lights-out protects tomorrow's first session.",
         checklist: ["Phone away", "Write tomorrow's first session", "Lights low", "5 minutes of breathing"],
@@ -1242,14 +1242,108 @@ export function buildAssignedPlan(db, date) {
     card.prescription.when = card.when;
     card.prescription.startMin = card.startMin;
     card.prescription.durationMin = card.durationMin;
-    card.prescription.caption = `${card.when} · ${card.prescription.why}`;
-    card.prescription.headline = card.prescription.what;
-    card.prescription.prompt = card.prescription.what;
+    card.prescription.planVersion = 5;
+    card.prescription.label = labelFor(card);
+    card.prescription.headline = headlineFor(card);
+    card.prescription.caption = card.prescription.why;
+    card.prescription.prompt = card.prescription.headline;
     card.prescription.domain = card.session;
     card.prescription.during = card.place === "during";
   }
   attachMusic(placed, date);
   return { date, taper, sessions, cards: placed, week, assigned: placed.length };
+}
+
+function labelFor(card) {
+  if (card.prescription.mode === "listen") return "LISTEN";
+  const labels = {
+    gym: "WORKOUT",
+    mobility: "WORKOUT",
+    fuel: "FUEL",
+    hydrate: "HYDRATE",
+    recover: "RECOVER",
+    sleep: "RECOVER",
+    play: "PLAY",
+    journal: "JOURNAL",
+    gratitude: "JOURNAL",
+    reframe: "MINDSET",
+    breathe: "MINDSET",
+    preshot: "MINDSET",
+    visualize: "MINDSET",
+    "belief-courage": "MINDSET",
+    "belief-resilience": "MINDSET",
+    "emo-courage": "MINDSET",
+    "emo-consist": "MINDSET",
+    coach: "CAREER",
+    network: "CAREER",
+    money: "CAREER",
+    sponsor: "CAREER",
+    "pro-dev": "CAREER",
+    equipment: "CAREER",
+    map: "CAREER",
+    rules: "PRACTICE",
+  };
+  if (labels[card.key]) return labels[card.key];
+  if (card.prescription.widget === "journal" || card.prescription.widget === "gratitude") return "JOURNAL";
+  if (card.session === "admin") return "CAREER";
+  if (card.session === "play") return "PLAY";
+  return "PRACTICE";
+}
+
+function headlineFor(card) {
+  const headlines = {
+    gym: card.prescription.what?.startsWith("Gym: countermovement")
+      ? "Speed day: jumps 4x3, rotational throws, lateral bounds"
+      : card.prescription.what?.startsWith("Gym: single-arm") || card.prescription.what?.startsWith("Gym: chest-supported")
+        ? "Upper strength: rows, push-ups, and carries"
+        : "Lower strength: deadlift and split squat",
+    mobility: "Mobility: hips, T-spine, ankles, shoulders",
+    fuel: card.prescription.what?.startsWith("Meal prep") ? "Meal prep for the week" : "Practice-day plate",
+    hydrate: "Log your water",
+    recover: "Cool down: walk, hips, and easy breathing",
+    sleep: "Lights out on schedule",
+    breathe: "Box breathing, 4 rounds",
+    preshot: "Pre-shot routine, 8 rehearsals",
+    gates: "Start-line gates",
+    wedges: "Wedge ladder, 10-yard window",
+    environment: "Wind, lie, and temperature read",
+    journal: "Journal the practice: keep, miss, next",
+    lag: "Lag ladder: 20, 30, and 40 feet",
+    play: card.session === "play" ? "Play 9 holes, own ball" : "Rehearse the play focus",
+    visualize: "Listen, then take one cue to the first ball",
+    "belief-courage": "Listen, then commit to the shot",
+    "belief-resilience": "Listen, then reset after a miss",
+  };
+  if (card.prescription.mode === "listen") {
+    const title = String(card.prescription.title || card.prescription.what || "Today's episode").replace(/^Listen:\s*/, "");
+    return title.length > 42 ? "Today's episode" : title;
+  }
+  if (headlines[card.key]) return headlines[card.key];
+  const extras = {
+    irons: "Yardage window, stock iron",
+    woods: "Fairway wood landing box",
+    "putt-gate": "Putting gate, read the break",
+    short: "Up-and-down circuit",
+    scenario: "Choose the shot",
+    map: "Map three holes",
+    rules: "Today's rules question",
+    gratitude: "Write three gratitudes",
+    reframe: "Rewrite one golf thought",
+    habits: "Name today's non-negotiable",
+    "body-account": "Write the training log",
+    "emo-account": "Name the commitment and the result",
+    "body-consist": "Same stock shot, 8 times",
+    "emo-tough": "Finish the set, same routine",
+    "belief-tough": "Pressure putts, full routine",
+    "emo-resilience": "Bounce-back set",
+    adapt: "Change the lie or the wind",
+    time: "Start on time, write tomorrow",
+    "pro-dev": "Confirm next week's blocks",
+    driver: "Fairway window",
+  };
+  if (extras[card.key]) return extras[card.key];
+  const text = String(card.prescription.what || "");
+  return text.length > 64 ? `${text.slice(0, 61).trim()}…` : text;
 }
 
 export function coverageForDates(plans) {

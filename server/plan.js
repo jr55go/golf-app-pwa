@@ -641,7 +641,7 @@ export function applyDailyPlan(db, date) {
   db.prepare("INSERT OR IGNORE INTO feed_days (date, created_at, refresh_count) VALUES (?, ?, 0)").run(date, new Date().toISOString());
   const existing = db.prepare("SELECT id, status, payload FROM feed_cards WHERE date = ?").all(date);
   const stale = existing.some((row) => {
-    try { return JSON.parse(row.payload).planVersion !== 3; } catch { return true; }
+    try { return JSON.parse(row.payload).planVersion !== 5; } catch { return true; }
   }) || existing.filter((row) => row.status === "active").length > 22;
   if (stale && existing.length) {
     db.prepare("DELETE FROM feed_cards WHERE date = ? AND status = 'active'").run(date);
@@ -698,10 +698,10 @@ export function swapCard(db, cardId) {
     how: payload.alt.how || payload.how,
     why: payload.alt.why || payload.why,
     prompt: payload.alt.what || payload.what,
-    headline: payload.alt.what || payload.what,
+    headline: payload.alt.what || payload.headline || payload.what,
     swappedFrom: payload.what,
   };
-  next.caption = `${payload.when} · ${next.why}`;
+  next.caption = next.why;
   db.prepare("UPDATE feed_cards SET payload = ?, swapped = 1 WHERE id = ?").run(JSON.stringify(next), cardId);
   db.prepare("INSERT INTO plan_swaps (card_id, date, from_what, to_what, swapped_at) VALUES (?, ?, ?, ?, ?)").run(
     cardId,

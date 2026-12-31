@@ -141,10 +141,14 @@ function applyTheme(theme) {
   document.querySelector('meta[name="theme-color"]').setAttribute("content", next === "light" ? "#fafafa" : "#000000");
 }
 
+function cardHeadline(card) {
+  return card.payload?.headline || card.payload?.what || card.element?.title || "";
+}
+
 function captionFor(card) {
   const payload = card.payload || {};
-  if (payload.caption) return payload.caption;
-  if (payload.when && payload.why) return `${payload.when} · ${payload.why}`;
+  if (payload.why) return payload.why;
+  if (payload.caption && !/\d{1,2}:\d{2}/.test(payload.caption)) return payload.caption;
   if (card.kind === "trivia") return payload.question || card.element.title;
   if (card.kind === "music") return `${payload.title || "Track"} · ${payload.artist || ""}`.trim();
   if (card.kind === "science") return payload.title || card.element.title;
@@ -173,7 +177,7 @@ function ringWidget(value, target, label) {
 
 function stageFor(card) {
   const payload = card.payload || {};
-  const headline = payload.what || payload.prompt || card.element.title;
+  const headline = cardHeadline(card);
   if (card.kind === "music" || payload.mode === "listen") {
     const paired = Boolean(state.data?.spotify?.loggedIn);
     const playing = Boolean(state.playing && state.listen[card.id]);
@@ -184,7 +188,7 @@ function stageFor(card) {
       <div class="stage music-stage">
         ${payload.artwork ? `<img class="music-art" src="${escapeHtml(payload.artwork)}" alt="" />` : `<div class="music-art"></div>`}
         <div class="music-meta">
-          <h2>${escapeHtml(payload.title || headline || "Episode")}</h2>
+          <h2>${escapeHtml(headline || payload.title || "Episode")}</h2>
           <p>${escapeHtml(payload.show || payload.artist || "")}</p>
         </div>
         ${paired ? `<button class="play" data-play="${card.id}" type="button" aria-label="${playing ? "Pause" : "Play"}">${playing ? "❚❚" : "▶"}</button>` : ""}
@@ -283,6 +287,12 @@ function stageFor(card) {
       </div>`;
   }
   if (card.kind === "challenge" || card.kind === "image") {
+    if (payload.widget === "meals") {
+      return `
+        <div class="stage">
+          <p class="prompt">${escapeHtml(headline)}</p>
+        </div>`;
+    }
     if (payload.widget === "ounces" || payload.checkin === "ounces") {
       const logged = state.ounces[card.id] || 0;
       const target = payload.targetOz || payload.target || 80;
@@ -302,7 +312,7 @@ function stageFor(card) {
       return `
         <div class="stage">
           <p class="prompt">${escapeHtml(headline)}</p>
-          ${ringWidget(total - left, total, formatTime(left))}
+          ${ringWidget(total - left, total, `${left}s`)}
           <div class="timer-actions">
             <button data-timer-toggle="${card.id}" type="button">${state.timers[card.id]?.running ? "Pause" : "Start"}</button>
             <button data-timer-reset="${card.id}" type="button">Reset</button>
@@ -508,9 +518,9 @@ function renderFeed() {
       return `
         <article class="post lock-screen ${pillarClass}" data-card="${card.id}" data-slot="${escapeHtml(card.slotId)}">
           <div class="lock-icon" aria-hidden="true">🔒</div>
-          <p class="lock-kicker">${escapeHtml(card.element.pillar)} · ${escapeHtml(card.element.title)}</p>
+          <p class="lock-kicker">${escapeHtml(card.payload?.label || "TODAY")}</p>
           <h2>You have to do this now.</h2>
-          <p class="lock-action">${escapeHtml(card.payload?.what || "")}</p>
+          <p class="lock-action">${escapeHtml(cardHeadline(card))}</p>
           <p class="lock-why">${escapeHtml(card.payload?.why || "")}</p>
           <p class="lock-how">${escapeHtml(card.payload?.how || "")}</p>
           <p class="lock-quick">Quick version: ${escapeHtml(card.payload?.quick || "")}</p>
@@ -525,9 +535,8 @@ function renderFeed() {
         ${banner}
         <div class="scrim"></div>
         <header class="post-head">
-          <span class="avatar" style="background:${COLORS[card.element.pillar] || "#444"}">${escapeHtml(card.element.title.slice(0, 1))}</span>
-          <div><strong>${escapeHtml(card.element.title)}</strong><small>${escapeHtml(elementLine(card))}</small></div>
-          <span class="today">Today</span>
+          <span class="type-pill">${escapeHtml(card.payload?.label || "TODAY")}</span>
+          <small>${escapeHtml((card.payload?.elements || []).map((item) => item.title).join(" · ") || card.element.title)}</small>
         </header>
         ${stageFor(card)}
         <div class="rail">
@@ -537,7 +546,6 @@ function renderFeed() {
           ${card.payload?.url ? `<a href="${escapeHtml(card.payload.url)}" target="_blank" rel="noreferrer"><span class="glyph">↗</span><small>Source</small></a>` : `<button type="button" disabled><span class="glyph">↗</span><small>Source</small></button>`}
         </div>
         <div class="caption${open}">
-          <strong>${escapeHtml(card.payload?.what || card.element.title)}</strong>
           <p>${escapeHtml(caption)}</p>
           ${caption.length > 72 ? `<button class="more" data-more="${card.id}" type="button">${state.expanded[card.id] ? "less" : "more"}</button>` : ""}
           <div class="credit">${escapeHtml(creditFor(card))}</div>
@@ -562,10 +570,10 @@ function openSheet(card, mode) {
   sheet.innerHTML = `
     <div class="sheet-card" id="sheet-card">
       <div class="handle" id="sheet-handle"></div>
-      <h2>${mode === "reflect" ? escapeHtml(card.element.title) : "Today's plan"}</h2>
-      <p class="meta">${escapeHtml(payload.when || "")} · ${escapeHtml((payload.elements || []).map((item) => item.title).join(" · ") || card.element.title)}</p>
+      <h2>${mode === "reflect" ? escapeHtml(card.element.title) : escapeHtml(payload.label || "Plan")}</h2>
+      <p class="meta">${escapeHtml((payload.elements || []).map((item) => `${item.title} · ${item.pillar}`).join(" · ") || card.element.title)}</p>
       ${mode === "reflect" ? `<textarea data-note="${card.id}" placeholder="Write a line">${escapeHtml(note)}</textarea>` : `
-        <p class="plan-what">${escapeHtml(payload.what || "")}</p>
+        <p class="plan-what">${escapeHtml(cardHeadline(card))}</p>
         <p><strong>How</strong> ${escapeHtml(payload.how || "")}</p>
         <p><strong>Why</strong> ${escapeHtml(payload.why || "")}</p>
         <button class="action" data-swap="${card.id}" type="button">Swap</button>
@@ -657,7 +665,7 @@ async function showHistory(date) {
       ${(history.recent || []).map((row) => `
         <div class="history-row">
           <strong>${escapeHtml(formatStamp(row.completedAt))} · ${escapeHtml(row.goal)}</strong>
-          <p>${escapeHtml(row.pillar)} · planned ${escapeHtml(row.plannedStart || "—")}</p>
+          <p>${escapeHtml(row.pillar)}</p>
           <p>${escapeHtml(row.action || "")}</p>
           <p>${escapeHtml(historyValue(row))}</p>
         </div>
@@ -681,8 +689,6 @@ function showWeekSetup() {
       <label>Wake <input name="wake" value="${escapeHtml(week.wake || "06:00")}" /></label>
       <label>Bedtime <input name="bedtime" value="${escapeHtml(week.bedtime || "22:00")}" /></label>
       <label>Gym days <input name="gymDays" value="${escapeHtml((week.gymDays || []).join(","))}" /></label>
-      <label>Practice start <input name="practiceStart" value="${escapeHtml(week.practiceStart || "09:00")}" /></label>
-      <label>Practice end <input name="practiceEnd" value="${escapeHtml(week.practiceEnd || "15:30")}" /></label>
       <label>Play days <input name="playDays" value="${escapeHtml((week.playDays || []).join(","))}" /></label>
       <label>Meal-prep day <input name="mealPrepDay" value="${escapeHtml(week.mealPrepDay || "sun")}" /></label>
       <label>Next tournament <input name="tournamentDate" value="${escapeHtml(week.tournamentDate || "")}" placeholder="YYYY-MM-DD" /></label>
@@ -843,7 +849,7 @@ function tickTimers() {
     timer.left = Math.max(0, timer.left - 1);
     if (timer.left === 0) timer.running = false;
     const el = feedEl.querySelector(`[data-timer="${id}"]`);
-    if (el) el.textContent = formatTime(timer.left);
+    if (el) el.textContent = `${timer.left}s`;
     else dirty = true;
   }
   if (dirty) renderFeed();

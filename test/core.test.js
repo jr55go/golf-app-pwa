@@ -55,7 +55,7 @@ test("refresh reorders unfinished cards and does not restore completed ones", as
   assert.deepEqual([...after].sort((a, b) => a - b), [...before].sort((a, b) => a - b));
   assert.equal(after.every((id, index) => {
     const card = refreshed.cards[index];
-    return Boolean(card.payload.when && card.payload.what && card.payload.why);
+    return Boolean(card.payload.headline && card.payload.what && card.payload.why);
   }), true);
   db.close();
 });

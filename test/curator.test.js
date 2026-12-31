@@ -82,7 +82,8 @@ test("the Python curator builds a feed from mocked APIs and does not listen on a
   const cards = check.prepare("SELECT kind, payload FROM feed_cards WHERE date = '2026-06-01'").all();
   assert.equal(cards.length >= 15 && cards.length <= 22, true);
   const parsed = cards.map((card) => ({ kind: card.kind, payload: JSON.parse(card.payload) }));
-  assert.equal(parsed.every((card) => card.payload.when && card.payload.what && card.payload.how && card.payload.why), true);
+  assert.equal(parsed.every((card) => card.payload.headline && card.payload.what && card.payload.how && card.payload.why), true);
+  assert.equal(parsed.every((card) => !/\d{1,2}:\d{2}/.test(`${card.payload.headline} ${card.payload.what} ${card.payload.caption || ""}`)), true);
   assert.equal(parsed.every((card) => card.kind !== "scenario-board"), true);
   assert.equal(parsed.every((card) => card.payload.source === "Keep" || card.payload.source === "Spotify"), true);
   const joined = check.prepare(`

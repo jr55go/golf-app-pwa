@@ -43,26 +43,25 @@ test("filler library has at least 200 authored items", () => {
   }
 });
 
-test("the stream interleaves pillars and caps repeats inside six cards", async () => {
+test("the first pass follows the day's order and later cards avoid pillar runs", async () => {
   setNow("2026-06-01T16:00:00.000Z");
   const { dir, db } = tempDb();
   await bootstrap(db, dir);
+  const assigned = db.prepare("SELECT id, payload FROM feed_cards WHERE date = '2026-06-01' AND status = 'active'").all()
+    .map((row) => ({ id: row.id, start: JSON.parse(row.payload).startMin || 0 }))
+    .sort((a, b) => a.start - b.start || a.id - b.id);
   const rows = streamCards(db, "2026-06-01", 48);
-  const actions = actionSlots(rows);
-  for (let i = 1; i < rows.length; i += 1) {
-    if (rows[i].kind === "action" && rows[i - 1].kind === "action") {
-      assert.notEqual(rows[i].pillar, rows[i - 1].pillar);
+  const firstSeen = [];
+  for (const row of rows) {
+    if (row.kind === "action" && !firstSeen.includes(row.card_id)) firstSeen.push(row.card_id);
+  }
+  assert.deepEqual(firstSeen, assigned.map((row) => row.id));
+  const later = rows.slice(rows.findIndex((row) => row.kind === "action" && firstSeen.length && row.card_id === firstSeen[firstSeen.length - 1]) + 1);
+  for (let i = 1; i < later.length; i += 1) {
+    if (later[i].kind === "action" && later[i - 1].kind === "action") {
+      assert.notEqual(later[i].pillar, later[i - 1].pillar);
     }
   }
-  for (let i = 0; i <= rows.length - 6; i += 1) {
-    const counts = {};
-    for (const row of rows.slice(i, i + 6)) {
-      if (!row.pillar) continue;
-      counts[row.pillar] = (counts[row.pillar] || 0) + 1;
-      assert.equal(counts[row.pillar] <= 2, true, `${row.pillar} repeated in a window of 6`);
-    }
-  }
-  assert.equal(actions.length > 10, true);
   db.close();
 });
 
@@ -169,6 +168,16 @@ test("a page of 20 stays under 100ms at p95", async () => {
   const p95 = times[Math.floor(times.length * 0.95) - 1];
   assert.equal(p95 < 100, true, `p95 ${p95}`);
   db.close();
+});
+
+test("posts and the plan sheet do not render a clock time", () => {
+  const root = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
+  const app = fs.readFileSync(path.join(root, "server/public/app.js"), "utf8");
+  assert.equal(app.includes("payload.when"), false);
+  assert.equal(app.includes("planned ${"), false);
+  assert.equal(app.includes("practiceStart"), false);
+  const historyBlock = app.slice(app.indexOf("function showHistory"), app.indexOf("function showWeekSetup"));
+  assert.equal(historyBlock.includes("formatStamp(row.completedAt)"), true);
 });
 
 test("the UI has no Skip or Not now control", () => {

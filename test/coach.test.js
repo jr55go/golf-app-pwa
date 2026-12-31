@@ -15,16 +15,20 @@ function tempDb() {
   return { dir, db: openDatabase(dir) };
 }
 
-test("each card gets one assigned action with when, what, how, and why", async () => {
+test("each card gets one assigned action with a short headline, how, and why", async () => {
   setNow("2026-06-01T16:00:00.000Z");
   const { dir, db } = tempDb();
   const data = await bootstrap(db, dir);
   assert.equal(data.feed.cards.length >= 15 && data.feed.cards.length <= 22, true);
+  const clock = /\d{1,2}:\d{2}/;
   for (const card of data.feed.cards) {
-    assert.equal(Boolean(card.payload.when), true);
-    assert.equal(Boolean(card.payload.what), true);
+    assert.equal(Boolean(card.payload.label), true);
+    assert.equal(Boolean(card.payload.headline), true);
     assert.equal(Boolean(card.payload.how), true);
     assert.equal(Boolean(card.payload.why), true);
+    for (const text of [card.payload.label, card.payload.headline, card.payload.what, card.payload.how, card.payload.why, card.payload.caption]) {
+      assert.equal(clock.test(String(text || "")), false, text);
+    }
   }
   db.close();
 });
