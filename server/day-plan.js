@@ -9,6 +9,7 @@ import {
   weekSettings,
   buildSessions,
 } from "./plan.js";
+import { RULES_FACTS, formatsFor } from "./element-formats.js";
 
 const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 const DUPLICATE_TITLES = new Set([
@@ -1166,8 +1167,9 @@ export function buildAssignedPlan(db, date) {
       claimed.add(element.id);
       if (DUPLICATE_TITLES.has(element.title)) usedTitles.add(element.title);
     }
-    const prescription = withImage(resolved.build(ctx), open[0].title);
-    prescription.elements = open.map((element) => ({ id: element.id, title: element.title, pillar: element.pillar }));
+    const rankedOpen = [...open].sort((a, b) => b.score - a.score || a.id - b.id);
+    const prescription = withImage(resolved.build(ctx), rankedOpen[0].title);
+    prescription.elements = rankedOpen.map((element) => ({ id: element.id, title: element.title, pillar: element.pillar }));
     prescription.quick = prescription.quick || "Do the shortest version of today's assigned action.";
     prescription.alt = { what: prescription.quick, how: "This is the shortest version that still advances the goal.", why: prescription.why };
     chosen.push({
@@ -1175,9 +1177,9 @@ export function buildAssignedPlan(db, date) {
       session: resolved.session,
       place: resolved.place,
       minutes: resolved.minutes,
-      elementId: open[0].id,
-      title: open[0].title,
-      pillar: open[0].pillar,
+      elementId: rankedOpen[0].id,
+      title: rankedOpen[0].title,
+      pillar: rankedOpen[0].pillar,
       elements: prescription.elements,
       prescription,
       score: Math.max(...open.map((element) => element.score)),
@@ -1242,16 +1244,146 @@ export function buildAssignedPlan(db, date) {
     card.prescription.when = card.when;
     card.prescription.startMin = card.startMin;
     card.prescription.durationMin = card.durationMin;
-    card.prescription.planVersion = 5;
-    card.prescription.label = labelFor(card);
-    card.prescription.headline = headlineFor(card);
+    card.prescription.planVersion = 6;
+    applyElementFormat(card, date);
+    card.prescription.label = String(card.elements[0].title || "").toUpperCase();
+    card.prescription.pillar = card.elements[0].pillar;
+    if (!card.prescription.headline) card.prescription.headline = headlineFor(card);
     card.prescription.caption = card.prescription.why;
     card.prescription.prompt = card.prescription.headline;
     card.prescription.domain = card.session;
     card.prescription.during = card.place === "during";
   }
   attachMusic(placed, date);
+  for (const card of placed) {
+    if (card.prescription.mode === "listen") applyListenFormat(card, date);
+  }
   return { date, taper, sessions, cards: placed, week, assigned: placed.length };
+}
+
+function applyElementFormat(card, date) {
+  const preferred = {
+    gym: "Driving accuracy and distance",
+    fuel: "Nutrition",
+    hydrate: "Hydration",
+    mobility: "Mobility and flexibility",
+    recover: "Recovery",
+    sleep: "Sleep",
+    rules: "Golf rules and knowledge",
+    wedges: "Wedge distance control",
+    sponsor: "Sponsorships",
+    visualize: "Confidence",
+    gratitude: "Faith and gratitude",
+    scenario: "Course management and golf IQ",
+  };
+  const want = preferred[card.key];
+  if (want) {
+    const index = card.elements.findIndex((element) => element.title === want);
+    if (index > 0) {
+      const [primary] = card.elements.splice(index, 1);
+      card.elements.unshift(primary);
+      card.elementId = primary.id;
+      card.title = primary.title;
+      card.pillar = primary.pillar;
+    }
+  }
+  const primary = card.elements[0];
+  const formats = formatsFor(primary.title);
+  if (!formats.length) return;
+  let format = formats[(Math.floor(dayIndex(date) / 2) + primary.title.length) % formats.length];
+  if (card.key === "gym" && formats.some((item) => item.widget === "sets")) {
+    format = formats.find((item) => item.widget === "sets");
+  }
+  if (card.key === "fuel" && card.prescription.what?.startsWith("Meal prep")) {
+    format = formats.find((item) => item.widget === "recipe") || format;
+  }
+  const rx = card.prescription;
+  rx.formatId = format.id;
+  rx.widget = format.widget;
+  rx.mode = format.mode;
+  rx.kind = format.kind;
+  rx.how = format.how || rx.how;
+  if (format.why) rx.why = format.why;
+  if (format.headline) rx.headline = format.headline;
+  if (format.checklist) rx.checklist = format.checklist;
+  if (format.steps) rx.steps = format.steps;
+  if (format.seconds) rx.seconds = format.seconds;
+  if (format.target) rx.target = format.target;
+  if (format.imageUrl) {
+    rx.imageUrl = format.imageUrl;
+    rx.credit = format.credit || "";
+    rx.license = "";
+  }
+  if (format.keepDrill && rx.what) rx.headline = headlineFor(card);
+  if (format.widget === "fact") {
+    const fact = RULES_FACTS[dayIndex(date) % RULES_FACTS.length];
+    rx.fact = fact.fact;
+    rx.explain = fact.explain;
+    rx.headline = "Did you know?";
+    rx.what = fact.fact;
+  }
+  if (format.widget === "quiz") {
+    const item = quiz(date);
+    rx.question = item.question;
+    rx.choices = item.choices;
+    rx.answer = item.answer;
+    rx.headline = "Quick rules quiz";
+    rx.what = quiz.question;
+  }
+  if (format.widget === "scenario" && !rx.choices) {
+    rx.hole = "Par 4, water right, pin tucked right.";
+    rx.choices = ["Fat left-center of the green", "Go at the pin", "Driver at the water"];
+    rx.answer = "Fat left-center of the green";
+    rx.explain = "The fat side leaves the easiest next shot.";
+  }
+  if (format.widget === "plate") {
+    rx.plate = ["Protein", "Carbohydrate", "Produce", "Fat"];
+    rx.what = "Build the practice-day plate";
+  }
+  if (format.widget !== "listen") {
+    rx.what = rx.headline || rx.what;
+  }
+  rx.checkin = rx.widget;
+}
+
+function applyListenFormat(card, date) {
+  const rx = card.prescription;
+  const formats = formatsFor(card.elements[0].title);
+  const format = formats.find((item) => item.id === rx.formatId) || formats.find((item) => item.widget === "listen");
+  if (!format) return;
+  if (format.topic === "song") {
+    const pool = (LISTEN.tracks || []).filter((row) => row.bucket === "preround" || row.bucket === "practice");
+    const track = pool[dayIndex(date) % Math.max(pool.length, 1)];
+    if (!track) return;
+    rx.mode = "listen";
+    rx.kind = "music";
+    rx.widget = "listen";
+    rx.title = track.title;
+    rx.artist = track.artist;
+    rx.show = "";
+    rx.uri = track.uri;
+    rx.url = track.url;
+    rx.artwork = track.artwork;
+    rx.source = "Spotify";
+    rx.headline = track.title;
+    rx.what = track.title;
+    return;
+  }
+  const topic = format.topic || "confidence";
+  const item = listenItem(topic, date);
+  if (!item) return;
+  rx.mode = "listen";
+  rx.kind = "music";
+  rx.widget = "listen";
+  rx.title = item.title;
+  rx.artist = item.artist;
+  rx.show = item.show;
+  rx.uri = item.uri;
+  rx.url = item.url || "";
+  rx.artwork = item.artwork;
+  rx.source = "Spotify";
+  rx.headline = "Today's episode";
+  rx.what = item.title;
 }
 
 function labelFor(card) {

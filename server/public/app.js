@@ -1,3 +1,5 @@
+import { stageMarkup } from "./card-surface.js";
+
 const feedEl = document.querySelector("#feed");
 const panel = document.querySelector("#panel");
 const sheet = document.querySelector("#sheet");
@@ -26,6 +28,7 @@ const state = {
   trivia: {},
   timers: {},
   ounces: {},
+  plate: {},
   reps: {},
   scores: {},
   historyDate: "",
@@ -176,6 +179,7 @@ function ringWidget(value, target, label) {
 }
 
 function stageFor(card) {
+  return stageMarkup(card, state);
   const payload = card.payload || {};
   const headline = cardHeadline(card);
   if (card.kind === "music" || payload.mode === "listen") {
@@ -434,7 +438,7 @@ function fillerStage(card) {
   const revealed = state.revealed[card.slotId];
   if (card.fillerKind === "poll" || item.kind === "poll") {
     return `
-      <div class="stage">
+      <div class="stage" data-widget="filler">
         <p class="filler-kicker">Which club?</p>
         <p class="question">${escapeHtml(item.title || "")}</p>
         ${(item.choices || []).map((choice) => `<button class="chip" data-reveal="${escapeHtml(card.slotId)}" type="button">${escapeHtml(choice)}</button>`).join("")}
@@ -444,7 +448,7 @@ function fillerStage(card) {
   if (card.fillerKind === "trivia" || item.kind === "trivia" || card.fillerKind === "rules") {
     const picked = state.trivia[card.slotId];
     return `
-      <div class="stage">
+      <div class="stage" data-widget="filler">
         <p class="filler-kicker">${card.fillerKind === "rules" ? "Rules" : "Golf trivia"}</p>
         <p class="question">${escapeHtml(item.title || "")}</p>
         <div class="chips">
@@ -458,7 +462,7 @@ function fillerStage(card) {
   }
   if (card.fillerKind === "podcast" || item.kind === "podcast") {
     return `
-      <div class="stage">
+      <div class="stage" data-widget="filler">
         <p class="filler-kicker">Golf podcast</p>
         ${item.artwork ? `<img class="music-art" src="${escapeHtml(item.artwork)}" alt="" />` : ""}
         <p class="action-title">${escapeHtml(item.title || "")}</p>
@@ -468,7 +472,7 @@ function fillerStage(card) {
   }
   const label = card.fillerKind === "rules" ? "Strange rules" : card.fillerKind === "legend" ? "LPGA history" : card.fillerKind === "architecture" ? "Course architecture" : card.fillerKind === "physics" ? "Equipment and physics" : "Tour pro habit";
   return `
-    <div class="stage">
+    <div class="stage" data-widget="filler">
       <p class="filler-kicker">${escapeHtml(label)}</p>
       <p class="action-title">${escapeHtml(item.title || "")}</p>
       <p class="question">${escapeHtml(item.body || "")}</p>
@@ -497,9 +501,8 @@ function renderFeed() {
           <div class="media-fallback"></div>
           <div class="scrim"></div>
           <header class="post-head">
-            <span class="avatar" style="background:#2f9e44">G</span>
-            <div><strong>${escapeHtml(card.element.title)}</strong><small>Golf</small></div>
-            <span class="today">Filler</span>
+            <span class="type-pill">DID YOU KNOW · GOLF</span>
+            <small>Filler</small>
           </header>
           ${fillerStage(card)}
           <div class="caption">
@@ -518,7 +521,7 @@ function renderFeed() {
       return `
         <article class="post lock-screen ${pillarClass}" data-card="${card.id}" data-slot="${escapeHtml(card.slotId)}">
           <div class="lock-icon" aria-hidden="true">🔒</div>
-          <p class="lock-kicker">${escapeHtml(card.payload?.label || "TODAY")}</p>
+          <p class="lock-kicker">${escapeHtml(card.payload?.label || card.element.title)}</p>
           <h2>You have to do this now.</h2>
           <p class="lock-action">${escapeHtml(cardHeadline(card))}</p>
           <p class="lock-why">${escapeHtml(card.payload?.why || "")}</p>
@@ -535,8 +538,8 @@ function renderFeed() {
         ${banner}
         <div class="scrim"></div>
         <header class="post-head">
-          <span class="type-pill">${escapeHtml(card.payload?.label || "TODAY")}</span>
-          <small>${escapeHtml((card.payload?.elements || []).map((item) => item.title).join(" · ") || card.element.title)}</small>
+          <span class="type-pill" style="background:${COLORS[card.payload?.pillar || card.element.pillar] || "#444"}">${escapeHtml(card.payload?.label || card.element.title)}</span>
+          <small>${escapeHtml(card.payload?.pillar || card.element.pillar)}${(card.payload?.elements || []).length > 1 ? ` · +${card.payload.elements.length - 1} more` : ""}</small>
         </header>
         ${stageFor(card)}
         <div class="rail">
@@ -570,8 +573,8 @@ function openSheet(card, mode) {
   sheet.innerHTML = `
     <div class="sheet-card" id="sheet-card">
       <div class="handle" id="sheet-handle"></div>
-      <h2>${mode === "reflect" ? escapeHtml(card.element.title) : escapeHtml(payload.label || "Plan")}</h2>
-      <p class="meta">${escapeHtml((payload.elements || []).map((item) => `${item.title} · ${item.pillar}`).join(" · ") || card.element.title)}</p>
+      <h2>${mode === "reflect" ? escapeHtml(card.element.title) : escapeHtml(payload.label || card.element.title)}</h2>
+      <p class="meta">${escapeHtml((payload.elements || []).map((item) => `${item.title} · ${item.pillar}`).join(" · ") || `${card.element.title} · ${card.element.pillar}`)}</p>
       ${mode === "reflect" ? `<textarea data-note="${card.id}" placeholder="Write a line">${escapeHtml(note)}</textarea>` : `
         <p class="plan-what">${escapeHtml(cardHeadline(card))}</p>
         <p><strong>How</strong> ${escapeHtml(payload.how || "")}</p>
@@ -775,6 +778,8 @@ function completionValues(card, cardId) {
   if (widget === "gratitude") return { text: (state.gratitude[cardId] || []).filter(Boolean).join(" · ") };
   if (widget === "reframe") return { text: state.reframe[cardId]?.cue || "" };
   if (widget === "listen") return { listenSeconds: state.listen[cardId]?.seconds || 0 };
+  if (widget === "plate") return { text: Object.keys(state.plate[cardId] || {}).filter((part) => state.plate[cardId][part]).join(", ") };
+  if (widget === "fact") return { text: card?.payload?.fact || "" };
   if (state.reps[cardId]) return { reps: state.reps[cardId] };
   return {};
 }
@@ -878,6 +883,21 @@ feedEl.addEventListener("click", (event) => {
   const more = event.target.closest("[data-more]");
   const choice = event.target.closest("[data-choice]");
   const play = event.target.closest("[data-play]");
+  const plate = event.target.closest("[data-plate]");
+  const fact = event.target.closest("[data-fact]");
+  if (plate) {
+    const id = Number(plate.dataset.plate);
+    state.plate[id] = state.plate[id] || {};
+    state.plate[id][plate.dataset.part] = !state.plate[id][plate.dataset.part];
+    renderFeed();
+    return;
+  }
+  if (fact) {
+    const id = Number(fact.dataset.fact);
+    state.revealed[`fact:${id}`] = !state.revealed[`fact:${id}`];
+    renderFeed();
+    return;
+  }
   const ounces = event.target.closest("[data-oz]");
   const rep = event.target.closest("[data-rep]");
   const score = event.target.closest("[data-score]");

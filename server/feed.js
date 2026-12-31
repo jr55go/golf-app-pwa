@@ -109,7 +109,7 @@ export async function ensureTodayFeed(db, dataDir) {
     const sample = db.prepare("SELECT payload FROM feed_cards WHERE date = ? LIMIT 1").get(date);
     const payload = sample ? JSON.parse(sample.payload) : {};
     const count = db.prepare("SELECT COUNT(*) AS n FROM feed_cards WHERE date = ? AND status = 'active'").get(date).n;
-    if (payload.planVersion !== 5 || count > 22) applyDailyPlan(db, date);
+    if (payload.planVersion !== 6 || count > 22) applyDailyPlan(db, date);
   }
   return date;
 }
@@ -175,6 +175,7 @@ function valuesFor(payload, body) {
     return { text: String(text).slice(0, 280) };
   }
   if (widget === "listen") return { listenSeconds: Number(raw.listenSeconds) || 0 };
+  if (widget === "plate" || widget === "fact" || widget === "recipe" || widget === "checklist") return { text: String(raw.text || "checked").slice(0, 280) };
   if (raw.reps) return { reps: Number(raw.reps) || 0 };
   return {};
 }

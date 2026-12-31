@@ -1,9 +1,10 @@
-const CACHE = "keep-shell-v32";
+const CACHE = "keep-shell-v33";
 const SHELL = [
   "/",
   "/index.html",
   "/styles.css",
   "/app.js",
+  "/card-surface.js",
   "/manifest.webmanifest",
   "/fonts/Inter-Regular.woff2",
   "/fonts/Inter-Medium.woff2",

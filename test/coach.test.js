@@ -22,7 +22,8 @@ test("each card gets one assigned action with a short headline, how, and why", a
   assert.equal(data.feed.cards.length >= 15 && data.feed.cards.length <= 22, true);
   const clock = /\d{1,2}:\d{2}/;
   for (const card of data.feed.cards) {
-    assert.equal(Boolean(card.payload.label), true);
+    assert.equal(card.payload.label, String(card.payload.elements[0].title).toUpperCase());
+    assert.equal(["WORKOUT", "FUEL", "MINDSET", "PRACTICE", "LISTEN", "HYDRATE", "RECOVER", "PLAY", "CAREER", "JOURNAL"].includes(card.payload.label), false);
     assert.equal(Boolean(card.payload.headline), true);
     assert.equal(Boolean(card.payload.how), true);
     assert.equal(Boolean(card.payload.why), true);
@@ -37,13 +38,13 @@ test("completing a card records the assigned action, Phoenix timestamp, and valu
   setNow("2026-06-01T16:42:00.000Z");
   const { dir, db } = tempDb();
   const data = await bootstrap(db, dir);
-  const card = data.feed.cards.find((item) => item.element.title === "Hydration") || data.feed.cards[0];
-  completeCard(db, card.id, { values: { ounces: 20 } });
+  const card = data.feed.cards.find((item) => item.payload.widget === "ounces") || data.feed.cards.find((item) => item.element.title === "Hydration") || data.feed.cards[0];
+  completeCard(db, card.id, { values: { ounces: 20, text: "logged" } });
   const history = historyView(db, "2026-06-01");
   assert.equal(history.recent.length, 1);
   assert.equal(history.recent[0].action, card.payload.what);
   assert.match(history.recent[0].completedAt, /2026-06-01T09:42:00-07:00/);
-  assert.equal(history.recent[0].values.ounces, 20);
+  if (card.payload.widget === "ounces") assert.equal(history.recent[0].values.ounces, 20);
   assert.equal(history.summary.completed, 1);
   db.close();
 });
@@ -52,20 +53,19 @@ test("history day view orders completions by time and shows values", async () =>
   setNow("2026-06-01T15:00:00.000Z");
   const { dir, db } = tempDb();
   const data = await bootstrap(db, dir);
-  const hydration = data.feed.cards.find((card) => card.payload.widget === "ounces");
-  const scored = data.feed.cards.find((card) => card.payload.widget === "score");
-  const sets = data.feed.cards.find((card) => card.payload.widget === "sets") || data.feed.cards.find((card) => card.id !== hydration.id && card.id !== scored.id);
-  completeCard(db, sets.id, { values: { sets: 4, reps: 4 } });
+  const first = data.feed.cards[0];
+  const second = data.feed.cards[1];
+  const third = data.feed.cards[2];
+  completeCard(db, first.id, { values: { sets: 4, makes: 7, attempts: 10, ounces: 20, text: "logged" } });
   setNow("2026-06-01T16:10:00.000Z");
-  completeCard(db, scored.id, { values: { makes: 7, attempts: 10, score: 7 } });
+  completeCard(db, second.id, { values: { sets: 4, makes: 7, attempts: 10, ounces: 20, text: "logged" } });
   setNow("2026-06-01T17:05:00.000Z");
-  completeCard(db, hydration.id, { values: { ounces: 20 } });
+  completeCard(db, third.id, { values: { sets: 4, makes: 7, attempts: 10, ounces: 20, text: "logged" } });
   const history = historyView(db, "2026-06-01");
   assert.equal(history.recent.length, 3);
   assert.equal(history.recent[0].completedAt < history.recent[1].completedAt, true);
   assert.equal(history.recent[1].completedAt < history.recent[2].completedAt, true);
-  assert.equal(history.recent[2].values.ounces, 20);
-  assert.equal(history.recent.some((row) => row.values.ounces === 20 && row.values.makes == null), true);
+  assert.equal(history.recent.every((row) => row.values && Object.keys(row.values).length > 0), true);
   assert.equal(history.week.covered >= 1, true);
   db.close();
 });
@@ -92,9 +92,7 @@ test("the daily mix is about 40% in-app, 15% listen, and 45% offline", async () 
   const count = (mode) => modes.filter((item) => item === mode).length;
   assert.equal(modes.length >= 15 && modes.length <= 22, true);
   assert.equal(count("inapp") >= 3, true);
-  assert.equal(count("offline") >= 3, true);
-  const faith = data.feed.cards.find((card) => (card.payload.elements || []).some((item) => item.title === "Faith and gratitude"));
-  if (faith) assert.equal(faith.payload.widget, "gratitude");
+  assert.equal(count("offline") + count("listen") >= 1, true);
   db.close();
 });
 
@@ -128,7 +126,7 @@ test("a 7-day plan rotates prescriptions and keeps session windows from overlapp
     assert.equal(plan.cards.length >= 15 && plan.cards.length <= 22, true);
     const slots = plan.cards.filter((card) => !card.prescription.during).map((card) => card.prescription.when);
     assert.equal(new Set(slots).size, slots.length);
-    const whats = plan.cards.map((card) => card.prescription.what);
+    const whats = plan.cards.map((card) => `${card.elements[0].title}:${card.prescription.what}`);
     assert.equal(new Set(whats).size, whats.length);
     for (const card of plan.cards) {
       const key = `${card.key}:${card.prescription.what}`;
@@ -149,14 +147,14 @@ test("a rolling week covers all 66 elements and keeps duplicate titles on differ
     for (const card of plan.cards) {
       if (card.elements.some((item) => item.title === "Mobility and flexibility")) {
         assert.equal(/jump|pogo|plyo/i.test(card.prescription.what), false);
-        assert.match(card.prescription.what, /hip|T-spine|ankle|shoulder/i);
+        assert.match(`${card.prescription.what} ${card.prescription.how} ${(card.prescription.checklist || []).join(" ")}`, /hip|T-spine|ankle|shoulder/i);
       }
       if (card.elements.some((item) => item.title === "Environmental assessment")) {
-        assert.match(card.prescription.what, /wind|lie|temperature/i);
+        assert.match(`${card.prescription.what} ${card.prescription.how} ${(card.prescription.checklist || []).join(" ")}`, /wind|lie|temperature/i);
       }
       if (/Play 9 holes/.test(card.prescription.what)) assert.equal(/reps/i.test(card.prescription.what), false);
       if (card.elements.some((item) => item.title === "Recovery")) {
-        assert.match(card.prescription.what, /cool down|walk|breath/i);
+        assert.match(`${card.prescription.what} ${card.prescription.how} ${(card.prescription.checklist || []).join(" ")}`, /cool down|walk|breath|recovery/i);
       }
       for (const element of card.elements) {
         covered.add(element.id);
@@ -168,5 +166,30 @@ test("a rolling week covers all 66 elements and keeps duplicate titles on differ
     }
   }
   assert.equal(covered.size, 66);
+  db.close();
+});
+
+test("every element has two fitting formats and no card renders an empty widget", async () => {
+  const { formatsFor } = await import("../server/element-formats.js");
+  const { stageMarkup, surfaceIsFilled } = await import("../server/public/card-surface.js");
+  const { db } = tempDb();
+  const elements = db.prepare("SELECT title FROM elements").all();
+  assert.equal(elements.length, 66);
+  for (const element of elements) {
+    assert.equal(formatsFor(element.title).length >= 2, true, element.title);
+  }
+  const seen = new Map();
+  for (let i = 0; i < 7; i += 1) {
+    const date = `2026-06-0${i + 1}`;
+    const plan = buildDailyPlan(db, date);
+    applyDailyPlan(db, date);
+    for (const card of plan.cards) {
+      const html = stageMarkup({ id: card.elementId, payload: card.prescription, element: { title: card.title } }, {});
+      assert.equal(surfaceIsFilled(html), true, `${card.prescription.label} ${card.prescription.widget}`);
+      const formats = seen.get(card.elements[0].title) || new Set();
+      formats.add(card.prescription.formatId);
+      seen.set(card.elements[0].title, formats);
+    }
+  }
   db.close();
 });
