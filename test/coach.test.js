@@ -235,6 +235,25 @@ test("Your week can set the daily to-do count between 6 and 9", async () => {
   db.close();
 });
 
+test("every to-do has its own why, and none uses the generic list line", async () => {
+  const { formatsFor, allFormatTitles } = await import("../server/element-formats.js");
+  const whys = [];
+  for (const title of allFormatTitles()) {
+    for (const format of formatsFor(title)) {
+      assert.equal(Boolean(format.why), true, `${title} ${format.id}`);
+      assert.equal(/is on today's list|Finish this task, then mark Done/i.test(format.why), false, format.why);
+      whys.push(format.why);
+    }
+  }
+  assert.equal(new Set(whys).size, whys.length);
+  const { db } = tempDb();
+  const plan = buildDailyPlan(db, "2026-06-03");
+  for (const card of plan.cards) {
+    assert.equal(/is on today's list|Finish this task, then mark Done/i.test(card.prescription.why || ""), false, card.prescription.why);
+  }
+  db.close();
+});
+
 test("no action card uses an in-round stat widget", async () => {
   const { db } = tempDb();
   for (let i = 0; i < 7; i += 1) {

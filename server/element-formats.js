@@ -1,3 +1,5 @@
+import { TODO_WHYS } from "./todo-whys.js";
+
 const check = (id, headline, items, how) => ({
   id,
   widget: "checklist",
@@ -426,7 +428,10 @@ const FORMATS = {
 };
 
 export function formatsFor(title) {
-  return FORMATS[title] || [];
+  return (FORMATS[title] || []).map((format) => ({
+    ...format,
+    why: TODO_WHYS[`${title}::${format.id}`] || "",
+  }));
 }
 
 export function allFormatTitles() {

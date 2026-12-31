@@ -644,7 +644,7 @@ export function applyDailyPlan(db, date) {
   db.prepare("INSERT OR IGNORE INTO feed_days (date, created_at, refresh_count) VALUES (?, ?, 0)").run(date, new Date().toISOString());
   const existing = db.prepare("SELECT id, status, payload FROM feed_cards WHERE date = ?").all(date);
   const stale = existing.some((row) => {
-    try { return JSON.parse(row.payload).planVersion !== 12; } catch { return true; }
+    try { return JSON.parse(row.payload).planVersion !== 13; } catch { return true; }
   }) || existing.filter((row) => row.status === "active").length > 9;
   if (stale && existing.length) {
     db.prepare("DELETE FROM feed_cards WHERE date = ? AND status = 'active'").run(date);

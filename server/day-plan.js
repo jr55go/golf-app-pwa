@@ -1307,7 +1307,7 @@ export function buildAssignedPlan(db, date) {
     card.prescription.when = card.when;
     card.prescription.startMin = card.startMin;
     card.prescription.durationMin = card.durationMin;
-    card.prescription.planVersion = 12;
+    card.prescription.planVersion = 13;
     applyElementFormat(card, date);
     card.prescription.label = String(card.elements[0].title || "").toUpperCase();
     card.prescription.pillar = card.elements[0].pillar;
@@ -1365,7 +1365,7 @@ function applyElementFormat(card, date) {
   rx.mode = format.mode;
   rx.kind = format.kind;
   rx.how = format.how || rx.how;
-  rx.why = format.why || `${primary.title} is on today's list. Finish this task, then mark Done.`;
+  rx.why = format.why;
   if (format.headline) rx.headline = format.headline;
   if (format.checklist) rx.checklist = format.checklist;
   if (format.steps) rx.steps = format.steps;

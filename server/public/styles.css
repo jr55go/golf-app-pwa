@@ -647,7 +647,9 @@ html[data-theme="light"] .panel .icon-btn, html[data-theme="light"] .topbar .ico
   .caption { bottom: calc(12px + var(--safe-bottom)); }
 }
 .todo-post {
-  background: #101214;
+  background:
+    radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--pillar, #6b7280) 42%, transparent), transparent 42%),
+    linear-gradient(180deg, color-mix(in srgb, var(--pillar, #6b7280) 28%, #12151a), #101318 58%, #0c0e12);
   color: #f4f6f8;
 }
 .todo-post::before {
@@ -676,8 +678,24 @@ html[data-theme="light"] .panel .icon-btn, html[data-theme="light"] .topbar .ico
   bottom: calc(16px + var(--safe-bottom));
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 12px;
   overflow: auto;
+}
+.todo-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 16px 16px;
+  border-radius: 22px;
+  background: rgba(8, 10, 14, 0.42);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.todo-progress {
+  margin-left: auto;
+  color: rgba(244,246,248,0.72);
+  font-size: 12px;
+  white-space: nowrap;
 }
 .todo-post:has(.skip-banner) .todo-body { top: calc(176px + var(--safe-top)); }
 .todo-post .stage {
@@ -702,15 +720,19 @@ html[data-theme="light"] .panel .icon-btn, html[data-theme="light"] .topbar .ico
   color: rgba(244,246,248,0.78);
   font-size: 15px;
   line-height: 1.4;
+  text-align: left;
 }
 .todo-done {
-  margin-top: auto;
   min-height: 48px;
   border-radius: 14px;
   background: #f4f6f8;
   color: #111;
   font-weight: 700;
 }
+.todo-post .note, .todo-post .question, .todo-post .music-stage, .todo-post .music-meta {
+  text-align: left;
+}
+.todo-post .music-stage { align-items: stretch; }
 .todo-links {
   display: flex;
   gap: 16px;

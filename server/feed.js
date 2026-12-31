@@ -109,7 +109,7 @@ export async function ensureTodayFeed(db, dataDir) {
     const sample = db.prepare("SELECT payload FROM feed_cards WHERE date = ? LIMIT 1").get(date);
     const payload = sample ? JSON.parse(sample.payload) : {};
     const count = db.prepare("SELECT COUNT(*) AS n FROM feed_cards WHERE date = ? AND status = 'active'").get(date).n;
-    if (payload.planVersion !== 12 || count > 9) applyDailyPlan(db, date);
+    if (payload.planVersion !== 13 || count > 9) applyDailyPlan(db, date);
   }
   return date;
 }

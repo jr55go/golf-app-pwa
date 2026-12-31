@@ -545,8 +545,10 @@ function renderFeed() {
         <header class="post-head">
           <span class="type-pill" style="color:${(card.payload?.pillar || card.element.pillar) === "Self-belief" ? "#000" : "#fff"}">${escapeHtml(card.payload?.label || card.element.title)}</span>
           <small>${escapeHtml(card.payload?.pillar || card.element.pillar)}${(card.payload?.elements || []).length > 1 ? ` · +${card.payload.elements.length - 1} more` : ""}</small>
+          <span class="todo-progress">today ${Number(state.data?.feed?.doneToday || 0)} of ${Number(state.data?.feed?.total || 0)}</span>
         </header>
         <div class="todo-body">
+          <div class="todo-card">
           ${stageFor(card)}
           <p class="todo-why">${escapeHtml(caption)}</p>
           <button class="todo-done" data-complete="${card.id}" type="button">Done</button>
@@ -554,6 +556,7 @@ function renderFeed() {
             <button data-open="${card.id}" type="button">Plan</button>
             <button data-reflect="${card.id}" type="button">Reflect</button>
             ${card.payload?.url ? `<a href="${escapeHtml(card.payload.url)}" target="_blank" rel="noreferrer">Source</a>` : `<span>Source</span>`}
+          </div>
           </div>
         </div>
       </article>`;
