@@ -23,6 +23,7 @@ export function stageMarkup(card, view = {}) {
     return `<div class="stage music-stage" data-widget="listen">
       ${payload.artwork ? `<img class="music-art" src="${escapeHtml(payload.artwork)}" alt="" />` : `<div class="music-art" data-widget="art"></div>`}
       <div class="music-meta"><h2>${escapeHtml(headline)}</h2><p>${escapeHtml(payload.show || payload.artist || "")}</p></div>
+      <button class="play" data-play="${id}" type="button" aria-label="Play">▶</button>
       ${payload.url ? `<a class="open-spotify-btn" href="${escapeHtml(payload.url)}" target="_blank" rel="noreferrer">Open in Spotify</a>` : `<p class="note">Open the episode in Spotify.</p>`}
     </div>`;
   }

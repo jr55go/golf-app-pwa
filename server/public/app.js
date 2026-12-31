@@ -510,7 +510,7 @@ function renderFeed() {
   feedEl.innerHTML = cards.map((card) => {
     if (card.kind === "filler") {
       return `
-        <article class="post pillar-course-strategy-mapping" data-slot="${escapeHtml(card.slotId)}" data-filler="1">
+        <article class="post pillar-course-strategy-mapping" data-slot="${escapeHtml(card.slotId)}" data-filler="1" style="--pillar:#2f9e44">
           <div class="media-fallback"></div>
           <div class="scrim"></div>
           <header class="post-head">
@@ -532,7 +532,8 @@ function renderFeed() {
     const open = state.expanded[card.id] ? " open" : "";
     if (card.locked) {
       return `
-        <article class="post lock-screen ${pillarClass}" data-card="${card.id}" data-slot="${escapeHtml(card.slotId)}">
+        <article class="post lock-screen ${pillarClass}" data-card="${card.id}" data-slot="${escapeHtml(card.slotId)}" style="--pillar:${COLORS[card.payload?.pillar || card.element.pillar] || "#444"}">
+          <div class="scrim"></div>
           <div class="lock-icon" aria-hidden="true">🔒</div>
           <p class="lock-kicker">${escapeHtml(card.payload?.label || card.element.title)}</p>
           <h2>You have to do this now.</h2>
@@ -546,12 +547,12 @@ function renderFeed() {
     }
     const banner = card.banner ? `<div class="skip-banner${card.skips >= 2 ? " strong" : ""}">${escapeHtml(card.banner)}</div>` : "";
     return `
-      <article class="post ${pillarClass}" data-card="${card.id}" data-slot="${escapeHtml(card.slotId)}">
+      <article class="post ${pillarClass}${bg ? " has-photo" : ""}" data-card="${card.id}" data-slot="${escapeHtml(card.slotId)}" style="--pillar:${COLORS[card.payload?.pillar || card.element.pillar] || "#444"}">
         ${bg ? `<img class="media" src="${escapeHtml(image)}" alt="" />` : `<div class="media-fallback"></div>`}
         ${banner}
         <div class="scrim"></div>
         <header class="post-head">
-          <span class="type-pill" style="background:${COLORS[card.payload?.pillar || card.element.pillar] || "#444"};color:${pillInk(COLORS[card.payload?.pillar || card.element.pillar] || "#444")}">${escapeHtml(card.payload?.label || card.element.title)}</span>
+          <span class="type-pill" style="color:${(card.payload?.pillar || card.element.pillar) === "Self-belief" ? "#000" : "#fff"}">${escapeHtml(card.payload?.label || card.element.title)}</span>
           <small>${escapeHtml(card.payload?.pillar || card.element.pillar)}${(card.payload?.elements || []).length > 1 ? ` · +${card.payload.elements.length - 1} more` : ""}</small>
         </header>
         ${stageFor(card)}
