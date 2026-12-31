@@ -76,11 +76,11 @@ test("the Python curator builds a feed from mocked APIs and does not listen on a
   });
   server.close();
   assert.equal(result.status, 0, result.stderr);
-  assert.match(result.stdout, /curator wrote 66 cards/);
+  assert.match(result.stdout, /curator wrote (1[5-9]|2[0-2]) cards/);
 
   const check = openDatabase(dir);
   const cards = check.prepare("SELECT kind, payload FROM feed_cards WHERE date = '2026-06-01'").all();
-  assert.equal(cards.length, 66);
+  assert.equal(cards.length >= 15 && cards.length <= 22, true);
   const parsed = cards.map((card) => ({ kind: card.kind, payload: JSON.parse(card.payload) }));
   assert.equal(parsed.every((card) => card.payload.when && card.payload.what && card.payload.how && card.payload.why), true);
   assert.equal(parsed.every((card) => card.kind !== "scenario-board"), true);
@@ -134,7 +134,7 @@ test("the curator caps runtime, survives 429s, and writes partial results", asyn
 
   const check = openDatabase(dir);
   const cards = check.prepare("SELECT COUNT(*) AS n FROM feed_cards WHERE date = '2026-06-01'").get().n;
-  assert.equal(cards, 66);
+  assert.equal(cards >= 15 && cards <= 22, true);
   check.close();
 });
 

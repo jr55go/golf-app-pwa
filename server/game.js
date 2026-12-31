@@ -158,6 +158,19 @@ export function weeklySummary(db, date = today(db)) {
     SELECT COUNT(DISTINCT date) AS n FROM goal_completions WHERE date >= ? AND date <= ?
   `).get(start, date).n;
   const player = ensurePlayer(db);
+  const covered = new Set();
+  const cards = db.prepare("SELECT element_id, payload FROM feed_cards WHERE date >= ? AND date <= ?").all(start, date);
+  for (const card of cards) {
+    covered.add(card.element_id);
+    try {
+      for (const element of JSON.parse(card.payload).elements || []) covered.add(element.id);
+    } catch {
+      // Ignore a damaged payload.
+    }
+  }
+  const done = db.prepare("SELECT DISTINCT element_id FROM goal_completions WHERE date >= ? AND date <= ?").all(start, date);
+  for (const row of done) covered.add(row.element_id);
+  const elementTotal = db.prepare("SELECT COUNT(*) AS n FROM elements").get().n;
   return {
     start,
     end: date,
@@ -167,5 +180,7 @@ export function weeklySummary(db, date = today(db)) {
     xp: player.xp,
     streak: player.streak,
     level: player.level,
+    covered: covered.size,
+    elementTotal,
   };
 }

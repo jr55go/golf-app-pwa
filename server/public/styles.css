@@ -78,11 +78,13 @@ html[data-theme="light"] .xp-bar i { background: #111; }
 @keyframes confetti { to { transform: translateY(180px) rotate(140deg); opacity: 0; } }
 .top-actions { display: flex; gap: 2px; }
 .icon-btn {
-  width: 32px; height: 32px;
-  border-radius: 50%;
+  min-width: 32px; height: 32px;
+  padding: 0 8px;
+  border-radius: 99px;
   color: #fff;
   text-shadow: 0 1px 8px rgba(0,0,0,0.5);
-  font-size: 16px;
+  font-size: 12px;
+  font-weight: 600;
 }
 html[data-theme="light"] .panel .icon-btn, html[data-theme="light"] .topbar .icon-btn { color: #111; text-shadow: none; }
 
@@ -208,7 +210,9 @@ html[data-theme="light"] .panel .icon-btn, html[data-theme="light"] .topbar .ico
 }
 .post-head strong { display: block; font-size: 14px; font-weight: 600; }
 .post-head small { color: rgba(255,255,255,0.78); font-size: 12px; }
-.today { margin-left: auto; font-size: 12px; color: rgba(255,255,255,0.7); }
+.post-head > div { min-width: 0; flex: 1; }
+.post-head small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.today { margin-left: auto; flex: none; font-size: 12px; color: rgba(255,255,255,0.7); }
 
 .rail {
   position: absolute;

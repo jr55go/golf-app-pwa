@@ -526,13 +526,13 @@ function renderFeed() {
         <div class="scrim"></div>
         <header class="post-head">
           <span class="avatar" style="background:${COLORS[card.element.pillar] || "#444"}">${escapeHtml(card.element.title.slice(0, 1))}</span>
-          <div><strong>${escapeHtml(card.element.title)}</strong><small>${escapeHtml(card.element.pillar)}</small></div>
+          <div><strong>${escapeHtml(card.element.title)}</strong><small>${escapeHtml(elementLine(card))}</small></div>
           <span class="today">Today</span>
         </header>
         ${stageFor(card)}
         <div class="rail">
           <button data-complete="${card.id}" type="button"><span class="glyph">✓</span><small>Done</small></button>
-          <button data-open="${card.id}" type="button"><span class="glyph">☰</span><small>Plan</small></button>
+          <button data-open="${card.id}" type="button" aria-label="Plan details" title="Plan details"><span class="glyph">▤</span><small>Plan</small></button>
           <button data-reflect="${card.id}" type="button"><span class="glyph">✎</span><small>Reflect</small></button>
           ${card.payload?.url ? `<a href="${escapeHtml(card.payload.url)}" target="_blank" rel="noreferrer"><span class="glyph">↗</span><small>Source</small></a>` : `<button type="button" disabled><span class="glyph">↗</span><small>Source</small></button>`}
         </div>
@@ -563,7 +563,7 @@ function openSheet(card, mode) {
     <div class="sheet-card" id="sheet-card">
       <div class="handle" id="sheet-handle"></div>
       <h2>${mode === "reflect" ? escapeHtml(card.element.title) : "Today's plan"}</h2>
-      <p class="meta">${escapeHtml(payload.when || "")} · ${escapeHtml(card.element.title)}</p>
+      <p class="meta">${escapeHtml(payload.when || "")} · ${escapeHtml((payload.elements || []).map((item) => item.title).join(" · ") || card.element.title)}</p>
       ${mode === "reflect" ? `<textarea data-note="${card.id}" placeholder="Write a line">${escapeHtml(note)}</textarea>` : `
         <p class="plan-what">${escapeHtml(payload.what || "")}</p>
         <p><strong>How</strong> ${escapeHtml(payload.how || "")}</p>
@@ -601,6 +601,24 @@ function ring(done, goal = 7) {
   return `<svg class="ring-progress" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="rgba(127,127,127,0.35)" stroke-width="3"/><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="${circ}" stroke-dashoffset="${circ * (1 - pct)}" transform="rotate(-90 14 14)"/></svg>`;
 }
 
+function historyValue(row) {
+  const values = row.values || {};
+  if (values.makes != null || values.attempts != null) return `${values.makes || 0}/${values.attempts || 0} makes`;
+  if (values.sets != null) return `${values.sets} sets`;
+  if (values.ounces != null) return `${values.ounces} oz`;
+  if (values.choice) return `Selected: ${values.choice}`;
+  if (values.text) return `"${values.text}"`;
+  if (values.listenSeconds) return `${values.listenSeconds}s listened`;
+  if (values.reps != null) return `${values.reps} reps`;
+  return row.note || "";
+}
+
+function elementLine(card) {
+  const elements = card.payload?.elements || [];
+  if (elements.length > 1) return elements.map((item) => item.title).join(" · ");
+  return card.element?.pillar || "";
+}
+
 function formatStamp(value) {
   if (!value) return "";
   const date = new Date(value);
@@ -633,6 +651,7 @@ async function showHistory(date) {
     </div>
     <p class="meta">First ${escapeHtml(formatStamp(history.summary?.first) || "—")} · Last ${escapeHtml(formatStamp(history.summary?.last) || "—")}</p>
     <p class="meta">Week ${escapeHtml(history.week?.start || "")}–${escapeHtml(history.week?.end || "")}: ${history.week?.completions || 0} actions, ${history.week?.skips || 0} skips, ${history.week?.activeDays || 0} days, level ${history.week?.level || 1}</p>
+    <p class="meta">Coverage: ${history.week?.covered || 0}/${history.week?.elementTotal || 66} goals this week</p>
     <p class="meta">${(history.game?.quests || []).map((quest) => `${quest.title} ${quest.progress}/${quest.target}`).join(" · ")}</p>
     <div class="history-list">
       ${(history.recent || []).map((row) => `
@@ -640,7 +659,7 @@ async function showHistory(date) {
           <strong>${escapeHtml(formatStamp(row.completedAt))} · ${escapeHtml(row.goal)}</strong>
           <p>${escapeHtml(row.pillar)} · planned ${escapeHtml(row.plannedStart || "—")}</p>
           <p>${escapeHtml(row.action || "")}</p>
-          <p>${escapeHtml(row.values?.score != null ? `Score ${row.values.score}` : row.values?.ounces != null ? `${row.values.ounces} oz` : row.values?.reps != null ? `${row.values.reps} reps` : row.note || "")}</p>
+          <p>${escapeHtml(historyValue(row))}</p>
         </div>
       `).join("") || `<p class="meta">No completions this day.</p>`}
     </div>`;
@@ -740,6 +759,20 @@ function showBurst() {
   setTimeout(() => burst.classList.add("hidden"), 520);
 }
 
+function completionValues(card, cardId) {
+  const widget = card?.payload?.widget || "";
+  if (widget === "ounces") return { ounces: state.ounces[cardId] || 0 };
+  if (widget === "sets") return { sets: state.reps[cardId] || 0 };
+  if (widget === "score") return { makes: state.scores[cardId]?.makes || 0, attempts: state.scores[cardId]?.attempts || 0 };
+  if (widget === "scenario" || widget === "quiz") return { choice: state.trivia[cardId] || "" };
+  if (widget === "journal") return { text: state.notes[cardId] || "" };
+  if (widget === "gratitude") return { text: (state.gratitude[cardId] || []).filter(Boolean).join(" · ") };
+  if (widget === "reframe") return { text: state.reframe[cardId]?.cue || "" };
+  if (widget === "listen") return { listenSeconds: state.listen[cardId]?.seconds || 0 };
+  if (state.reps[cardId]) return { reps: state.reps[cardId] };
+  return {};
+}
+
 async function complete(cardId) {
   if (state.completing) return;
   state.completing = true;
@@ -756,18 +789,7 @@ async function complete(cardId) {
       body: {
         quick: Boolean(state.quickComplete),
         note: state.notes[cardId] || "",
-        values: {
-          ounces: state.ounces[cardId] || 0,
-          reps: state.reps[cardId] || 0,
-          score: state.scores[cardId]?.makes || 0,
-          attempts: state.scores[cardId]?.attempts || 0,
-          gratitude: state.gratitude[cardId] || [],
-          reframe: state.reframe[cardId] || {},
-          checklist: state.checks[cardId] || {},
-          listenSeconds: state.listen[cardId]?.seconds || 0,
-          trivia: state.trivia[cardId] || "",
-          planned: card?.payload?.when || "",
-        },
+        values: completionValues(card, cardId),
       },
     });
     state.data.history = await api("/api/history");

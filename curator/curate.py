@@ -406,39 +406,8 @@ def write_feed(db: sqlite3.Connection, date: str, content: dict) -> int:
             "INSERT INTO feed_days (date, created_at, refresh_count) VALUES (?, ?, 0)",
             (date, datetime.now(timezone.utc).isoformat()),
         )
-        for index, item in enumerate(ranked):
-            element_id, goal, pillar = item[3], item[4], item[5]
-            kind = kind_for(goal, index)
-            payload = payload_for(kind, content, index, goal, pillar)
-            db.execute(
-                "INSERT INTO feed_cards (date, element_id, position, kind, payload, status) VALUES (?, ?, ?, ?, ?, 'active')",
-                (date, element_id, index, payload["kind"], json.dumps(payload)),
-            )
-        return len(ranked)
-    updated = 0
-    cards = db.execute(
-        "SELECT id, element_id, position FROM feed_cards WHERE date = ? AND status = 'active'",
-        (date,),
-    ).fetchall()
-    titles = {item[3]: (item[4], item[5]) for item in ranked}
-    for card_id, element_id, position in cards:
-        goal, pillar = titles.get(element_id, ("", ""))
-        if not goal:
-            row = db.execute(
-                "SELECT e.title, p.name FROM elements e JOIN pillars p ON p.id = e.pillar_id WHERE e.id = ?",
-                (element_id,),
-            ).fetchone()
-            if not row:
-                continue
-            goal, pillar = row
-        kind = kind_for(goal, position)
-        payload = payload_for(kind, content, position, goal, pillar)
-        db.execute(
-            "UPDATE feed_cards SET kind = ?, payload = ? WHERE id = ?",
-            (payload["kind"], json.dumps(payload), card_id),
-        )
-        updated += 1
-    return updated
+    # The daily coach plan owns card count and prescriptions. Do not rewrite them here.
+    return db.execute("SELECT COUNT(*) FROM feed_cards WHERE date = ?", (date,)).fetchone()[0]
 
 
 def acquire_lock(data_dir: str):
@@ -480,7 +449,7 @@ def main() -> int:
         if "elements" not in tables or "goal_completions" not in tables:
             return 0
         content = load_content(db)
-        written = write_feed(db, target_date(local_now()), content)
+        write_feed(db, target_date(local_now()), content)
         db.commit()
         root = os.path.dirname(os.path.dirname(__file__))
         subprocess = __import__("subprocess")
@@ -489,6 +458,7 @@ def main() -> int:
             cwd=root,
             check=False,
         )
+        written = db.execute("SELECT COUNT(*) FROM feed_cards WHERE date = ?", (target_date(local_now()),)).fetchone()[0]
         print(f"curator wrote {written} cards")
         return 0
     finally:

@@ -108,7 +108,8 @@ export async function ensureTodayFeed(db, dataDir) {
   } else {
     const sample = db.prepare("SELECT payload FROM feed_cards WHERE date = ? LIMIT 1").get(date);
     const payload = sample ? JSON.parse(sample.payload) : {};
-    if (!payload.when) applyDailyPlan(db, date);
+    const count = db.prepare("SELECT COUNT(*) AS n FROM feed_cards WHERE date = ? AND status = 'active'").get(date).n;
+    if (!payload.when || payload.planVersion !== 3 || count > 22) applyDailyPlan(db, date);
   }
   return date;
 }
@@ -117,7 +118,8 @@ export function feedView(db) {
   const date = todayDate(db);
   const day = db.prepare("SELECT * FROM feed_days WHERE date = ?").get(date);
   const cards = db.prepare("SELECT * FROM feed_cards WHERE date = ? AND status = 'active' ORDER BY position, id").all(date).map((row) => cardFromRow(db, row));
-  const total = db.prepare("SELECT COUNT(*) AS n FROM elements").get().n;
+  const elementTotal = db.prepare("SELECT COUNT(*) AS n FROM elements").get().n;
+  const assigned = db.prepare("SELECT COUNT(*) AS n FROM feed_cards WHERE date = ?").get(date).n;
   const developed = db.prepare("SELECT COUNT(*) AS n FROM elements WHERE developed = 1").get().n;
   const doneToday = db.prepare("SELECT COUNT(*) AS n FROM feed_cards WHERE date = ? AND status = 'done'").get(date).n;
   const touched = db.prepare("SELECT COUNT(DISTINCT element_id) AS n FROM goal_completions").get().n;
@@ -129,7 +131,8 @@ export function feedView(db) {
     remaining: cards.length,
     doneToday,
     developed,
-    total,
+    total: assigned,
+    elementTotal,
     touched,
     cards,
     week: { ...weekSettings(db), skipThreshold: gameView(db).skipThreshold },
@@ -160,6 +163,22 @@ export function refreshFeed(db) {
   return feedView(db);
 }
 
+function valuesFor(payload, body) {
+  const raw = body.values && typeof body.values === "object" ? body.values : {};
+  const widget = payload.widget || payload.checkin || "";
+  if (widget === "ounces") return { ounces: Number(raw.ounces) || 0 };
+  if (widget === "sets") return { sets: Number(raw.sets || raw.reps) || 0 };
+  if (widget === "score") return { makes: Number(raw.makes ?? raw.score) || 0, attempts: Number(raw.attempts) || 0 };
+  if (widget === "scenario" || widget === "quiz") return { choice: String(raw.choice || raw.trivia || raw.scenario || "") };
+  if (widget === "journal" || widget === "gratitude" || widget === "reframe") {
+    const text = raw.text || raw.note || (Array.isArray(raw.gratitude) ? raw.gratitude.filter(Boolean).join(" · ") : "") || raw.reframe?.cue || "";
+    return { text: String(text).slice(0, 280) };
+  }
+  if (widget === "listen") return { listenSeconds: Number(raw.listenSeconds) || 0 };
+  if (raw.reps) return { reps: Number(raw.reps) || 0 };
+  return {};
+}
+
 function phoenixStamp(date = now()) {
   const zone = "America/Phoenix";
   const parts = zonedParts(date, zone);
@@ -176,26 +195,32 @@ export function completeCard(db, cardId, body = {}) {
   const actionTitle = payload.what || payload.prompt || "";
   const action = db.prepare("SELECT id FROM actions WHERE element_id = ? ORDER BY sort_order LIMIT 1").get(card.element_id);
   const completedAt = phoenixStamp(now());
-  const values = body.values && typeof body.values === "object" ? body.values : {};
+  const values = valuesFor(payload, body);
   if (body.note) values.note = String(body.note).slice(0, 500);
   if (body.quick) values.quick = true;
   db.prepare("UPDATE feed_cards SET status = 'done', action_id = ?, completed_at = ? WHERE id = ?").run(action?.id || null, completedAt, cardId);
-  db.prepare(`
+  const credited = (payload.elements || []).map((item) => item.id).filter(Boolean);
+  const elementIds = credited.length ? credited : [card.element_id];
+  const insertCompletion = db.prepare(`
     INSERT INTO goal_completions (date, element_id, action_id, card_id, note, completed_at, action_title, planned_start, planned_end, values_json, timezone)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `).run(
-    date,
-    card.element_id,
-    action?.id || null,
-    cardId,
-    body.note ? String(body.note).slice(0, 500) : null,
-    completedAt,
-    actionTitle,
-    card.planned_start || payload.when || "",
-    card.planned_end || payload.when || "",
-    JSON.stringify(values),
-    "America/Phoenix"
-  );
+  `);
+  for (const elementId of elementIds) {
+    const elementAction = db.prepare("SELECT id FROM actions WHERE element_id = ? ORDER BY sort_order LIMIT 1").get(elementId);
+    insertCompletion.run(
+      date,
+      elementId,
+      elementAction?.id || action?.id || null,
+      cardId,
+      body.note ? String(body.note).slice(0, 500) : null,
+      completedAt,
+      actionTitle,
+      card.planned_start || payload.when || "",
+      card.planned_end || payload.when || "",
+      JSON.stringify(values),
+      "America/Phoenix"
+    );
+  }
   const element = db.prepare(`
     SELECT p.name AS pillar FROM elements e JOIN pillars p ON p.id = e.pillar_id WHERE e.id = ?
   `).get(card.element_id);
@@ -241,20 +266,34 @@ export function setDeveloped(db, elementId, developed) {
 export function historyView(db, date = "") {
   const day = date || todayDate(db);
   const rows = db.prepare(`
-    SELECT c.date, c.completed_at AS completedAt, c.note, c.action_title AS actionTitle, c.planned_start AS plannedStart,
+    SELECT c.card_id AS cardId, c.date, c.completed_at AS completedAt, c.note, c.action_title AS actionTitle, c.planned_start AS plannedStart,
       c.values_json AS valuesJson, e.title AS goal, p.name AS pillar, a.title AS action
     FROM goal_completions c
     JOIN elements e ON e.id = c.element_id
     JOIN pillars p ON p.id = e.pillar_id
     LEFT JOIN actions a ON a.id = c.action_id
     WHERE c.date = ?
-    ORDER BY c.completed_at ASC
-  `).all(day).map((row) => ({
-    ...row,
-    action: row.actionTitle || row.action,
-    values: row.valuesJson ? JSON.parse(row.valuesJson) : {},
-  }));
-  const total = db.prepare("SELECT COUNT(*) AS n FROM elements").get().n;
+    ORDER BY c.completed_at ASC, c.id ASC
+  `).all(day);
+  const grouped = [];
+  const byCard = new Map();
+  for (const row of rows) {
+    const key = row.cardId || `${row.completedAt}:${row.actionTitle}`;
+    if (!byCard.has(key)) {
+      const item = {
+        ...row,
+        action: row.actionTitle || row.action,
+        values: row.valuesJson ? JSON.parse(row.valuesJson) : {},
+        goals: [row.goal],
+      };
+      byCard.set(key, item);
+      grouped.push(item);
+    } else {
+      byCard.get(key).goals.push(row.goal);
+    }
+  }
+  for (const item of grouped) item.goal = item.goals.join(" · ");
+  const assigned = db.prepare("SELECT COUNT(*) AS n FROM feed_cards WHERE date = ?").get(day).n;
   const stamps = rows.map((row) => row.completedAt).filter(Boolean);
   const byElement = db.prepare(`
     SELECT e.id, e.title, p.name AS pillar, COUNT(c.id) AS completions
@@ -266,11 +305,11 @@ export function historyView(db, date = "") {
   `).all();
   return {
     date: day,
-    recent: rows,
+    recent: grouped,
     byElement,
     summary: {
-      completed: rows.length,
-      total,
+      completed: grouped.length,
+      total: assigned,
       first: stamps[0] || "",
       last: stamps[stamps.length - 1] || "",
     },

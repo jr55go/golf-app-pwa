@@ -111,10 +111,18 @@
     {
       "name": "Nine-hole scoring focus",
       "setup": "Play 9 holes, own ball.",
-      "reps": 9,
       "pass": "Note GIR, up-and-down, and three-putts",
       "minutes": 110,
       "how": "Play one ball. Write the shot that cost or saved each side."
+    }
+  ],
+  "environment": [
+    {
+      "name": "Wind, lie, and temperature read",
+      "setup": "Three balls. Before each swing, call wind direction, lie angle, and whether the air is cool or warm.",
+      "minutes": 16,
+      "how": "Write the three reads, pick the club from that read, then hit. If the read changes, change the club or the start line before you swing. Score whether the called adjustment matched the ball flight.",
+      "pass": "2 of 3 adjustments match the flight"
     }
   ]
 }

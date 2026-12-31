@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { getSetting, setSetting } from "./db.js";
 import { PILLARS } from "./harada.js";
+import { buildAssignedPlan } from "./day-plan.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -235,7 +236,7 @@ function gymKeyForDay(day, week) {
   return cycle[day] || "recovery";
 }
 
-function buildSessions(date, week, taper) {
+export function buildSessions(date, week, taper) {
   const day = weekdayKey(date);
   const hours = week.hours?.[day] || DEFAULT_WEEK.hours[day];
   let cursor = Math.max(minutes(week.wake || "06:00") + 15, minutes(hours.start));
@@ -627,27 +628,7 @@ function attachSpotify(db, date, cards) {
 }
 
 export function buildDailyPlan(db, date) {
-  const week = weekSettings(db);
-  const taper = tournamentSoon(date, week.tournamentDate);
-  const sessions = buildSessions(date, week, taper);
-  const elements = db.prepare(`
-    SELECT e.id, e.title, p.name AS pillar
-    FROM elements e JOIN pillars p ON p.id = e.pillar_id
-    WHERE e.developed = 0
-    ORDER BY p.sort_order, e.sort_order
-  `).all();
-  const titleCounts = new Map();
-  for (const element of elements) titleCounts.set(element.title, (titleCounts.get(element.title) || 0) + 1);
-  for (const element of elements) element.repeated = (titleCounts.get(element.title) || 0) > 1;
-  const cards = elements.map((element) => ({
-    elementId: element.id,
-    title: element.title,
-    pillar: element.pillar,
-    prescription: prescribe(db, element, date, week, sessions, taper),
-  }));
-  cards.sort((a, b) => a.prescription.startMin - b.prescription.startMin || a.elementId - b.elementId);
-  attachSpotify(db, date, cards);
-  return { date, taper, sessions, cards, week };
+  return buildAssignedPlan(db, date);
 }
 
 export function applyDailyPlan(db, date) {
@@ -657,28 +638,49 @@ export function applyDailyPlan(db, date) {
     ON CONFLICT(date) DO UPDATE SET payload = excluded.payload
   `).run(date, JSON.stringify(plan), new Date().toISOString());
 
-  const existing = db.prepare("SELECT id, element_id, status FROM feed_cards WHERE date = ?").all(date);
-  if (!existing.length) {
-    db.prepare("INSERT OR IGNORE INTO feed_days (date, created_at, refresh_count) VALUES (?, ?, 0)").run(date, new Date().toISOString());
-    const insert = db.prepare(`
-      INSERT INTO feed_cards (date, element_id, position, kind, payload, status, planned_start, planned_end)
-      VALUES (?, ?, ?, ?, ?, 'active', ?, ?)
-    `);
-    plan.cards.forEach((card, index) => {
-      insert.run(date, card.elementId, index, card.prescription.kind, JSON.stringify(card.prescription), card.prescription.when, card.prescription.when);
-    });
-    return plan;
+  db.prepare("INSERT OR IGNORE INTO feed_days (date, created_at, refresh_count) VALUES (?, ?, 0)").run(date, new Date().toISOString());
+  const existing = db.prepare("SELECT id, status, payload FROM feed_cards WHERE date = ?").all(date);
+  const stale = existing.some((row) => {
+    try { return JSON.parse(row.payload).planVersion !== 3; } catch { return true; }
+  }) || existing.filter((row) => row.status === "active").length > 22;
+  if (stale && existing.length) {
+    db.prepare("DELETE FROM feed_cards WHERE date = ? AND status = 'active'").run(date);
+    try { db.prepare("DELETE FROM feed_stream WHERE date = ?").run(date); } catch { /* stream table may not exist yet */ }
   }
-
-  const byElement = new Map(plan.cards.map((card, index) => [card.elementId, { ...card, position: index }]));
+  const current = db.prepare("SELECT id, element_id, status, payload FROM feed_cards WHERE date = ?").all(date);
+  const doneKeys = new Set(current.filter((row) => row.status === "done").map((row) => {
+    try { return JSON.parse(row.payload).planKey || ""; } catch { return ""; }
+  }));
+  const activeByKey = new Map();
+  for (const row of current.filter((item) => item.status === "active")) {
+    try { activeByKey.set(JSON.parse(row.payload).planKey, row); } catch { /* rebuild below */ }
+  }
+  const insert = db.prepare(`
+    INSERT INTO feed_cards (date, element_id, position, kind, payload, status, planned_start, planned_end)
+    VALUES (?, ?, ?, ?, ?, 'active', ?, ?)
+  `);
   const update = db.prepare(`
-    UPDATE feed_cards SET position = ?, kind = ?, payload = ?, planned_start = ?, planned_end = ?
+    UPDATE feed_cards SET element_id = ?, position = ?, kind = ?, payload = ?, planned_start = ?, planned_end = ?
     WHERE id = ? AND status = 'active'
   `);
-  for (const row of existing) {
-    const card = byElement.get(row.element_id);
-    if (!card || row.status !== "active") continue;
-    update.run(card.position, card.prescription.kind, JSON.stringify(card.prescription), card.prescription.when, card.prescription.when, row.id);
+  const keep = new Set();
+  plan.cards.forEach((card, index) => {
+    card.prescription.planKey = card.key;
+    if (doneKeys.has(card.key)) return;
+    const payload = JSON.stringify(card.prescription);
+    const row = activeByKey.get(card.key);
+    if (row) {
+      update.run(card.elementId, index, card.prescription.kind, payload, card.prescription.when, card.when || card.prescription.when, row.id);
+      keep.add(row.id);
+    } else {
+      insert.run(date, card.elementId, index, card.prescription.kind, payload, card.prescription.when, card.prescription.when);
+    }
+  });
+  for (const row of current.filter((item) => item.status === "active")) {
+    if (!keep.has(row.id) && activeByKey.size) {
+      const still = [...activeByKey.values()].some((item) => item.id === row.id && keep.has(item.id));
+      if (!still) db.prepare("DELETE FROM feed_cards WHERE id = ? AND status = 'active'").run(row.id);
+    }
   }
   return plan;
 }
