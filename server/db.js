@@ -320,6 +320,7 @@ function migrateCoachSchema(db) {
   addColumn(db, "goal_completions", "planned_end", "TEXT");
   addColumn(db, "goal_completions", "values_json", "TEXT");
   addColumn(db, "goal_completions", "timezone", "TEXT");
+  addColumn(db, "feed_days", "plan_version", "INTEGER NOT NULL DEFAULT 0");
 }
 
 function seedHarada(db) {

@@ -7,7 +7,7 @@ import { getSetting } from "./db.js";
 import { dateInZone } from "./time.js";
 import { refreshContentCache } from "./curator.js";
 import { CENTRAL_GOAL } from "./harada.js";
-import { applyDailyPlan, swapCard, weekSettings } from "./plan.js";
+import { applyDailyPlan, dayPlanIsCurrent, swapCard, weekSettings } from "./plan.js";
 import { awardCompletion, gameView, weeklySummary } from "./game.js";
 import { clearLock, lockState, resetStream } from "./stream.js";
 import { spotifyStatus } from "./soloist.js";
@@ -106,10 +106,7 @@ export async function ensureTodayFeed(db, dataDir) {
     await buildFeedFromCache(db, date);
     kickCurator(dataDir);
   } else {
-    const sample = db.prepare("SELECT payload FROM feed_cards WHERE date = ? LIMIT 1").get(date);
-    const payload = sample ? JSON.parse(sample.payload) : {};
-    const count = db.prepare("SELECT COUNT(*) AS n FROM feed_cards WHERE date = ? AND status = 'active'").get(date).n;
-    if (payload.planVersion !== 13 || count > 9) applyDailyPlan(db, date);
+    if (!dayPlanIsCurrent(db, date)) applyDailyPlan(db, date);
   }
   return date;
 }
