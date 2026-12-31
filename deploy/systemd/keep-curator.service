@@ -1,0 +1,11 @@
+[Unit]
+Description=Keep daily Harada curator
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=%h/.config/keep-accountability/env
+WorkingDirectory=%h/src/keep
+ExecStart=/usr/bin/python3 %h/src/keep/curator/curate.py
+Nice=10
+NoNewPrivileges=true

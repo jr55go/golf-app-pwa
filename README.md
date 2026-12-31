@@ -4,20 +4,32 @@
 git clone https://github.com/jr55go/golf-app-pwa.git && cd golf-app-pwa && ./scripts/setup.sh
 ```
 
-Personal accountability PWA for one golfer. Tick daily items, run a practice timer, take moderate penalties when a day is missed, and keep a reward-fund ledger. Data stays on the machine in SQLite.
+Private Harada Method PWA. The home screen is one full-screen vertical feed of development goals. Data stays on the machine in SQLite.
 
 This setup is written so it does **not** take over ports, Tailscale serve, or other services already on the machine.
 
 ## What you get
 
-- Today checklist with weekday schedules, optional times, and deadlines
-- Golf practice: timer that survives closing the app, areas, drills, optional scores, minute or count targets
-- Penalties when a day closes, including days the app was not opened, with a daily cap and rest/sick days
-- Reward fund ledger: earn, transfer, spend, optional weekly cap and savings goal
-- History: streaks, recent days, practice minutes, time by area, drill scores
-- First-run setup so example items can be confirmed or replaced before penalties start
+- A continuous full-screen feed of outstanding Open Window goals
+- Actions for each goal, daily completion, pull to refresh, and a next-day reset
+- Map and history kept off the home screen
+- A daily curator that matches existing Spotify, Lichess, Open Trivia, NASA, Openverse, and MusicBrainz content to the day's goals
 
-Default timezone is `America/Phoenix`. Everything seeded is editable.
+Default timezone is `America/Phoenix`. Set `SPOTIFY_API_KEY` in the environment file. Do not commit that key.
+
+A key that starts with `spak_` is a Spotify Soloist key. It is not a Web API token. Soloist stays off unless `KEEP_SOLOIST=1`. When that key is present, setup asks whether to enable Soloist and sets the flag only if you say yes.
+
+If you enable it, setup downloads the official Soloist build for this machine from Spotify, saves the key with `soloist setup-api-key` on stdin, and starts `keep-soloist.service`. The player is a Spotify Connect device named Keep. Its WebSocket binds to `127.0.0.1` on a free port that setup shows and asks you to confirm. After install, open the Spotify app on the same network and pick Keep. Premium is required. Builds expire after 90 days; update downloads a newer official build. Do not redistribute the Soloist binary.
+
+Keep proxies play, pause, and status to that local WebSocket. Music posts show album art from Spotify oEmbed or the Cover Art Archive, plus Open in Spotify. If Keep is not paired, the post still renders and shows Connect Keep in Spotify. Track URIs come from MusicBrainz links to open.spotify.com when those exist, and from the curated playlist URIs in `curator/spotify-tracks.json`. If you later add `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET`, Keep also uses Web API client-credentials search.
+
+NASA picture-of-the-day images are used only on science and curiosity cards. Other photo cards use openly licensed Openverse images searched with the element's own terms, then Wikimedia Commons if needed. The curator stores those URLs and credits and reuses them for the day. If no relevant image exists, the card is a large-type gradient post.
+
+The chart seeded here follows the supplied Harada map. Professional development lists 10 goals, so the map has 66 elements. The screens count the goals that are actually stored.
+
+SQLite in `~/.local/share/keep-accountability` is the default store. Supabase is optional. Apply `deploy/supabase.sql` in the Supabase SQL editor, then set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in the environment file. The service role key stays on the server.
+
+On a systemd install, `keep-curator.timer` runs `curator/curate.py` once a day at 23:50 local time. The curator does not listen on a port. It reads the shared SQLite store, fetches API content, and writes the next day's feed. If it has not run, the app builds the feed itself. Set `KEEP_MODEL_URL` only when an existing local OpenAI-compatible or Ollama endpoint should help with ranking. Keep does not start, stop, or download models.
 
 ## Setup
 
@@ -51,6 +63,7 @@ Useful commands:
 
 ```bash
 systemctl --user status keep-accountability
+systemctl --user status keep-curator.timer
 journalctl --user -u keep-accountability -f
 ```
 
@@ -112,7 +125,7 @@ systemctl --user status keep-accountability
 
 The app needs the host reachable on Tailscale. Brief offline periods show the last loaded day; saving waits until the connection returns.
 
-On first open, confirm or edit the example items, then tap **Start tracking**. Penalties do not accrue before that.
+The home screen is today's feed. Swipe vertically, double-tap or use the check to complete a post, and open Actions from the right-hand rail.
 
 ## Backups
 
@@ -157,6 +170,5 @@ DATA_DIR=./data PORT=18787 HOST=127.0.0.1 npm start
 ## Notes
 
 - No login: the app is meant to stay on the tailnet only.
-- No bank connection: the reward fund is a ledger you update yourself.
-- Penalties stay moderate and are capped per day so they cannot pile up without limit.
-- Do not commit `~/.config/keep-accountability/env` or any tailnet hostname.
+- SQLite is the default store. Supabase is used only when both server-side credentials are set.
+- Do not commit `~/.config/keep-accountability/env`, the Spotify key, the Supabase service role key, or any tailnet hostname.

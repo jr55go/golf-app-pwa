@@ -3,38 +3,19 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import { openDatabase } from "./db.js";
+import { refreshSoloistStatus, soloistPause, soloistPlay, spotifyStatus, startSoloist } from "./soloist.js";
+import { supabaseConfigured, syncSupabase } from "./supabase.js";
 import {
-  addDrillScore,
-  archiveItem,
   bootstrap,
-  completeCheck,
-  completeOnboarding,
-  createArea,
-  createItem,
-  fundView,
+  completeCard,
+  feedView,
   historyView,
   httpError,
-  itemDetail,
-  listAreas,
-  listItems,
-  logPractice,
-  markRest,
-  owedPenalties,
-  recentPenalties,
-  resolvePenalty,
-  setPracticeNote,
-  settingsView,
-  spendFromFund,
-  startTimer,
-  stopTimer,
-  todayView,
-  toggleDrill,
-  transferPending,
-  uncompleteCheck,
-  updateArea,
-  updateItem,
-  updateSettings,
-} from "./logic.js";
+  mapView,
+  refreshFeed,
+  setDeveloped,
+  ensureTodayFeed,
+} from "./feed.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(__dirname, "public");
@@ -45,6 +26,11 @@ const port = Number(process.env.PORT || 18787);
 const host = process.env.HOST || "127.0.0.1";
 
 const db = openDatabase(dataDir);
+if (supabaseConfigured()) {
+  await syncSupabase(db, "both").catch((err) => {
+    console.error("Supabase sync failed; continuing with local SQLite", err.message);
+  });
+}
 const app = express();
 
 app.disable("x-powered-by");
@@ -57,9 +43,9 @@ function sendError(res, err) {
 }
 
 function wrap(fn) {
-  return (req, res) => {
+  return async (req, res) => {
     try {
-      res.json(fn(req, res));
+      res.json(await fn(req, res));
     } catch (err) {
       sendError(res, err);
     }
@@ -70,41 +56,35 @@ app.get("/api/health", (_req, res) => {
   res.json({ ok: true, service: "keep-accountability" });
 });
 
-app.get("/api/bootstrap", wrap(() => bootstrap(db)));
-app.get("/api/today", wrap(() => todayView(db)));
-app.get("/api/settings", wrap(() => settingsView(db)));
-app.patch("/api/settings", wrap((req) => updateSettings(db, req.body || {})));
-app.post("/api/onboarding/complete", wrap(() => completeOnboarding(db)));
-
-app.get("/api/items", wrap(() => listItems(db, { includeArchived: true }).map((item) => itemDetail(db, item.id))));
-app.post("/api/items", wrap((req) => createItem(db, req.body || {})));
-app.get("/api/items/:id", wrap((req) => itemDetail(db, Number(req.params.id))));
-app.patch("/api/items/:id", wrap((req) => updateItem(db, Number(req.params.id), req.body || {})));
-app.post("/api/items/:id/archive", wrap((req) => archiveItem(db, Number(req.params.id), req.body?.archived !== false)));
-
-app.get("/api/areas", wrap(() => listAreas(db, { includeArchived: true })));
-app.post("/api/areas", wrap((req) => createArea(db, req.body?.name)));
-app.patch("/api/areas/:id", wrap((req) => updateArea(db, Number(req.params.id), req.body || {})));
-
-app.post("/api/today/:id/complete", wrap((req) => completeCheck(db, Number(req.params.id), req.body?.note)));
-app.post("/api/today/:id/uncomplete", wrap((req) => uncompleteCheck(db, Number(req.params.id))));
-app.post("/api/practice/:id/start", wrap((req) => startTimer(db, Number(req.params.id), req.body?.areaId)));
-app.post("/api/practice/stop", wrap((req) => stopTimer(db, req.body?.count)));
-app.post("/api/practice/:id/log", wrap((req) => logPractice(db, Number(req.params.id), req.body || {})));
-app.post("/api/practice/:id/note", wrap((req) => setPracticeNote(db, Number(req.params.id), req.body?.note)));
-app.post("/api/drills/:id/toggle", wrap((req) => toggleDrill(db, Number(req.params.id), Boolean(req.body?.checked))));
-app.post("/api/drills/:id/score", wrap((req) => addDrillScore(db, Number(req.params.id), req.body || {})));
-
-app.post("/api/days/rest", wrap((req) => markRest(db, req.body?.rest !== false)));
-
-app.get("/api/penalties", wrap(() => ({ owed: owedPenalties(db), recent: recentPenalties(db) })));
-app.post("/api/penalties/:id/resolve", wrap((req) => resolvePenalty(db, Number(req.params.id), req.body?.status || "done")));
-
-app.get("/api/fund", wrap(() => fundView(db)));
-app.post("/api/fund/transfer", wrap((req) => transferPending(db, req.body?.amountCents)));
-app.post("/api/fund/spend", wrap((req) => spendFromFund(db, req.body?.amountCents, req.body?.note)));
-
+app.get("/api/bootstrap", wrap(async () => bootstrap(db, dataDir)));
+app.get("/api/feed", wrap(async () => {
+  await ensureTodayFeed(db, dataDir);
+  return feedView(db);
+}));
+app.post("/api/feed/refresh", wrap(async () => {
+  await ensureTodayFeed(db, dataDir);
+  const feed = refreshFeed(db);
+  if (supabaseConfigured()) await syncSupabase(db, "push").catch((err) => console.error("Supabase push failed", err.message));
+  return feed;
+}));
+app.post("/api/cards/:id/complete", wrap(async (req) => {
+  const feed = completeCard(db, Number(req.params.id), req.body || {});
+  if (supabaseConfigured()) await syncSupabase(db, "push").catch((err) => console.error("Supabase push failed", err.message));
+  return feed;
+}));
+app.get("/api/map", wrap(() => mapView(db)));
+app.post("/api/elements/:id/developed", wrap(async (req) => {
+  const map = setDeveloped(db, Number(req.params.id), req.body?.developed !== false);
+  if (supabaseConfigured()) await syncSupabase(db, "push").catch((err) => console.error("Supabase push failed", err.message));
+  return map;
+}));
 app.get("/api/history", wrap(() => historyView(db)));
+app.get("/api/spotify/status", wrap(async () => {
+  await refreshSoloistStatus(dataDir);
+  return spotifyStatus();
+}));
+app.post("/api/spotify/play", wrap(async (req) => soloistPlay(req.body?.uri || "")));
+app.post("/api/spotify/pause", wrap(async () => soloistPause()));
 
 app.use(express.static(publicDir, { extensions: ["html"], maxAge: "0" }));
 app.get("*", (req, res, next) => {
@@ -116,4 +96,7 @@ app.use((err, _req, res, _next) => sendError(res, err));
 
 app.listen(port, host, () => {
   console.log(`Keep listening on http://${host}:${port}`);
+  startSoloist(dataDir).catch((err) => {
+    console.error("Spotify Soloist did not start", err.message);
+  });
 });

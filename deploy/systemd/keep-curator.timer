@@ -1,0 +1,11 @@
+[Unit]
+Description=Run the Keep curator shortly before the local day starts
+
+[Timer]
+OnCalendar=*-*-* 23:50:00
+Timezone=America/Phoenix
+Persistent=true
+Unit=keep-curator.service
+
+[Install]
+WantedBy=timers.target

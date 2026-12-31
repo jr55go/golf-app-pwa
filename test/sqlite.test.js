@@ -10,7 +10,7 @@ test("storage driver opens, persists, and backs up without a native compiler", a
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "keep-sqlite-"));
   const db = openDatabase(dir);
   assert.ok(["node:sqlite", "sql.js"].includes(storageDriver));
-  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM items").get().n, 5);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM elements").get().n, 66);
   db.prepare("UPDATE settings SET value = ? WHERE key = ?").run("1", "onboarding_complete");
   const backupPath = path.join(dir, "backup.sqlite");
   await backupDatabase(db, backupPath);

@@ -17,13 +17,15 @@ RESERVED_PORTS=(
 MODE="interactive"
 APPLY_HOST=""
 APPLY_HTTPS=""
+APPLY_SOLOIST=""
+ENABLE_SOLOIST_FLAG=0
 
 usage() {
   cat <<'EOF'
 Usage:
   ./scripts/setup.sh
   ./scripts/setup.sh --dry-run
-  ./scripts/setup.sh --apply --host-port PORT --https-port PORT
+  ./scripts/setup.sh --apply --host-port PORT --https-port PORT [--soloist-port PORT]
   ./scripts/setup.sh --update
 
   --dry-run   Inspect and print the proposed ports. Changes nothing.
@@ -39,6 +41,8 @@ while [[ $# -gt 0 ]]; do
     --update) MODE="update" ;;
     --host-port) APPLY_HOST="${2:-}"; shift ;;
     --https-port) APPLY_HTTPS="${2:-}"; shift ;;
+    --soloist-port) APPLY_SOLOIST="${2:-}"; shift ;;
+    --enable-soloist) ENABLE_SOLOIST_FLAG=1 ;;
     --yes) KEEP_SETUP_ASSUME_YES=1 ;;
     -h|--help) usage; exit 0 ;;
     *) die "unknown argument: $1" ;;
@@ -105,6 +109,142 @@ pick_port() {
   return 1
 }
 
+spotify_key() {
+  local key="${SPOTIFY_API_KEY:-}"
+  if [[ -z "$key" && -f "$STATE_FILE" ]]; then
+    key="$(awk -F= '$1=="SPOTIFY_API_KEY" {print substr($0, index($0, "=") + 1); exit}' "$STATE_FILE")"
+  fi
+  printf '%s' "$key"
+}
+
+soloist_port_reserved() {
+  local port="$1"
+  [[ "$port" == "443" || "$port" == "17443" ]] && return 0
+  [[ -n "${HOST_PORT:-}" && "$port" == "$HOST_PORT" ]] && return 0
+  [[ -n "${HTTPS_PORT:-}" && "$port" == "$HTTPS_PORT" ]] && return 0
+  is_reserved "$port"
+}
+
+soloist_port_taken_by_other() {
+  local port="$1"
+  if [[ -n "${OWN_SOLOIST:-}" && "$OWN_SOLOIST" == "$port" ]] && port_in_list "$port" $LISTEN_PORTS; then
+    return 1
+  fi
+  if port_in_list "$port" $LISTEN_PORTS; then
+    return 0
+  fi
+  if port_in_list "$port" $DOCKER_PORTS $DOCKER_PS_PORTS; then
+    return 0
+  fi
+  if port_in_list "$port" $SERVE_BACKEND_PORTS; then
+    return 0
+  fi
+  return 1
+}
+
+soloist_port_available() {
+  local port="$1"
+  soloist_port_reserved "$port" && return 1
+  soloist_port_taken_by_other "$port" && return 1
+  return 0
+}
+
+pick_soloist_port() {
+  local port=18791
+  local n=0
+  while (( n < 400 )); do
+    if soloist_port_available "$port"; then
+      echo "$port"
+      return 0
+    fi
+    port=$((port + 1))
+    n=$((n + 1))
+  done
+  return 1
+}
+
+decide_soloist() {
+  KEEP_SOLOIST_VALUE=""
+  SOLOIST_PORT=""
+  SOLOIST_BIN_PATH=""
+  local key
+  key="$(spotify_key)"
+  if [[ "$MODE" == "update" && "${OWN_SOLOIST_ON:-}" == "1" ]]; then
+    KEEP_SOLOIST_VALUE=1
+  elif [[ "$key" == spak_* ]]; then
+    if [[ "$MODE" == "interactive" && -t 0 && "${KEEP_SETUP_ASSUME_YES:-}" != "1" ]]; then
+      local answer=""
+      read -r -p "SPOTIFY_API_KEY is a Soloist key. Enable Spotify Soloist on this machine? [y/N] " answer
+      if [[ "$answer" == "y" || "$answer" == "Y" ]]; then
+        KEEP_SOLOIST_VALUE=1
+      fi
+    elif [[ "${KEEP_SOLOIST_ANSWER:-}" == "yes" || "$ENABLE_SOLOIST_FLAG" == "1" || "${OWN_SOLOIST_ON:-}" == "1" ]]; then
+      KEEP_SOLOIST_VALUE=1
+    fi
+  elif [[ "${OWN_SOLOIST_ON:-}" == "1" ]]; then
+    KEEP_SOLOIST_VALUE=1
+  fi
+
+  if [[ "$KEEP_SOLOIST_VALUE" != "1" ]]; then
+    return 0
+  fi
+
+  if [[ "$MODE" == "apply" ]]; then
+    if [[ -n "$APPLY_SOLOIST" ]]; then
+      SOLOIST_PORT="$APPLY_SOLOIST"
+    elif [[ -n "${OWN_SOLOIST:-}" ]]; then
+      SOLOIST_PORT="$OWN_SOLOIST"
+    else
+      die "--apply needs --soloist-port from a reviewed dry run when Soloist is enabled."
+    fi
+    [[ "$SOLOIST_PORT" =~ ^[0-9]+$ ]] || die "reviewed Soloist port is invalid."
+    if [[ -n "${OWN_SOLOIST:-}" && "$OWN_SOLOIST" != "$SOLOIST_PORT" ]]; then
+      die "this install already uses Soloist port ${OWN_SOLOIST}. --apply will not change ports."
+    fi
+  elif [[ -n "${OWN_SOLOIST:-}" ]]; then
+    SOLOIST_PORT="$OWN_SOLOIST"
+  else
+    SOLOIST_PORT="$(pick_soloist_port)" || die "could not find a free Soloist WebSocket port."
+  fi
+
+  if soloist_port_reserved "$SOLOIST_PORT"; then
+    die "Soloist port ${SOLOIST_PORT} is reserved."
+  fi
+  if soloist_port_taken_by_other "$SOLOIST_PORT"; then
+    die "Soloist port ${SOLOIST_PORT} is no longer free."
+  fi
+  SOLOIST_BIN_PATH="${DATA_DIR}/soloist/bin/soloist"
+}
+
+install_soloist_build() {
+  [[ "${KEEP_SOLOIST_VALUE:-}" == "1" ]] || return 0
+  if [[ "${KEEP_SKIP_SOLOIST_DOWNLOAD:-}" == "1" ]]; then
+    echo "Skipping the Spotify Soloist download."
+    return 0
+  fi
+  local arch url tmp found
+  case "$(uname -m)" in
+    aarch64|arm64) arch="arm64" ;;
+    armv7l) arch="arm32" ;;
+    x86_64) arch="x86_64" ;;
+    *) die "Spotify Soloist has no official build for $(uname -m)." ;;
+  esac
+  url="https://soloist-builds.spotifycdn.com/soloist_release_${arch}.tar.gz"
+  mkdir -p "${DATA_DIR}/soloist/bin"
+  tmp="$(mktemp -d)"
+  echo "Downloading the official Spotify Soloist ${arch} build."
+  echo "Archive: ${url}"
+  echo "Builds expire after 90 days. Do not redistribute the binary."
+  curl --fail --location --silent --show-error -o "$tmp/soloist.tar.gz" "$url" \
+    || die "could not download Spotify Soloist from Spotify's URL."
+  tar -xzf "$tmp/soloist.tar.gz" -C "$tmp"
+  found="$(find "$tmp" -type f -name soloist | head -n 1)"
+  [[ -n "$found" ]] || die "the Soloist archive did not contain a soloist binary."
+  install -m 755 "$found" "$SOLOIST_BIN_PATH"
+  rm -rf "$tmp"
+  "$SOLOIST_BIN_PATH" --version >/dev/null || die "the downloaded Soloist build did not run."
+}
+
 choose_ports() {
   if [[ "$MODE" == "apply" ]]; then
     [[ "$APPLY_HOST" =~ ^[0-9]+$ && "$APPLY_HTTPS" =~ ^[0-9]+$ ]] \
@@ -168,6 +308,7 @@ choose_ports() {
 }
 
 choose_ports
+decide_soloist
 
 [[ "$HTTPS_PORT" != "443" ]] || die "refusing to use Tailscale HTTPS port 443."
 [[ "$HOST_PORT" =~ ^[0-9]+$ && "$HTTPS_PORT" =~ ^[0-9]+$ ]] || die "chosen ports are invalid."
@@ -192,12 +333,25 @@ print_plan() {
   echo "  Tailscale HTTPS:     https://${DNS_NAME}:${HTTPS_PORT}/"
   if [[ "$RUNTIME" == "systemd" ]]; then
     echo "  Start command:       systemctl --user enable --now ${SERVICE_NAME}"
+    echo "  Curator timer:       keep-curator.timer at 23:50 local, no listening port"
   else
     echo "  Docker command:      ${DOCKER[*]} compose -p ${PROJECT} up -d --build"
   fi
   echo "  Serve command:       ${TAILSCALE_WRITE[*]} serve --bg --https=${HTTPS_PORT} http://127.0.0.1:${HOST_PORT}"
   echo "  KEEP_HOST_PORT=${HOST_PORT}"
   echo "  KEEP_HTTPS_PORT=${HTTPS_PORT}"
+  if [[ "${KEEP_SOLOIST_VALUE:-}" == "1" ]]; then
+    echo "  Soloist:             keep-soloist.service"
+    echo "  Soloist WebSocket:   127.0.0.1:${SOLOIST_PORT}"
+    echo "  KEEP_SOLOIST=1"
+    echo "  KEEP_SOLOIST_PORT=${SOLOIST_PORT}"
+    echo "  Pairing:             open the Spotify app on the same network and pick Keep. Premium is required."
+  else
+    echo "  Soloist:             off. KEEP_SOLOIST stays unset unless you enable it."
+    if [[ "$(spotify_key)" == spak_* ]]; then
+      echo "  Soloist prompt:      SPOTIFY_API_KEY starts with spak_. Setup asks before enabling Soloist."
+    fi
+  fi
   echo
   echo "It will not reset Tailscale serve, change other handlers, stop other containers,"
   echo "touch opencode or spark-remote, upgrade system Node, use host networking,"
@@ -209,7 +363,11 @@ print_plan() {
   echo "Serve backend ports seen: ${SERVE_BACKEND_PORTS:-none}"
   echo
   echo "Apply exactly these reviewed ports with:"
-  echo "  ./scripts/setup.sh --apply --host-port ${HOST_PORT} --https-port ${HTTPS_PORT}"
+  if [[ "${KEEP_SOLOIST_VALUE:-}" == "1" ]]; then
+    echo "  ./scripts/setup.sh --apply --host-port ${HOST_PORT} --https-port ${HTTPS_PORT} --soloist-port ${SOLOIST_PORT} --enable-soloist"
+  else
+    echo "  ./scripts/setup.sh --apply --host-port ${HOST_PORT} --https-port ${HTTPS_PORT}"
+  fi
   echo
 }
 
@@ -238,6 +396,9 @@ fi
 if host_port_taken_by_other "$HOST_PORT"; then
   die "localhost port ${HOST_PORT} is no longer free. Nothing was started."
 fi
+if [[ "${KEEP_SOLOIST_VALUE:-}" == "1" ]] && soloist_port_taken_by_other "$SOLOIST_PORT"; then
+  die "Soloist port ${SOLOIST_PORT} is no longer free. Nothing was started."
+fi
 if https_port_taken_by_other "$HTTPS_PORT" "$HOST_PORT"; then
   die "Tailscale HTTPS port ${HTTPS_PORT} is no longer free. Nothing was started."
 fi
@@ -263,6 +424,7 @@ if [[ "$RUNTIME" == "systemd" ]]; then
 fi
 
 if [[ "$RUNTIME" == "systemd" ]]; then
+  install_soloist_build
   write_state
   if [[ "$MODE" == "update" ]] && systemd_service_active; then
     restart_systemd
@@ -272,6 +434,7 @@ if [[ "$RUNTIME" == "systemd" ]]; then
   wait_for_health "$HOST_PORT"
 else
   require_docker
+  install_soloist_build
   write_state
   compose_cmd up -d --build || die "Docker rebuild failed. Keep was not restarted."
   wait_for_health "$HOST_PORT"

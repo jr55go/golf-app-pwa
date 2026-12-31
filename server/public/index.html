@@ -2,10 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f5f6f8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+    <meta name="theme-color" content="#000000" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Keep" />
     <meta name="mobile-web-app-capable" content="yes" />
     <title>Keep</title>
@@ -15,43 +15,31 @@
     <link rel="stylesheet" href="/styles.css" />
   </head>
   <body>
-    <div id="app" class="shell">
-      <aside class="sidebar" aria-label="Primary">
+    <div id="app">
+      <header class="topbar">
         <div class="brand">
-          <span class="brand-mark" aria-hidden="true">K</span>
-          <div>
-            <strong>Keep</strong>
-            <p>Accountability</p>
-          </div>
+          <strong>Keep</strong>
+          <span id="count">Today</span>
         </div>
-        <nav class="side-nav" id="side-nav"></nav>
-      </aside>
-      <div class="workspace">
-        <header class="topbar">
-          <div>
-            <p class="kicker" id="screen-kicker">Today</p>
-            <h1 id="screen-title">Today</h1>
-          </div>
-          <div class="topbar-actions">
-            <button class="btn primary header-add hidden" id="header-add" type="button">Add item</button>
-            <button class="icon-btn" id="settings-btn" aria-label="Settings">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path d="M19.4 13.1a7.6 7.6 0 0 0 .05-2.2l1.9-1.45-1.8-3.1-2.25.9a7.4 7.4 0 0 0-1.9-1.1L14.9 3.5h-5.8L8.6 6.15a7.4 7.4 0 0 0-1.9 1.1l-2.25-.9-1.8 3.1 1.9 1.45a7.6 7.6 0 0 0 .05 2.2l-1.9 1.45 1.8 3.1 2.25-.9a7.4 7.4 0 0 0 1.9 1.1L9.1 20.5h5.8l.5-2.65a7.4 7.4 0 0 0 1.9-1.1l2.25.9 1.8-3.1-1.95-1.45Z"/></svg>
-            </button>
-          </div>
-        </header>
-        <div id="banner" class="banner hidden" role="status"></div>
-        <main id="main">
-          <div class="skeleton-stack" aria-hidden="true">
-            <div class="skeleton"></div>
-            <div class="skeleton"></div>
-            <div class="skeleton short"></div>
-          </div>
-        </main>
-      </div>
-      <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+        <div class="segments" id="segments" aria-hidden="true"></div>
+        <div class="top-actions">
+          <button class="icon-btn" id="theme-btn" type="button" aria-label="Theme">◐</button>
+          <button class="icon-btn" id="map-btn" type="button" aria-label="Map">▦</button>
+          <button class="icon-btn" id="history-btn" type="button" aria-label="History">◷</button>
+        </div>
+      </header>
+      <p class="pull" id="pull">Pull to refresh</p>
+      <main id="feed" class="feed" aria-live="polite">
+        <article class="post skeleton" aria-hidden="true">
+          <div class="skel-media"></div>
+          <div class="skel-line"></div>
+          <div class="skel-line short"></div>
+        </article>
+      </main>
+      <section id="panel" class="panel hidden" aria-live="polite"></section>
     </div>
-    <div id="toast" class="toast hidden" role="status"></div>
-    <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div>
+    <div id="burst" class="burst hidden" aria-hidden="true">✓</div>
+    <div id="sheet" class="sheet hidden" role="dialog" aria-modal="true"></div>
     <script src="/app.js" type="module"></script>
   </body>
 </html>

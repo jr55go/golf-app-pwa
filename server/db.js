@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { openSqlite } from "./sqlite.js";
 import { isoNow } from "./clock.js";
+import { CENTRAL_GOAL, PILLARS, actionsFor } from "./harada.js";
 
 const SCHEMA = `
 PRAGMA foreign_keys = ON;
@@ -129,6 +130,61 @@ CREATE INDEX IF NOT EXISTS sessions_area_date ON practice_sessions(area_id, date
 CREATE INDEX IF NOT EXISTS drill_scores_drill ON drill_scores(drill_id, date);
 CREATE INDEX IF NOT EXISTS penalties_status ON penalties(status);
 CREATE INDEX IF NOT EXISTS ledger_kind ON ledger(kind);
+
+CREATE TABLE IF NOT EXISTS pillars (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  sort_order INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS elements (
+  id INTEGER PRIMARY KEY,
+  pillar_id INTEGER NOT NULL REFERENCES pillars(id),
+  title TEXT NOT NULL,
+  sort_order INTEGER NOT NULL,
+  developed INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS actions (
+  id INTEGER PRIMARY KEY,
+  element_id INTEGER NOT NULL REFERENCES elements(id) ON DELETE CASCADE,
+  title TEXT NOT NULL,
+  sort_order INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS feed_days (
+  date TEXT PRIMARY KEY,
+  created_at TEXT NOT NULL,
+  refresh_count INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS feed_cards (
+  id INTEGER PRIMARY KEY,
+  date TEXT NOT NULL,
+  element_id INTEGER NOT NULL REFERENCES elements(id),
+  position INTEGER NOT NULL,
+  kind TEXT NOT NULL,
+  payload TEXT NOT NULL,
+  status TEXT NOT NULL CHECK(status IN ('active', 'done')),
+  action_id INTEGER REFERENCES actions(id),
+  completed_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS goal_completions (
+  id INTEGER PRIMARY KEY,
+  date TEXT NOT NULL,
+  element_id INTEGER NOT NULL REFERENCES elements(id),
+  action_id INTEGER,
+  card_id INTEGER,
+  note TEXT,
+  completed_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS content_cache (
+  key TEXT PRIMARY KEY,
+  fetched_at TEXT NOT NULL,
+  payload TEXT NOT NULL
+);
 `;
 
 const DEFAULTS = {
@@ -137,8 +193,9 @@ const DEFAULTS = {
   weekly_earning_cap_cents: "",
   savings_goal_cents: "",
   started_on: "",
-  onboarding_complete: "",
+  onboarding_complete: "1",
   theme: "system",
+  central_goal: CENTRAL_GOAL,
 };
 
 export const DEFAULT_AREAS = [
@@ -162,7 +219,25 @@ export function openDatabase(dataDir) {
     insertSetting.run(key, value);
   }
   seedIfEmpty(db);
+  seedHarada(db);
   return db;
+}
+
+function seedHarada(db) {
+  const count = db.prepare("SELECT COUNT(*) AS n FROM elements").get().n;
+  if (count > 0) return;
+  const insertPillar = db.prepare("INSERT INTO pillars (name, sort_order) VALUES (?, ?)");
+  const insertElement = db.prepare("INSERT INTO elements (pillar_id, title, sort_order, developed) VALUES (?, ?, ?, 0)");
+  const insertAction = db.prepare("INSERT INTO actions (element_id, title, sort_order) VALUES (?, ?, ?)");
+  PILLARS.forEach((pillar, pillarIndex) => {
+    const pillarId = Number(insertPillar.run(pillar.name, pillarIndex + 1).lastInsertRowid);
+    pillar.goals.forEach((goal, goalIndex) => {
+      const elementId = Number(insertElement.run(pillarId, goal, goalIndex + 1).lastInsertRowid);
+      actionsFor(goal).forEach((title, actionIndex) => {
+        insertAction.run(elementId, title, actionIndex + 1);
+      });
+    });
+  });
 }
 
 export async function backupDatabase(db, destPath) {

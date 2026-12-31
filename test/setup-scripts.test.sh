@@ -3,6 +3,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+export KEEP_SKIP_SOLOIST_DOWNLOAD=1
 PASS=0
 FAIL=0
 
@@ -43,7 +44,7 @@ assert_not_contains() {
 make_project() {
   local dir="$1"
   mkdir -p "$dir/scripts" "$dir/bin" "$dir/state" "$dir/config" "$dir/data" "$dir/systemd" "$dir/server"
-  cp "$ROOT/scripts/setup.sh" "$ROOT/scripts/teardown.sh" "$ROOT/scripts/keep-lib.sh" "$ROOT/scripts/keep_inspect.py" "$dir/scripts/"
+  cp "$ROOT/scripts/setup.sh" "$ROOT/scripts/teardown.sh" "$ROOT/scripts/keep-lib.sh" "$ROOT/scripts/keep_inspect.py" "$ROOT/scripts/keep-soloist.sh" "$dir/scripts/"
   cp "$ROOT/docker-compose.yml" "$dir/docker-compose.yml"
   cp "$ROOT/package.json" "$dir/package.json"
   printf 'console.log("keep")\n' > "$dir/server/index.js"
@@ -414,6 +415,7 @@ write_defaults "$DIR"
 if OUT="$(cd "$DIR" && PATH="$DIR/bin:$PATH" MOCK_STATE="$DIR/state" KEEP_CONFIG_DIR="$DIR/config" KEEP_DATA_DIR="$DIR/data" KEEP_SYSTEMD_DIR="$DIR/systemd" HOME="$DIR" ./scripts/setup.sh --dry-run 2>&1)"; then
   assert_contains "$OUT" "KEEP_HOST_PORT=18787" "dry run prints the proposed localhost port"
   assert_contains "$OUT" "KEEP_HTTPS_PORT=17443" "dry run prints the proposed HTTPS port"
+  assert_contains "$OUT" "Soloist:             off" "dry run leaves Soloist off by default"
   assert_contains "$OUT" "Runtime:             systemd" "dry run prefers the systemd user service"
   assert_contains "$OUT" "Dry run only. Nothing was changed." "dry run says nothing changed"
   if [[ -f "$DIR/config/env" || -f "$DIR/state/compose.log" || -f "$DIR/state/serve.calls" || -f "$DIR/state/service.calls" || -f "$DIR/state/npm.log" ]]; then
@@ -440,6 +442,12 @@ if OUT="$(cd "$DIR" && PATH="$DIR/bin:$PATH" MOCK_STATE="$DIR/state" KEEP_CONFIG
   else
     fail "apply did not start keep-accountability"
   fi
+  if grep -q "enable --now keep-curator.timer" "$DIR/state/systemctl.log" && [[ -f "$DIR/systemd/keep-curator.timer" ]]; then
+    pass "apply enables the daily curator timer"
+  else
+    fail "apply did not enable keep-curator.timer"
+  fi
+  assert_not_contains "$(cat "$DIR/systemd/keep-curator.service")" "Listen" "curator service does not listen on a port"
 else
   fail "apply should succeed for free reviewed ports"
   echo "$OUT" >&2
@@ -483,6 +491,8 @@ cat > "$DIR/config/env" <<'EOF'
 KEEP_HOST_PORT=18790
 KEEP_HTTPS_PORT=17450
 KEEP_RUNTIME=systemd
+SPOTIFY_API_KEY=keep-this-key
+SUPABASE_URL=https://example.supabase.co
 EOF
 touch "$DIR/state/service.active"
 cat > "$DIR/state/ss.txt" <<'EOF'
@@ -494,6 +504,13 @@ EOF
 if OUT="$(cd "$DIR" && PATH="$DIR/bin:$PATH" MOCK_STATE="$DIR/state" KEEP_CONFIG_DIR="$DIR/config" KEEP_DATA_DIR="$DIR/data" KEEP_SYSTEMD_DIR="$DIR/systemd" KEEP_SKIP_HEALTH=1 HOME="$DIR" ./scripts/setup.sh --update 2>&1)"; then
   assert_contains "$OUT" "KEEP_HOST_PORT=18790" "update keeps the saved localhost port"
   assert_contains "$OUT" "KEEP_HTTPS_PORT=17450" "update keeps the saved HTTPS port"
+  assert_contains "$(cat "$DIR/config/env")" "SPOTIFY_API_KEY=keep-this-key" "update keeps the Spotify key"
+  assert_contains "$(cat "$DIR/config/env")" "SUPABASE_URL=https://example.supabase.co" "update keeps the Supabase URL"
+  if grep -q "enable --now keep-curator.timer" "$DIR/state/systemctl.log"; then
+    pass "update enables the daily curator timer"
+  else
+    fail "update did not enable keep-curator.timer"
+  fi
   assert_contains "$(cat "$DIR/state/git.log")" "pull --ff-only" "update git pulls the checkout"
   if grep -q "restart keep-accountability" "$DIR/state/systemctl.log"; then
     pass "update restarts only keep-accountability"
@@ -575,6 +592,33 @@ if grep -R "SERVE_JSON=" "$ROOT/scripts" >/dev/null; then
 else
   pass "scripts do not pass serve JSON through an environment variable"
 fi
+
+# A spak_ key does not enable Soloist unless setup is told yes.
+DIR="$(mktemp -d)"
+make_project "$DIR"
+write_mocks "$DIR"
+write_defaults "$DIR"
+mkdir -p "$DIR/config"
+printf 'SPOTIFY_API_KEY=spak_test_key\n' > "$DIR/config/env"
+if OUT="$(cd "$DIR" && PATH="$DIR/bin:$PATH" MOCK_STATE="$DIR/state" KEEP_CONFIG_DIR="$DIR/config" KEEP_DATA_DIR="$DIR/data" KEEP_SYSTEMD_DIR="$DIR/systemd" HOME="$DIR" ./scripts/setup.sh --dry-run 2>&1)"; then
+  assert_contains "$OUT" "Soloist:             off" "a Soloist key alone leaves Soloist off"
+  assert_contains "$OUT" "Setup asks before enabling Soloist" "dry run says setup will ask before enabling Soloist"
+  assert_not_contains "$OUT" "KEEP_SOLOIST=1" "dry run does not set KEEP_SOLOIST without a yes"
+else
+  fail "dry run should succeed when a Soloist key is present and Soloist stays off"
+  echo "$OUT" >&2
+fi
+if OUT="$(cd "$DIR" && PATH="$DIR/bin:$PATH" MOCK_STATE="$DIR/state" KEEP_CONFIG_DIR="$DIR/config" KEEP_DATA_DIR="$DIR/data" KEEP_SYSTEMD_DIR="$DIR/systemd" KEEP_SOLOIST_ANSWER=yes HOME="$DIR" ./scripts/setup.sh --dry-run 2>&1)"; then
+  assert_contains "$OUT" "KEEP_SOLOIST=1" "a yes enables Soloist in the reviewed plan"
+  assert_contains "$OUT" "KEEP_SOLOIST_PORT=" "dry run prints the chosen Soloist port"
+  assert_not_contains "$OUT" "KEEP_SOLOIST_PORT=17443" "Soloist does not use Tailscale HTTPS port 17443"
+  assert_not_contains "$OUT" "KEEP_SOLOIST_PORT=443" "Soloist does not use port 443"
+  assert_not_contains "$OUT" "spak_test_key" "dry run does not print the Soloist key"
+else
+  fail "dry run should choose a Soloist port after a yes"
+  echo "$OUT" >&2
+fi
+rm -rf "$DIR"
 
 echo
 echo "$PASS passed, $FAIL failed"
