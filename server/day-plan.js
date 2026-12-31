@@ -1392,7 +1392,8 @@ function applyElementFormat(card, date) {
     rx.headline = "Quick rules quiz";
     rx.what = quiz.question;
   }
-  if (format.widget === "journal" || format.widget === "reframe" || format.widget === "scenario" || format.widget === "visualize") {
+  const planStyle = /^(Write|Decide|Choose|Plan|Map|Pick|Name|Review|Reject|Mark|Draft|List)\b/i.test(format.headline || "");
+  if (format.widget === "journal" || format.widget === "reframe" || format.widget === "scenario" || format.widget === "visualize" || planStyle) {
     rx.scenario = scenarioFor(primary.title, format.id, date);
   }
   if (format.widget === "scenario") {

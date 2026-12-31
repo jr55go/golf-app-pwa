@@ -565,7 +565,7 @@ function renderFeed() {
               <span class="type-pill" style="color:${area === "Self-belief" ? "#000" : "#fff"}">${escapeHtml(card.payload?.label || card.element.title)}</span>
               <span class="todo-progress">today ${Number(state.data?.feed?.doneToday || 0)} of ${Number(state.data?.feed?.total || 0)}</span>
             </div>
-            <small>${escapeHtml(area)}${(card.payload?.elements || []).length > 1 ? ` · +${card.payload.elements.length - 1} more` : ""}</small>
+            <small>${escapeHtml(area)}</small>
           </header>
           ${banner}
           <div class="todo-body">

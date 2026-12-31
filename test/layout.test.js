@@ -128,32 +128,51 @@ test("every card format stays clear of the header and itself in WebKit", async (
           const focused = await measure(page);
           assertClear(focused, `journal focus ${viewport.width}`);
         }
+        const clear = openDatabase(dir);
+        clear.prepare("UPDATE feed_stream SET banner = '' WHERE date = '2026-06-01' AND card_id = ?").run(card.id);
+        clear.close();
+        await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle" });
+        await page.waitForSelector("article.todo-post");
+        await page.evaluate(() => { document.querySelector("#feed").scrollTop = 0; });
+        const withoutBanner = await measure(page);
+        assert.equal(Boolean(withoutBanner.banner), false, `${format.widget} banner still present at ${viewport.width}`);
+        assertClear(withoutBanner, `${format.widget} ${viewport.width} no banner`);
       }
-      const store = openDatabase(dir);
-      store.prepare("UPDATE feed_stream SET banner = '' WHERE date = '2026-06-01'").run();
-      store.close();
-      await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle" });
-      await page.waitForSelector("article.todo-post");
-      assertClear(await measure(page), `no banner ${viewport.width}`);
+      const fillerFound = await page.evaluate(() => Boolean(document.querySelector("article[data-filler]")));
+      assert.equal(fillerFound, true, `filler missing at ${viewport.width}`);
       await page.evaluate(() => {
         const feed = document.querySelector("#feed");
         const filler = document.querySelector("article[data-filler]");
-        if (filler) feed.scrollTop = filler.offsetTop;
+        feed.scrollTop = filler.offsetTop;
+      });
+      await page.waitForFunction(() => {
+        const filler = document.querySelector("article[data-filler]");
+        return filler && Math.abs(filler.getBoundingClientRect().top) < 3;
       });
       assertClear(await measure(page), `filler ${viewport.width}`);
+
+      const lockStore = openDatabase(dir);
+      const locked = lockStore.prepare("SELECT id FROM feed_cards WHERE date = '2026-06-01' AND status = 'active' ORDER BY position, id").get();
+      lockStore.prepare("UPDATE feed_stream SET locked = 1, banner = '' WHERE date = '2026-06-01'").run();
+      lockStore.prepare("UPDATE feed_stream SET locked = 1 WHERE date = '2026-06-01' AND card_id = ?").run(locked.id);
+      lockStore.close();
+      await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle" });
+      await page.waitForSelector("article.lock-screen");
+      await page.evaluate(() => {
+        const feed = document.querySelector("#feed");
+        const lock = document.querySelector("article.lock-screen");
+        feed.scrollTop = lock.offsetTop;
+      });
+      await page.waitForFunction(() => {
+        const lock = document.querySelector("article.lock-screen");
+        return lock && Math.abs(lock.getBoundingClientRect().top) < 3;
+      });
+      assertClear(await measure(page), `lock ${viewport.width}`);
+      const unlock = openDatabase(dir);
+      unlock.prepare("UPDATE feed_stream SET locked = 0 WHERE date = '2026-06-01'").run();
+      unlock.close();
       await page.close();
     }
-
-    const store = openDatabase(dir);
-    const locked = store.prepare("SELECT id FROM feed_cards WHERE date = '2026-06-01' AND status = 'active' ORDER BY position, id").get();
-    store.prepare("UPDATE feed_stream SET locked = 1, banner = '' WHERE date = '2026-06-01' AND card_id = ?").run(locked.id);
-    store.close();
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-    await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: "networkidle" });
-    await page.waitForSelector("article.todo-post");
-    const lockSample = await measure(page);
-    assert.equal(lockSample.done.top >= lockSample.header.bottom, true, "lock Done overlaps header");
-    await page.close();
   } finally {
     await browser.close();
     child.kill("SIGTERM");

@@ -260,7 +260,8 @@ test("writing and decision cards carry a concrete daily scenario", async () => {
   for (const title of allFormatTitles()) {
     assert.equal(situationTitles().includes(title), true, title);
     for (const format of formatsFor(title)) {
-      if (format.widget !== "journal" && format.widget !== "reframe" && format.widget !== "scenario") continue;
+      const planStyle = /^(Write|Decide|Choose|Plan|Map|Pick|Name|Review|Reject|Mark|Draft|List)\b/i.test(format.headline || "");
+      if (format.widget !== "journal" && format.widget !== "reframe" && format.widget !== "scenario" && !planStyle) continue;
       const first = scenarioFor(title, format.id, "2026-06-01");
       const second = scenarioFor(title, format.id, "2026-06-02");
       assert.equal(first.length > 24, true, `${title} ${format.id}`);
@@ -273,7 +274,8 @@ test("writing and decision cards carry a concrete daily scenario", async () => {
   const { db } = tempDb();
   const plan = buildDailyPlan(db, "2026-06-01");
   for (const card of plan.cards) {
-    if (!["journal", "reframe", "scenario"].includes(card.prescription.widget)) continue;
+    const planStyle = /^(Write|Decide|Choose|Plan|Map|Pick|Name|Review|Reject|Mark|Draft|List)\b/i.test(card.prescription.headline || "");
+    if (!["journal", "reframe", "scenario"].includes(card.prescription.widget) && !planStyle) continue;
     assert.equal(Boolean(card.prescription.scenario), true, card.prescription.headline);
   }
   db.close();

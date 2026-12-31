@@ -156,7 +156,7 @@ const FORMATS = {
     note("pressure", "Write the cue you will use when it gets tight", "One cue."),
   ],
   "Focus and present moment awareness": [
-    task("breathe-focus", "Do box breathing, 4 rounds", "Follow the pacer: in 4, hold 4, out 4, hold 4.", { widget: "breathe", mode: "inapp", seconds: 64 }),
+    task("breathe-focus", "Do 4 rounds of box breathing before practice", "Follow the pacer: in 4, hold 4, out 4, hold 4.", { widget: "breathe", mode: "inapp", seconds: 64 }),
     task("reset-focus", "Name 3 things you see, 2 you feel, and 1 next action", "Do the reset on this card.", { widget: "reset", mode: "inapp", steps: ["Name 3 things you see", "Name 2 things you feel", "Name the next action"] }),
     check("phone-away", "Put the phone away for one practice block", ["Phone away", "Block finished"], "Check both."),
     listen("focus-listen", "Listen to a focus episode", "focus"),
@@ -237,7 +237,7 @@ const FORMATS = {
     task("choose-shot", "Choose the shot that leaves the easiest next shot", "Pick the shot, then read why the safe miss is the scoring miss.", { widget: "scenario", mode: "inapp", kind: "scenario" }),
     note("smart-play", "Write the smart play for a tight driving hole", "One line: the shot, and why it scores."),
     check("backward", "Play one hole backward from the green on paper", ["Green target named", "Approach yardage named", "Tee shot named"], "Check each line."),
-    note("miss-choice", "Choose the miss that leaves the easiest next shot", "One line."),
+    note("miss-choice", "Write the miss that leaves the easiest next shot", "One line."),
   ],
   "Environmental assessment": [
     check("conditions", "Check wind, lie, and temperature before practice", ["Wind checked", "Lie checked", "Temperature checked"], "Check each read."),
@@ -258,7 +258,7 @@ const FORMATS = {
     note("club-spread", "Write one club's usual miss", "Club and miss."),
   ],
   "Miss management and recovery": [
-    check("recovery-shot", "Practice the shot you hit when the drive misses", ["Miss named", "Recovery shot practiced"], "Check both."),
+    check("recovery-shot", "Practice a recovery shot for a missed drive", ["Miss named", "Recovery shot practiced"], "Check both on the range or practice hole."),
     note("hero", "Write the recovery shot you will choose instead of a hero shot", "One line."),
     check("leave", "Practice the shot that leaves an easier next shot", ["Easier leave chosen", "Shot practiced"], "Check both on the range."),
     note("poor-lie", "Write the plan for a poor lie", "One line: the safe shot."),
@@ -344,7 +344,7 @@ const FORMATS = {
   "Green reading": [
     check("both-sides", "On the practice green, read three putts from both sides", ["Three putts chosen", "Both sides read"], "Check both."),
     note("fall", "Mark the high side and the fall line", "Write both."),
-    check("commit-read", "Commit to the read before stepping in", ["Read named", "Committed"], "Check both."),
+    check("commit-read", "On the practice green, commit to the read before stepping in", ["Read named", "Committed"], "Check both."),
     note("start-line", "Write where the ball should start", "One line."),
   ],
   "Scoring ability": [
