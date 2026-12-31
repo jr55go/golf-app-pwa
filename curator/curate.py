@@ -31,7 +31,6 @@ from relevance import (
     log_rejection,
     model_allows,
     music_allowed,
-    nasa_allowed,
     plan_for,
     score_item,
 )
@@ -60,8 +59,7 @@ FALLBACK = {
         {"question": "In golf, what is the maximum number of clubs allowed in the bag?", "choices": ["12", "14", "16", "18"], "answer": "14", "category": "Golf rules", "source": "Keep"},
         {"question": "A standard golf hole has a diameter of how many inches?", "choices": ["3.5", "4.25", "4.5", "5"], "answer": "4.25", "category": "Golf rules", "source": "Keep"},
     ],
-    "chess": [{"id": "fallback", "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1", "rating": 1200, "themes": ["mate", "backRank"], "solution": ["e1e8"], "source": "Keep", "url": "https://open.spotify.com"}],
-    "science": [{"title": "Look up, then come back to the next shot", "explanation": "A short look at a real sky image is enough. Then return to the next committed action.", "imageUrl": "", "source": "Keep", "url": "https://open.spotify.com"}],
+    "science": [],
     "images": {"day": "", "byElement": {}},
     "music": [],
 }
@@ -356,24 +354,10 @@ def payload_for(kind: str, content: dict, index: int, goal: str, pillar: str = "
         hit = first_allowed(plan, content.get("trivia") or [], "trivia", goal)
         chosen = hit or authored_trivia(plan, index)
         return with_caption(goal, {"kind": "trivia", **chosen}, f"{goal}: answer this question, then train.")
-    if kind == "chess" and (plan or {}).get("lichess"):
-        puzzle = first_allowed(plan, content.get("chess") or [], "lichess", goal)
-        if puzzle:
-            return with_caption(goal, {"kind": "chess", **puzzle}, f"{goal}: use this puzzle as decision training.")
-        kind = "reflection"
-        activity = authored_activity(plan, index, "reflection")
-    if kind == "science" and "nasa" in ((plan or {}).get("apis") or []):
-        item = first_allowed(plan, [row for row in (content.get("science") or []) if nasa_allowed(plan, row)], "nasa", goal)
-        if item:
-            return with_caption(goal, {"kind": "science", **item}, f"{goal}: use this image, then return to the next action.")
-        kind = "reflection"
-        activity = authored_activity(plan, index, "reflection")
     image = ((content.get("images") or {}).get("byElement") or {}).get(goal)
     if kind == "image":
-        if image and score_item(plan, image, "openverse")["ok"] and model_allows(image, plan or {"title": goal}):
+        if image and model_allows(image, plan or {"title": goal}):
             return with_caption(goal, {"kind": "image", **image}, f"{goal}: use this image, then do the next rep.")
-        if image:
-            log_rejection("openverse", goal, score_item(plan, image, "openverse")["reason"], image.get("caption"))
         fallback = authored_activity(plan, index, "challenge")
         return with_caption(goal, {"kind": "challenge", "prompt": fallback.get("prompt"), "caption": fallback.get("caption"), "source": "Keep", "checkin": fallback.get("checkin") or "", "timed": bool(fallback.get("timed")), "seconds": fallback.get("seconds") or 0}, fallback.get("caption"))
     if kind == "music" and music_allowed(plan):

@@ -10,6 +10,9 @@ test("the curator and server make no outside calls besides Spotify", () => {
     "curator/curate.py",
     "server/curator.js",
     "server/plan.js",
+    "server/public/app.js",
+    "content/images.json",
+    "content/plan.json",
     "deploy/env.example",
     "README.md",
   ];

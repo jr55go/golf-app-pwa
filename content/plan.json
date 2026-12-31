@@ -13,7 +13,7 @@
       ],
       "apis": [
         "trivia",
-        "openverse"
+        "bundled"
       ],
       "keywords": [
         "nutrition",
@@ -26,7 +26,7 @@
       ],
       "search": {
         "trivia": "nutrition meal protein athlete",
-        "openverse": "healthy meal athlete nutrition"
+        "bundled": "healthy meal athlete nutrition"
       },
       "activities": [
         {
@@ -187,7 +187,7 @@
         "image"
       ],
       "apis": [
-        "openverse"
+        "bundled"
       ],
       "keywords": [
         "mobility",
@@ -198,7 +198,7 @@
         "warmup"
       ],
       "search": {
-        "openverse": "golf mobility stretch warmup"
+        "bundled": "golf mobility stretch warmup"
       },
       "activities": [
         {
@@ -590,8 +590,8 @@
         "image"
       ],
       "apis": [
-        "nasa",
-        "openverse"
+        "authored",
+        "bundled"
       ],
       "keywords": [
         "faith",
@@ -603,8 +603,8 @@
         "awe"
       ],
       "search": {
-        "nasa": "earth perspective awe",
-        "openverse": "sunrise gratitude quiet"
+        "authored": "earth perspective awe",
+        "bundled": "sunrise gratitude quiet"
       },
       "activities": [
         {
@@ -626,7 +626,7 @@
           "source": "Keep"
         }
       ],
-      "nasaMode": "awe",
+      "authoredMode": "awe",
       "golfSkill": false
     },
     {
@@ -724,10 +724,10 @@
       "kinds": [
         "reflection",
         "challenge",
-        "chess"
+        "scenario"
       ],
       "apis": [
-        "lichess"
+        "authored"
       ],
       "keywords": [
         "tough",
@@ -737,7 +737,7 @@
         "decision"
       ],
       "search": {
-        "lichess": "decision training"
+        "authored": "decision training"
       },
       "activities": [
         {
@@ -754,7 +754,7 @@
           "source": "Keep"
         },
         {
-          "kind": "chess",
+          "kind": "scenario",
           "caption": "Mental toughness: solve one decision puzzle, then return to the plan.",
           "prompt": "Treat the puzzle as decision training, then return to golf.",
           "source": "Keep"
@@ -767,7 +767,7 @@
           "checkin": "habit"
         }
       ],
-      "lichess": true,
+      "authored": true,
       "golfSkill": false
     },
     {
@@ -776,11 +776,11 @@
       "kinds": [
         "reflection",
         "challenge",
-        "chess",
+        "scenario",
         "music"
       ],
       "apis": [
-        "lichess",
+        "authored",
         "spotify"
       ],
       "keywords": [
@@ -791,7 +791,7 @@
         "next"
       ],
       "search": {
-        "lichess": "decision training",
+        "authored": "decision training",
         "spotify": "deep focus"
       },
       "activities": [
@@ -809,7 +809,7 @@
           "source": "Keep"
         },
         {
-          "kind": "chess",
+          "kind": "scenario",
           "caption": "Focus and present moment awareness: solve one decision puzzle without rushing.",
           "prompt": "Use the puzzle as present-moment decision training.",
           "source": "Keep"
@@ -821,7 +821,7 @@
           "source": "Keep"
         }
       ],
-      "lichess": true,
+      "authored": true,
       "mood": "focus",
       "golfSkill": false
     },
@@ -831,10 +831,10 @@
       "kinds": [
         "reflection",
         "challenge",
-        "chess"
+        "scenario"
       ],
       "apis": [
-        "lichess"
+        "authored"
       ],
       "keywords": [
         "tough",
@@ -844,7 +844,7 @@
         "decision"
       ],
       "search": {
-        "lichess": "decision training"
+        "authored": "decision training"
       },
       "activities": [
         {
@@ -861,13 +861,13 @@
           "source": "Keep"
         },
         {
-          "kind": "chess",
+          "kind": "scenario",
           "caption": "Mental toughness: solve one decision puzzle, then return to the plan.",
           "prompt": "Treat the puzzle as decision training, then return to golf.",
           "source": "Keep"
         }
       ],
-      "lichess": true,
+      "authored": true,
       "golfSkill": false
     },
     {
@@ -1161,7 +1161,7 @@
         "image"
       ],
       "apis": [
-        "openverse"
+        "bundled"
       ],
       "keywords": [
         "practice",
@@ -1171,7 +1171,7 @@
         "score"
       ],
       "search": {
-        "openverse": "golf practice range"
+        "bundled": "golf practice range"
       },
       "activities": [
         {
@@ -1212,7 +1212,7 @@
         "image"
       ],
       "apis": [
-        "openverse"
+        "bundled"
       ],
       "keywords": [
         "tournament",
@@ -1222,7 +1222,7 @@
         "event"
       ],
       "search": {
-        "openverse": "golf tournament bag"
+        "bundled": "golf tournament bag"
       },
       "activities": [
         {
@@ -1372,10 +1372,10 @@
       "kinds": [
         "reflection",
         "challenge",
-        "chess"
+        "scenario"
       ],
       "apis": [
-        "lichess"
+        "authored"
       ],
       "keywords": [
         "analysis",
@@ -1385,7 +1385,7 @@
         "score"
       ],
       "search": {
-        "lichess": "decision training"
+        "authored": "decision training"
       },
       "activities": [
         {
@@ -1402,7 +1402,7 @@
           "checkin": "habit"
         },
         {
-          "kind": "chess",
+          "kind": "scenario",
           "caption": "Performance analysis: solve one decision puzzle, then name the golf decision.",
           "prompt": "Use the puzzle as decision training for performance review.",
           "source": "Keep"
@@ -1414,7 +1414,7 @@
           "source": "Keep"
         }
       ],
-      "lichess": true,
+      "authored": true,
       "golfSkill": false
     },
     {
@@ -1426,7 +1426,7 @@
         "image"
       ],
       "apis": [
-        "openverse"
+        "bundled"
       ],
       "keywords": [
         "target",
@@ -1436,7 +1436,7 @@
         "window"
       ],
       "search": {
-        "openverse": "golf target flag green"
+        "bundled": "golf target flag green"
       },
       "activities": [
         {
@@ -1468,12 +1468,12 @@
       "kinds": [
         "challenge",
         "reflection",
-        "chess",
+        "scenario",
         "image"
       ],
       "apis": [
-        "lichess",
-        "openverse"
+        "authored",
+        "bundled"
       ],
       "keywords": [
         "target",
@@ -1483,8 +1483,8 @@
         "safe"
       ],
       "search": {
-        "lichess": "decision training",
-        "openverse": "golf green flag"
+        "authored": "decision training",
+        "bundled": "golf green flag"
       },
       "activities": [
         {
@@ -1501,7 +1501,7 @@
           "source": "Keep"
         },
         {
-          "kind": "chess",
+          "kind": "scenario",
           "caption": "Target selection: solve one decision puzzle, then pick the fat side.",
           "prompt": "Use the puzzle as target-decision training.",
           "source": "Keep"
@@ -1513,7 +1513,7 @@
           "source": "Keep"
         }
       ],
-      "lichess": true,
+      "authored": true,
       "golfSkill": true
     },
     {
@@ -1525,7 +1525,7 @@
         "image"
       ],
       "apis": [
-        "openverse"
+        "bundled"
       ],
       "keywords": [
         "club",
@@ -1535,7 +1535,7 @@
         "stock"
       ],
       "search": {
-        "openverse": "golf clubs bag"
+        "bundled": "golf clubs bag"
       },
       "activities": [
         {
@@ -1567,11 +1567,11 @@
       "kinds": [
         "challenge",
         "reflection",
-        "chess",
+        "scenario",
         "trivia"
       ],
       "apis": [
-        "lichess",
+        "authored",
         "trivia"
       ],
       "keywords": [
@@ -1583,7 +1583,7 @@
         "smart"
       ],
       "search": {
-        "lichess": "decision training",
+        "authored": "decision training",
         "trivia": "golf strategy course management"
       },
       "activities": [
@@ -1601,7 +1601,7 @@
           "source": "Keep"
         },
         {
-          "kind": "chess",
+          "kind": "scenario",
           "caption": "Course management and golf IQ: solve one decision puzzle as course-IQ training.",
           "prompt": "Treat the puzzle as course-management decision training.",
           "source": "Keep"
@@ -1613,7 +1613,7 @@
           "source": "Keep"
         }
       ],
-      "lichess": true,
+      "authored": true,
       "triviaCategories": [
         21
       ],
@@ -1629,8 +1629,8 @@
         "image"
       ],
       "apis": [
-        "nasa",
-        "openverse"
+        "authored",
+        "bundled"
       ],
       "keywords": [
         "wind",
@@ -1641,8 +1641,8 @@
         "cloud"
       ],
       "search": {
-        "nasa": "weather wind earth cloud",
-        "openverse": "golf course wind weather"
+        "authored": "weather wind earth cloud",
+        "bundled": "golf course wind weather"
       },
       "activities": [
         {
@@ -1671,7 +1671,7 @@
           "source": "Keep"
         }
       ],
-      "nasaMode": "weather",
+      "authoredMode": "weather",
       "golfSkill": true
     },
     {
@@ -1683,7 +1683,7 @@
         "image"
       ],
       "apis": [
-        "openverse"
+        "bundled"
       ],
       "keywords": [
         "strategy",
@@ -1693,7 +1693,7 @@
         "plan"
       ],
       "search": {
-        "openverse": "golf course hole fairway"
+        "bundled": "golf course hole fairway"
       },
       "activities": [
         {
@@ -1728,7 +1728,7 @@
         "image"
       ],
       "apis": [
-        "openverse"
+        "bundled"
       ],
       "keywords": [
         "dispersion",
@@ -1738,7 +1738,7 @@
         "miss"
       ],
       "search": {
-        "openverse": "golf driving range"
+        "bundled": "golf driving range"
       },
       "activities": [
         {
@@ -1862,7 +1862,7 @@
         "image"
       ],
       "apis": [
-        "openverse"
+        "bundled"
       ],
       "keywords": [
         "driving",
@@ -1872,7 +1872,7 @@
         "accuracy"
       ],
       "search": {
-        "openverse": "golf driver tee shot"
+        "bundled": "golf driver tee shot"
       },
       "activities": [
         {
@@ -1985,7 +1985,7 @@
         "image"
       ],
       "apis": [
-        "openverse"
+        "bundled"
       ],
       "keywords": [
         "swing",
@@ -1995,7 +1995,7 @@
         "striking"
       ],
       "search": {
-        "openverse": "golf swing strike"
+        "bundled": "golf swing strike"
       },
       "activities": [
         {
@@ -2233,7 +2233,7 @@
         "image"
       ],
       "apis": [
-        "openverse"
+        "bundled"
       ],
       "keywords": [
         "short",
@@ -2243,7 +2243,7 @@
         "towel"
       ],
       "search": {
-        "openverse": "golf chip shot green"
+        "bundled": "golf chip shot green"
       },
       "activities": [
         {
@@ -2365,7 +2365,7 @@
         "image"
       ],
       "apis": [
-        "openverse"
+        "bundled"
       ],
       "keywords": [
         "green",
@@ -2375,7 +2375,7 @@
         "putt"
       ],
       "search": {
-        "openverse": "golf putting green"
+        "bundled": "golf putting green"
       },
       "activities": [
         {
@@ -2854,7 +2854,7 @@
         "image"
       ],
       "apis": [
-        "openverse"
+        "bundled"
       ],
       "keywords": [
         "equipment",
@@ -2864,7 +2864,7 @@
         "training"
       ],
       "search": {
-        "openverse": "golf equipment clubs"
+        "bundled": "golf equipment clubs"
       },
       "activities": [
         {

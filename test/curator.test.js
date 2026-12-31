@@ -41,7 +41,7 @@ test("the Python curator builds a feed from mocked APIs and does not listen on a
       res.end(JSON.stringify([{ title: "Earth wind and weather over the horizon", explanation: "A weather and wind view of Earth.", media_type: "image", hdurl: "https://example.test/sky.jpg", permalink: "https://example.test/apod" }]));
       return;
     }
-    if (url.pathname === "/openverse") {
+    if (url.pathname === "/unused-image") {
       const query = url.searchParams.get("q") || "golf";
       res.end(JSON.stringify({ results: [{ url: "https://example.test/photo.jpg", thumbnail: "https://example.test/photo.jpg", title: `${query} golf water meal stretch`, tags: [{ name: "golf" }, { name: "water" }], creator: "Mock", license: "cc0", foreign_landing_url: "https://example.test/photo" }] }));
       return;
@@ -68,11 +68,7 @@ test("the Python curator builds a feed from mocked APIs and does not listen on a
     TZ: "America/Phoenix",
     KEEP_NOW: "2026-06-01T16:00:00-07:00",
     KEEP_TRIVIA_URL: `${base}/trivia`,
-    KEEP_LICHESS_DAILY_URL: `${base}/daily`,
-    KEEP_LICHESS_NEXT_URL: `${base}/next`,
     KEEP_NASA_URL: `${base}/nasa`,
-    KEEP_OPENVERSE_URL: `${base}/openverse`,
-    KEEP_MUSICBRAINZ_URL: `${base}/music`,
     KEEP_SPOTIFY_OEMBED_URL: `${base}/oembed`,
     SPOTIFY_API_KEY: "",
     SPOTIFY_CLIENT_ID: "",
@@ -87,7 +83,7 @@ test("the Python curator builds a feed from mocked APIs and does not listen on a
   assert.equal(cards.length, 66);
   const parsed = cards.map((card) => ({ kind: card.kind, payload: JSON.parse(card.payload) }));
   assert.equal(parsed.every((card) => card.payload.when && card.payload.what && card.payload.how && card.payload.why), true);
-  assert.equal(parsed.every((card) => card.kind !== "chess"), true);
+  assert.equal(parsed.every((card) => card.kind !== "scenario-board"), true);
   assert.equal(parsed.every((card) => card.payload.source === "Keep" || card.payload.source === "Spotify"), true);
   const joined = check.prepare(`
     SELECT e.title, c.kind, c.payload
@@ -124,11 +120,7 @@ test("the curator caps runtime, survives 429s, and writes partial results", asyn
     KEEP_NOW: "2026-06-01T16:00:00-07:00",
     KEEP_CURATOR_MAX_SECONDS: "3",
     KEEP_TRIVIA_URL: `${base}/slow`,
-    KEEP_LICHESS_DAILY_URL: `${base}/429`,
-    KEEP_LICHESS_NEXT_URL: `${base}/429`,
     KEEP_NASA_URL: `${base}/429`,
-    KEEP_OPENVERSE_URL: `${base}/429`,
-    KEEP_MUSICBRAINZ_URL: `${base}/429`,
     KEEP_SPOTIFY_OEMBED_URL: `${base}/429`,
     SPOTIFY_API_KEY: "",
     SPOTIFY_CLIENT_ID: "",

@@ -131,6 +131,9 @@ function actionScore(card, history, minute) {
   else score += Math.min(30, lastSeen);
   const recent = history.slice(-6).some((row) => row.card_id === card.id);
   if (recent) score -= 80;
+  const shown = history.some((row) => row.card_id === card.id);
+  const actionCount = history.filter((row) => row.kind === "action").length;
+  if (!shown && actionCount >= 8) score += 160;
   return score;
 }
 

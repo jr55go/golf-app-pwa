@@ -17,9 +17,10 @@ import {
   ensureTodayFeed,
   swapTodayCard,
 } from "./feed.js";
-import { saveWeekSettings, weekSettings } from "./plan.js";
+import { applyDailyPlan, saveWeekSettings, weekSettings } from "./plan.js";
 import { saveSkipThreshold } from "./game.js";
-import { feedPage, interactFiller, passSlot } from "./stream.js";
+import { todayDate } from "./logic.js";
+import { feedPage, interactFiller, passSlot, resetStream } from "./stream.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(__dirname, "public");
@@ -97,6 +98,9 @@ app.get("/api/week", wrap(() => weekSettings(db)));
 app.post("/api/week", wrap(async (req) => {
   const week = saveWeekSettings(db, req.body || {});
   if (req.body?.skipThreshold != null) week.skipThreshold = saveSkipThreshold(db, req.body.skipThreshold);
+  const date = todayDate(db);
+  applyDailyPlan(db, date);
+  resetStream(db, date);
   if (supabaseConfigured()) await syncSupabase(db, "push").catch((err) => console.error("Supabase push failed", err.message));
   return week;
 }));

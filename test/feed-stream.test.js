@@ -33,6 +33,14 @@ test("filler library has at least 200 authored items", () => {
   for (const kind of ["trivia", "legend", "rules", "architecture", "physics", "habit", "poll", "podcast"]) {
     assert.equal(kinds.has(kind), true, kind);
   }
+  for (const item of FILLER) {
+    assert.equal(/birdie is/i.test(item.title), false, item.title);
+    if (item.kind === "podcast") continue;
+    assert.equal(Array.isArray(item.choices) && item.choices.length >= 3, true, item.id);
+    assert.equal(item.choices.includes(item.answer), true, item.id);
+    assert.equal(String(item.explain || "").length >= 40, true, item.id);
+    assert.equal(item.title.endsWith(":"), false, item.title);
+  }
 });
 
 test("the stream interleaves pillars and caps repeats inside six cards", async () => {

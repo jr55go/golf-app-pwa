@@ -9,7 +9,6 @@ import {
   logRejection,
   modelAllows,
   musicAllowed,
-  nasaAllowed,
   planFor,
   scoreItem,
   sourceAllowed,
@@ -33,7 +32,6 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-let openverseCooling = false;
 
 async function getJson(url, headers = {}) {
   let lastError;
@@ -164,22 +162,7 @@ const FALLBACK = {
     { question: "If a ball is lost, the usual stroke-and-distance relief costs how many penalty strokes?", choices: ["0", "1", "2", "3"], answer: "1", category: "Golf rules", source: "Keep" },
     { question: "On the green, which club is most often used to roll the ball?", choices: ["Driver", "Putter", "Wedge", "Hybrid"], answer: "Putter", category: "Golf", source: "Keep" },
   ],
-  chess: [{
-    id: "fallback",
-    fen: "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1",
-    rating: 1200,
-    themes: ["mate", "backRank"],
-    solution: ["e1e8"],
-    source: "Keep",
-    url: "https://open.spotify.com",
-  }],
-  science: [{
-    title: "Look up, then come back to the next shot",
-    explanation: "Curiosity is a recovery skill. A short look at a real sky image is enough. Then return to the next committed action.",
-    imageUrl: "",
-    source: "Keep",
-    url: "https://open.spotify.com",
-  }],
+  science: [],
   images: { day: "", byElement: {} },
   music: Object.entries(SPOTIFY_TRACKS).map(([pillar, item]) => ({ ...item, album: "", artwork: "", pillar, source: "Spotify" })),
 };
@@ -192,7 +175,6 @@ export async function refreshContentCache(db, { offline = false } = {}) {
   if (offline || process.env.KEEP_CURATOR_OFFLINE === "1" || true) {
     return {
       trivia: [],
-      chess: [],
       science: [],
       images: { byElement: {} },
       music: cachedPayload(db, "music", []),
@@ -240,25 +222,9 @@ export function payloadFor(kind, content, index, element) {
     const authored = authoredTrivia(plan, index);
     return withCaption(element, { kind: "trivia", ...authored }, `${element.title}: answer this question, then train.`);
   }
-  if (kind === "chess" && plan?.lichess) {
-    const puzzle = (content.chess || []).find((row) => scoreItem(plan, row, "lichess").ok);
-    if (puzzle) {
-      return withCaption(element, { kind: "chess", ...puzzle }, `${element.title}: use this puzzle as decision training.`);
-    }
-    kind = "reflection";
-    activity = authoredActivity(plan, index, "reflection");
-  }
-  if (kind === "science" && sourceAllowed(plan, "nasa")) {
-    const item = (content.science || []).find((row) => nasaAllowed(plan, row) && scoreItem(plan, row, "nasa").ok);
-    if (item) {
-      return withCaption(element, { kind: "science", ...item, explanation: item.explanation || "" }, `${element.title}: use this image, then return to the next action.`);
-    }
-    kind = "reflection";
-    activity = authoredActivity(plan, index, "reflection");
-  }
   if (kind === "image") {
     const image = imageFor(content, element);
-    if (image && scoreItem(plan, image, "openverse").ok) {
+    if (image) {
       return withCaption(element, { kind: "image", ...image }, `${element.title}: use this image, then do the next rep.`);
     }
     const fallback = authoredActivity(plan, index, "challenge");

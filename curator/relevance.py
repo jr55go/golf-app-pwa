@@ -70,20 +70,6 @@ def category_allowed(plan: dict | None, item: dict) -> bool:
     return item.get("source") == "Keep"
 
 
-def nasa_allowed(plan: dict | None, item: dict) -> bool:
-    if not plan or "nasa" not in (plan.get("apis") or []):
-        return False
-    if plan.get("golfSkill") and not plan.get("nasaMode"):
-        return False
-    title = str(item.get("title") or "").lower()
-    mode = plan.get("nasaMode")
-    if mode == "weather":
-        return any(word in title for word in ("wind", "weather", "storm", "cloud", "hurricane", "atmosphere"))
-    if mode == "awe":
-        return any(word in title for word in ("earth", "horizon", "perspective", "apollo", "orbit", "blue marble"))
-    return False
-
-
 def image_allowed(plan: dict | None, item: dict) -> bool:
     text = text_of(item)
     if any(word in text for word in ("historic", "vintage", "antique", "engraving", "postcard", "bag tag")):
@@ -92,15 +78,8 @@ def image_allowed(plan: dict | None, item: dict) -> bool:
         return False
     if keyword_score(plan, item) > 0:
         return True
-    query = ((plan or {}).get("search") or {}).get("openverse") or ""
+    query = ((plan or {}).get("search") or {}).get("bundled") or ""
     return any(len(word) > 3 and word in text for word in query.split())
-
-
-def lichess_allowed(plan: dict | None, item: dict) -> bool:
-    if not (plan or {}).get("lichess"):
-        return False
-    rating = int(item.get("rating") or 0)
-    return not rating or 800 <= rating <= 2000
 
 
 def music_allowed(plan: dict | None) -> bool:
@@ -113,20 +92,16 @@ def score_item(plan: dict | None, item: dict, source: str) -> dict:
         return {"ok": False, "score": 0, "reason": blocked}
     if not plan:
         return {"ok": False, "score": 0, "reason": "no-plan"}
-    if source == "nasa" and not nasa_allowed(plan, item):
-        return {"ok": False, "score": 0, "reason": "nasa-not-allowed"}
-    if source == "openverse" and not image_allowed(plan, item):
+    if source == "bundled" and not image_allowed(plan, item):
         return {"ok": False, "score": 0, "reason": "image-mismatch"}
-    if source == "lichess" and not lichess_allowed(plan, item):
-        return {"ok": False, "score": 0, "reason": "lichess-not-allowed"}
-    if source in ("spotify", "musicbrainz") and not music_allowed(plan):
+    if source == "spotify" and not music_allowed(plan):
         return {"ok": False, "score": 0, "reason": "music-not-allowed"}
     if source == "trivia" and not category_allowed(plan, item):
         return {"ok": False, "score": 0, "reason": "trivia-category"}
     score = keyword_score(plan, item) + (2 if item.get("source") == "Keep" else 0)
     if source == "trivia" and score < 1:
         return {"ok": False, "score": score, "reason": "trivia-keywords"}
-    if score < 1 and source not in ("lichess", "spotify"):
+    if score < 1 and source != "spotify":
         return {"ok": False, "score": score, "reason": "low-score"}
     return {"ok": True, "score": score, "reason": "pass"}
 
@@ -162,7 +137,7 @@ def model_allows(item: dict, plan: dict) -> bool:
 def authored_activity(plan: dict | None, index: int, kind: str = "") -> dict:
     activities = (plan or {}).get("activities") or []
     matched = [row for row in activities if not kind or row.get("kind") == kind]
-    usable = [row for row in activities if row.get("kind") not in ("chess", "music", "science", "image", "trivia")]
+    usable = [row for row in activities if row.get("kind") not in ("music", "science", "image", "trivia")]
     activities = matched or usable or activities
     if not activities:
         title = (plan or {}).get("title") or "Goal"
@@ -198,10 +173,6 @@ def authored_trivia(plan: dict | None, index: int) -> dict:
 
 def kind_for_plan(plan: dict | None, index: int) -> str:
     kinds = (plan or {}).get("kinds") or ["reflection"]
-    if (plan or {}).get("nasaMode") and "science" in kinds and index % 2 == 0:
-        return "science"
-    if (plan or {}).get("lichess") and "chess" in kinds and index % 3 == 0:
-        return "chess"
     if (plan or {}).get("mood") and "music" in kinds and index % 2 == 1:
         return "music"
     return kinds[index % len(kinds)]

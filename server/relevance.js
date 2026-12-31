@@ -73,25 +73,10 @@ export function sourceAllowed(plan, source) {
   return (plan?.apis || []).includes(source);
 }
 
-export function nasaAllowed(plan, item) {
-  if (!plan || !sourceAllowed(plan, "nasa")) return false;
-  if (plan.golfSkill && !plan.nasaMode) return false;
-  const title = String(item?.title || "").toLowerCase();
-  if (plan.nasaMode === "weather") return /wind|weather|storm|cloud|hurricane|atmosphere/.test(title);
-  if (plan.nasaMode === "awe") return /earth|horizon|perspective|apollo|orbit|blue marble/.test(title);
-  return false;
-}
-
 export function imageAllowed(plan, item) {
   const text = textOf(item);
   if (/historic|vintage|antique|19\d{2}|1[0-8]\d{2}|engraving|postcard|bag tag/.test(text)) return false;
-  return keywordScore(plan, item) > 0 || (plan?.search?.openverse || "").split(" ").some((word) => word.length > 3 && text.includes(word));
-}
-
-export function lichessAllowed(plan, item) {
-  if (!plan?.lichess) return false;
-  const rating = Number(item?.rating || 0);
-  return !rating || (rating >= 800 && rating <= 2000);
+  return keywordScore(plan, item) > 0 || (plan?.search?.bundled || "").split(" ").some((word) => word.length > 3 && text.includes(word));
 }
 
 export function musicAllowed(plan) {
@@ -102,10 +87,8 @@ export function scoreItem(plan, item, source) {
   const blocked = blockedReason(item);
   if (blocked) return { ok: false, score: 0, reason: blocked };
   if (!plan) return { ok: false, score: 0, reason: "no-plan" };
-  if (source === "nasa" && !nasaAllowed(plan, item)) return { ok: false, score: 0, reason: "nasa-not-allowed" };
-  if (source === "openverse" && !imageAllowed(plan, item)) return { ok: false, score: 0, reason: "image-mismatch" };
-  if (source === "lichess" && !lichessAllowed(plan, item)) return { ok: false, score: 0, reason: "lichess-not-allowed" };
-  if ((source === "spotify" || source === "musicbrainz") && !musicAllowed(plan)) {
+  if (source === "bundled" && !imageAllowed(plan, item)) return { ok: false, score: 0, reason: "image-mismatch" };
+  if (source === "spotify" && !musicAllowed(plan)) {
     return { ok: false, score: 0, reason: "music-not-allowed" };
   }
   if (source === "trivia" && !categoryAllowed(plan, item, source)) {
@@ -113,7 +96,7 @@ export function scoreItem(plan, item, source) {
   }
   const score = keywordScore(plan, item) + (item?.source === "Keep" ? 2 : 0);
   if (source === "trivia" && score < 1) return { ok: false, score, reason: "trivia-keywords" };
-  if (score < 1 && source !== "lichess" && source !== "spotify") {
+  if (score < 1 && source !== "spotify") {
     return { ok: false, score, reason: "low-score" };
   }
   return { ok: true, score, reason: "pass" };
@@ -152,7 +135,7 @@ export async function modelAllows(item, plan) {
 export function authoredActivity(plan, index, kind = "") {
   const list = plan?.activities || [];
   const matched = kind ? list.filter((row) => row.kind === kind) : list;
-  const usable = list.filter((row) => !["chess", "music", "science", "image", "trivia"].includes(row.kind));
+  const usable = list.filter((row) => !["music", "science", "image", "trivia"].includes(row.kind));
   const pool = matched.length ? matched : (usable.length ? usable : list);
   return pool[index % Math.max(pool.length, 1)] || {
     kind: "reflection",
@@ -184,8 +167,6 @@ export function authoredTrivia(plan, index) {
 
 export function kindForPlan(plan, index) {
   const kinds = plan?.kinds?.length ? plan.kinds : ["reflection"];
-  if (plan?.nasaMode && kinds.includes("science") && index % 2 === 0) return "science";
-  if (plan?.lichess && kinds.includes("chess") && index % 3 === 0) return "chess";
   if (plan?.mood && kinds.includes("music") && index % 2 === 1) return "music";
   return kinds[index % kinds.length];
 }

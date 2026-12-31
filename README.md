@@ -22,9 +22,9 @@ A key that starts with `spak_` is a Spotify Soloist key. It is not a Web API tok
 
 If you enable it, setup downloads the official Soloist build for this machine from Spotify, saves the key with `soloist setup-api-key` on stdin, and starts `keep-soloist.service`. The player is a Spotify Connect device named Keep. Its WebSocket binds to `127.0.0.1` on a free port that setup shows and asks you to confirm. After install, open the Spotify app on the same network and pick Keep. Premium is required. Builds expire after 90 days; update downloads a newer official build. Do not redistribute the Soloist binary.
 
-Keep proxies play, pause, and status to that local WebSocket. Music posts show album art from Spotify oEmbed, plus Open in Spotify. If Keep is not paired, the post still renders and can use the Spotify embed. Track, playlist, and episode URIs are the curated, oEmbed-verified set in `content/spotify.json`.
+Keep proxies play, pause, and status to that local WebSocket. Music posts show large cover art, one play control, and a progress bar while Soloist is playing. If Keep is not paired, the post shows one Open in Spotify button. Track, playlist, and episode URIs are the curated, oEmbed-verified set in `content/spotify.json`.
 
-Photos come only from the vetted set in `content/images.json`, with credit. The curator does not fetch Lichess, trivia APIs, NASA, Openverse, Wikimedia, or MusicBrainz. Other cards use pillar gradients.
+Photos come only from the vetted local set in `content/images.json` and `server/public/photos`, with credit. The curator uses authored cards and Spotify only. Other cards use pillar gradients.
 
 The chart seeded here follows the supplied Harada map. Professional development lists 10 goals, so the map has 66 elements. The screens count the goals that are actually stored.
 

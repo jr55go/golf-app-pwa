@@ -94,14 +94,14 @@ test("the daily mix is about 40% in-app, 15% listen, and 45% offline", async () 
   db.close();
 });
 
-test("a 7-day plan has no chess and only authored or Spotify sources", async () => {
+test("a 7-day plan has no board puzzle and only authored or Spotify sources", async () => {
   const { db } = tempDb();
   for (let i = 0; i < 7; i += 1) {
     const date = `2026-06-0${i + 1}`;
     const plan = buildDailyPlan(db, date);
     applyDailyPlan(db, date);
     for (const card of plan.cards) {
-      assert.notEqual(card.prescription.kind, "chess");
+      assert.notEqual(card.prescription.kind, "scenario-board");
       assert.equal(["Keep", "Spotify"].includes(card.prescription.source), true);
     }
   }

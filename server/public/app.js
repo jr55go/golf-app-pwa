@@ -23,7 +23,6 @@ const state = {
   data: null,
   selected: {},
   notes: {},
-  chess: {},
   trivia: {},
   timers: {},
   ounces: {},
@@ -125,8 +124,9 @@ async function loadApp() {
     state.nextCursor = 0;
     state.passed = {};
     await loadPage(true);
+    await revealLock();
     renderFeed();
-    if (state.data.feed?.lock) focusLock();
+    if (state.locked) focusLock();
     loadSpotifyStatus();
     if (!state.data.feed?.week?.setupComplete) showWeekSetup();
   } catch (err) {
@@ -146,7 +146,6 @@ function captionFor(card) {
   if (payload.caption) return payload.caption;
   if (payload.when && payload.why) return `${payload.when} · ${payload.why}`;
   if (card.kind === "trivia") return payload.question || card.element.title;
-  if (card.kind === "chess") return `${card.element.title}: decision training.`;
   if (card.kind === "music") return `${payload.title || "Track"} · ${payload.artist || ""}`.trim();
   if (card.kind === "science") return payload.title || card.element.title;
   if (card.kind === "reflection") return payload.prompt || card.element.title;
@@ -166,36 +165,6 @@ function mediaFor(card) {
   return "";
 }
 
-function parseFen(fen) {
-  const rows = String(fen || "").split(" ")[0].split("/");
-  const board = [];
-  for (const row of rows) {
-    const line = [];
-    for (const ch of row) {
-      if (/\d/.test(ch)) line.push(...Array(Number(ch)).fill(""));
-      else line.push(ch);
-    }
-    board.push(line);
-  }
-  return board;
-}
-
-const PIECES = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟", K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙" };
-
-function squareName(r, file) {
-  return `${String.fromCharCode(97 + file)}${8 - r}`;
-}
-
-function chessBoard(card) {
-  const board = parseFen(card.payload?.fen);
-  const selected = state.chess[card.id]?.from;
-  return `<div class="board">${board.map((row, r) => row.map((piece, file) => {
-    const name = squareName(r, file);
-    const tone = (r + file) % 2 ? "dark" : "light";
-    return `<button class="sq ${tone}${selected === name ? " sel" : ""}" data-sq="${card.id}:${r}:${file}" type="button">${PIECES[piece] || ""}</button>`;
-  }).join("")).join("")}</div><p class="note">${escapeHtml(state.chess[card.id]?.note || "Play the first move.")}</p>`;
-}
-
 function ringWidget(value, target, label) {
   const pct = Math.max(0, Math.min(1, (Number(value) || 0) / Math.max(1, Number(target) || 1)));
   const circ = 2 * Math.PI * 42;
@@ -206,17 +175,21 @@ function stageFor(card) {
   const payload = card.payload || {};
   const headline = payload.what || payload.prompt || card.element.title;
   if (card.kind === "music" || payload.mode === "listen") {
-    const hint = state.data?.spotify?.loggedIn ? "" : `<p class="hint">Play here, or open in Spotify</p>`;
+    const paired = Boolean(state.data?.spotify?.loggedIn);
+    const playing = Boolean(state.playing && state.listen[card.id]);
     const listened = state.listen[card.id]?.seconds || 0;
+    const duration = Number(payload.durationSeconds) || 0;
+    const pct = duration ? Math.min(100, Math.round((listened / duration) * 100)) : Math.min(100, listened);
     return `
-      <div class="stage">
+      <div class="stage music-stage">
         ${payload.artwork ? `<img class="music-art" src="${escapeHtml(payload.artwork)}" alt="" />` : `<div class="music-art"></div>`}
-        <div class="music-meta"><h2>${escapeHtml(payload.title || headline || "Episode")}</h2><p>${escapeHtml(payload.show || payload.artist || "")} · ${escapeHtml(payload.duration || "")}</p><p>${escapeHtml(payload.musicWhy || payload.why || "")}</p></div>
-        <button class="play" data-play="${card.id}" type="button" aria-label="Play">${state.playing ? "❚❚" : "▶"}</button>
-        ${payload.embed && !state.data?.spotify?.loggedIn ? `<iframe class="spotify-embed" src="${escapeHtml(payload.embed)}" allow="encrypted-media" title="Spotify"></iframe>` : ""}
-        ${hint}
-        <p class="hint">${listened ? `Listened ${listened}s` : "Press play to start"}</p>
-        ${payload.url ? `<a class="open-spotify" href="${escapeHtml(payload.url)}" target="_blank" rel="noreferrer">Open in Spotify</a>` : ""}
+        <div class="music-meta">
+          <h2>${escapeHtml(payload.title || headline || "Episode")}</h2>
+          <p>${escapeHtml(payload.show || payload.artist || "")}</p>
+        </div>
+        ${paired ? `<button class="play" data-play="${card.id}" type="button" aria-label="${playing ? "Pause" : "Play"}">${playing ? "❚❚" : "▶"}</button>` : ""}
+        ${paired && playing ? `<div class="play-progress" aria-hidden="true"><i style="width:${pct}%"></i></div><p class="hint">${listened}s</p>` : ""}
+        ${!paired && payload.url ? `<a class="open-spotify-btn" href="${escapeHtml(payload.url)}" target="_blank" rel="noreferrer">Open in Spotify</a>` : ""}
       </div>`;
   }
   if (card.kind === "scenario" || payload.widget === "scenario") {
@@ -341,7 +314,7 @@ function stageFor(card) {
       return `
         <div class="stage">
           <p class="prompt">${escapeHtml(headline)}</p>
-          ${payload.pumpTitle ? `<p class="hint">Pump-up: ${escapeHtml(payload.pumpTitle)} · ${escapeHtml(payload.pumpArtist || "")}</p><button class="play" data-play="${card.id}" type="button" aria-label="Play pump-up track">▶</button>` : ""}
+          ${payload.pumpTitle ? `<div class="pump-row">${payload.artwork ? `<img class="pump-art" src="${escapeHtml(payload.artwork)}" alt="" />` : ""}<div><strong>${escapeHtml(payload.pumpTitle)}</strong><small>${escapeHtml(payload.pumpArtist || "")}</small></div>${state.data?.spotify?.loggedIn ? `<button class="play small" data-play="${card.id}" type="button" aria-label="Play pump-up track">${state.playing ? "❚❚" : "▶"}</button>` : payload.url ? `<a class="open-spotify-btn compact" href="${escapeHtml(payload.url)}" target="_blank" rel="noreferrer">Open in Spotify</a>` : ""}</div>` : ""}
           ${ringWidget(sets, payload.target || 4, `${sets} sets`)}
           <div class="timer-actions">
             <button data-rep="${card.id}" data-add="-1" type="button">−</button>
@@ -423,12 +396,26 @@ async function loadPage(reset = false) {
   }
 }
 
+async function revealLock() {
+  let guard = 0;
+  while (state.locked && state.stream.findIndex((card) => card.locked) < 0 && guard < 12) {
+    const before = state.stream.length;
+    state.locked = false;
+    await loadPage(false);
+    state.locked = true;
+    guard += 1;
+    if (state.stream.length === before) break;
+  }
+}
+
 function focusLock() {
   const index = state.stream.findIndex((card) => card.locked);
   if (index < 0) return;
   state.locked = true;
   feedEl.classList.add("locked");
-  feedEl.scrollTo({ top: index * feedEl.clientHeight });
+  const lock = feedEl.querySelector(".lock-screen");
+  const top = lock ? lock.offsetTop : index * feedEl.clientHeight;
+  feedEl.scrollTop = top;
   state.activeIndex = index;
 }
 
@@ -444,12 +431,19 @@ function fillerStage(card) {
         ${revealed ? `<p class="reveal">${escapeHtml(item.answer || "")} · ${escapeHtml(item.body || "")}</p>` : ""}
       </div>`;
   }
-  if (card.fillerKind === "trivia" || item.kind === "trivia") {
+  if (card.fillerKind === "trivia" || item.kind === "trivia" || card.fillerKind === "rules") {
+    const picked = state.trivia[card.slotId];
     return `
       <div class="stage">
-        <p class="filler-kicker">Golf trivia</p>
+        <p class="filler-kicker">${card.fillerKind === "rules" ? "Rules" : "Golf trivia"}</p>
         <p class="question">${escapeHtml(item.title || "")}</p>
-        ${revealed ? `<p class="reveal">${escapeHtml(item.answer || item.body || "")}</p>` : `<button class="chip" data-reveal="${escapeHtml(card.slotId)}" type="button">Reveal</button>`}
+        <div class="chips">
+          ${(item.choices || []).map((choice) => {
+            const mark = picked ? (choice === item.answer ? " correct" : choice === picked ? " wrong" : "") : "";
+            return `<button class="chip${mark}" data-filler-choice="${escapeHtml(card.slotId)}" data-answer="${escapeHtml(choice)}" type="button">${escapeHtml(choice)}</button>`;
+          }).join("")}
+        </div>
+        ${picked || revealed ? `<p class="reveal">${escapeHtml(item.explain || item.body || item.answer || "")}</p>` : ""}
       </div>`;
   }
   if (card.fillerKind === "podcast" || item.kind === "podcast") {
@@ -459,7 +453,7 @@ function fillerStage(card) {
         ${item.artwork ? `<img class="music-art" src="${escapeHtml(item.artwork)}" alt="" />` : ""}
         <p class="action-title">${escapeHtml(item.title || "")}</p>
         <p>${escapeHtml(item.show || item.body || "")}</p>
-        ${item.url ? `<a class="open-spotify" href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer">Open in Spotify</a>` : ""}
+        ${item.url ? `<a class="open-spotify-btn" href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer">Open in Spotify</a>` : ""}
       </div>`;
   }
   const label = card.fillerKind === "rules" ? "Strange rules" : card.fillerKind === "legend" ? "LPGA history" : card.fillerKind === "architecture" ? "Course architecture" : card.fillerKind === "physics" ? "Equipment and physics" : "Tour pro habit";
@@ -471,12 +465,18 @@ function fillerStage(card) {
     </div>`;
 }
 
+let renderingFeed = false;
+let ignoreScrollUntil = 0;
+
 function renderFeed() {
+  renderingFeed = true;
   const cards = state.stream || [];
   renderChrome();
   feedEl.classList.toggle("locked", Boolean(state.locked));
   if (!cards.length) {
     feedEl.innerHTML = `<section class="empty"><h2>Today is clear</h2><p>Every outstanding goal is done.</p></section>`;
+    renderingFeed = false;
+    ignoreScrollUntil = Date.now() + 120;
     return;
   }
   const keepTop = feedEl.scrollTop;
@@ -494,7 +494,7 @@ function renderFeed() {
           ${fillerStage(card)}
           <div class="caption">
             <strong>${escapeHtml(card.payload?.title || "")}</strong>
-            <p>${escapeHtml((card.fillerKind === "trivia" || card.fillerKind === "poll") && !state.revealed[card.slotId] ? "Tap to reveal." : (card.payload?.body || ""))}</p>
+            <p>${escapeHtml((card.fillerKind === "trivia" || card.fillerKind === "poll" || card.fillerKind === "rules") && !state.revealed[card.slotId] ? "Choose an answer." : (card.payload?.explain || card.payload?.body || ""))}</p>
             <div class="credit">${escapeHtml(card.payload?.source || "Keep")}</div>
           </div>
         </article>`;
@@ -504,20 +504,25 @@ function renderFeed() {
     const pillarClass = `pillar-${String(card.element.pillar || "").toLowerCase().replace(/[^a-z]+/g, "-")}`;
     const caption = captionFor(card);
     const open = state.expanded[card.id] ? " open" : "";
+    if (card.locked) {
+      return `
+        <article class="post lock-screen ${pillarClass}" data-card="${card.id}" data-slot="${escapeHtml(card.slotId)}">
+          <div class="lock-icon" aria-hidden="true">🔒</div>
+          <p class="lock-kicker">${escapeHtml(card.element.pillar)} · ${escapeHtml(card.element.title)}</p>
+          <h2>You have to do this now.</h2>
+          <p class="lock-action">${escapeHtml(card.payload?.what || "")}</p>
+          <p class="lock-why">${escapeHtml(card.payload?.why || "")}</p>
+          <p class="lock-how">${escapeHtml(card.payload?.how || "")}</p>
+          <p class="lock-quick">Quick version: ${escapeHtml(card.payload?.quick || "")}</p>
+          <button class="lock-done" data-complete="${card.id}" type="button">Done</button>
+          <button class="lock-quick-btn" data-quick="${card.id}" type="button">Quick</button>
+        </article>`;
+    }
     const banner = card.banner ? `<div class="skip-banner${card.skips >= 2 ? " strong" : ""}">${escapeHtml(card.banner)}</div>` : "";
-    const gate = card.locked ? `
-      <div class="lock-gate">
-        <h2>You have to do this now.</h2>
-        <p>${escapeHtml(card.payload?.what || "")}</p>
-        <p>${escapeHtml(card.payload?.quick || "")}</p>
-        <button data-complete="${card.id}" type="button">Done</button>
-        <button data-quick="${card.id}" type="button">Quick</button>
-      </div>` : "";
     return `
       <article class="post ${pillarClass}" data-card="${card.id}" data-slot="${escapeHtml(card.slotId)}">
         ${bg ? `<img class="media" src="${escapeHtml(image)}" alt="" />` : `<div class="media-fallback"></div>`}
         ${banner}
-        ${gate}
         <div class="scrim"></div>
         <header class="post-head">
           <span class="avatar" style="background:${COLORS[card.element.pillar] || "#444"}">${escapeHtml(card.element.title.slice(0, 1))}</span>
@@ -540,6 +545,9 @@ function renderFeed() {
       </article>`;
   }).join("");
   feedEl.scrollTop = keepTop;
+  if (state.locked) focusLock();
+  renderingFeed = false;
+  ignoreScrollUntil = Date.now() + 120;
 }
 
 function closeSheet() {
@@ -841,7 +849,6 @@ feedEl.addEventListener("click", (event) => {
   const done = event.target.closest("[data-complete]");
   const more = event.target.closest("[data-more]");
   const choice = event.target.closest("[data-choice]");
-  const square = event.target.closest("[data-sq]");
   const play = event.target.closest("[data-play]");
   const ounces = event.target.closest("[data-oz]");
   const rep = event.target.closest("[data-rep]");
@@ -890,6 +897,18 @@ feedEl.addEventListener("click", (event) => {
     const id = Number((open || reflect).dataset.open || (open || reflect).dataset.reflect);
     const card = state.stream.find((item) => item.id === id) || state.data.feed.cards.find((item) => item.id === id);
     if (card) openSheet(card, reflect ? "reflect" : "actions");
+    return;
+  }
+  const fillerChoice = event.target.closest("[data-filler-choice]");
+  if (fillerChoice) {
+    const slotId = fillerChoice.dataset.fillerChoice;
+    state.trivia[slotId] = fillerChoice.dataset.answer;
+    state.revealed[slotId] = true;
+    api("/api/feed/filler", { method: "POST", body: { slotId } }).then((result) => {
+      if (state.data?.feed) state.data.feed.game = result.game;
+      renderChrome();
+    }).catch(() => {});
+    renderFeed();
     return;
   }
   const reveal = event.target.closest("[data-reveal]");
@@ -945,22 +964,6 @@ feedEl.addEventListener("click", (event) => {
     renderFeed();
     return;
   }
-  if (square) {
-    const [cardId, r, file] = square.dataset.sq.split(":");
-    const card = state.data.feed.cards.find((item) => item.id === Number(cardId));
-    if (!card) return;
-    const current = state.chess[card.id] || {};
-    const name = squareName(Number(r), Number(file));
-    if (!current.from) {
-      state.chess[card.id] = { from: name };
-      renderFeed();
-      return;
-    }
-    const move = `${current.from}${name}`;
-    const expected = (card.payload.solution || [])[0] || "";
-    state.chess[card.id] = { note: expected.startsWith(move) ? "That is the first move." : "Not the puzzle move. Try again." };
-    renderFeed();
-  }
 });
 
 async function notePass(index) {
@@ -973,18 +976,31 @@ async function notePass(index) {
     if (state.data?.feed) state.data.feed.game = result.game;
     renderChrome();
     const keep = feedEl.scrollTop;
+    const height = feedEl.clientHeight || 1;
+    const want = Math.max(0, Math.round(keep / height));
     state.stream = [];
     state.nextCursor = 0;
+    state.locked = false;
+    state.blocked = false;
     await loadPage(true);
+    let guard = 0;
+    while (state.stream.length <= want && !state.blocked && guard < 12) {
+      const before = state.stream.length;
+      await loadPage(false);
+      guard += 1;
+      if (state.stream.length === before) break;
+    }
+    await revealLock();
     renderFeed();
     feedEl.scrollTop = keep;
-    if (result.locked) focusLock();
+    if (result.locked || state.locked) focusLock();
   } catch {
     state.passed[card.slotId] = false;
   }
 }
 
 feedEl.addEventListener("scroll", () => {
+  if (renderingFeed || Date.now() < ignoreScrollUntil) return;
   const height = feedEl.clientHeight || 1;
   const index = Math.round(feedEl.scrollTop / height);
   if (state.locked) {
@@ -1080,7 +1096,6 @@ async function reloadIfNewDay() {
   if (today === state.data.feed.date) return;
   state.data = await api("/api/bootstrap");
   state.selected = {};
-  state.chess = {};
   state.stream = [];
   state.nextCursor = 0;
   await loadPage(true);

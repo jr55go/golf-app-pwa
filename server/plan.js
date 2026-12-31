@@ -399,6 +399,7 @@ function prescribe(db, element, date, week, sessions, taper) {
   why = shaped.why;
   kind = shaped.kind;
   widget = shaped.widget;
+  if (element.repeated) what = `${what} · ${element.pillar}`;
   if (used.has(what)) what = `${what} · ${date}`;
   const finalHeadline = what;
   const finalCaption = `${session.when} · ${why}`;
@@ -546,9 +547,6 @@ function applyActionMode(element, rx) {
     const quiz = quizFor(title, rx.date);
     return { ...rx, mode: "inapp", inapp, kind: "trivia", widget: "quiz", what: "Answer today's golf rules question", how: "Pick an answer on the card. The result is saved with Done.", why: "Rules knowledge prevents penalty strokes in LPGA competition.", question: quiz.question, choices: quiz.choices, answer: quiz.answer };
   }
-  if (inapp === "chess") {
-    return { ...rx, mode: "inapp", inapp, kind: "chess", widget: "chess", what: `${title}: find the safe winning move`, how: "Play the first move on the board. Treat it like picking the fat side of the green.", why: `${title}: find the safe winning move, like picking the fat side of the green.`, fen: CHESS_FALLBACK.fen, solution: CHESS_FALLBACK.solution };
-  }
   if (inapp === "checklist") {
     const checklist = title === "Sleep"
       ? ["Phone away", "Write tomorrow's first session", "Lights low", "5 minutes of breathing"]
@@ -638,6 +636,9 @@ export function buildDailyPlan(db, date) {
     WHERE e.developed = 0
     ORDER BY p.sort_order, e.sort_order
   `).all();
+  const titleCounts = new Map();
+  for (const element of elements) titleCounts.set(element.title, (titleCounts.get(element.title) || 0) + 1);
+  for (const element of elements) element.repeated = (titleCounts.get(element.title) || 0) > 1;
   const cards = elements.map((element) => ({
     elementId: element.id,
     title: element.title,

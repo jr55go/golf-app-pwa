@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { blockedReason, isGolfSkill, nasaAllowed, planFor, scoreItem } from "../server/relevance.js";
+import { blockedReason, isGolfSkill, planFor, scoreItem } from "../server/relevance.js";
 import { payloadFor } from "../server/curator.js";
 
 test("the blocklist rejects violent or unrelated trivia", () => {
@@ -27,29 +27,25 @@ test("the relevance gate drops unrelated API items", () => {
   assert.equal(verdict.ok, false);
 });
 
-test("NASA never appears on golf-skill elements", () => {
+test("golf-skill cards stay authored and never become a science card", () => {
   const skill = planFor("Putting speed control");
   assert.equal(isGolfSkill("Putting speed control"), true);
-  assert.equal(nasaAllowed(skill, { title: "Earth wind and weather", explanation: "A weather image." }), false);
-  assert.equal(nasaAllowed(planFor("Environmental assessment"), { title: "Earth wind and weather", explanation: "A weather image." }), true);
   const payload = payloadFor("science", {
-    science: [{ title: "Uranus rings", explanation: "Romeo and Juliet quote", source: "NASA" }],
+    science: [{ title: "Unrelated sky note", explanation: "Not a golf card.", source: "Keep" }],
     trivia: [],
-    chess: [],
     images: { byElement: {} },
     music: [],
   }, 0, { title: "Putting speed control", pillar: "Miss management and recovery" });
-  assert.notEqual(payload.source, "NASA");
   assert.notEqual(payload.kind, "science");
+  assert.equal(["Keep", "Spotify"].includes(payload.source), true);
 });
 
-test("Risk and reward assessment does not take a NASA Uranus card", () => {
+test("Risk and reward assessment stays on an authored golf card", () => {
   const payload = payloadFor("science", {
-    science: [{ title: "Uranus rings", explanation: "A Romeo and Juliet quote about the rings.", source: "NASA" }],
+    science: [{ title: "Unrelated sky note", explanation: "Not a golf card.", source: "Keep" }],
     trivia: [],
-    chess: [],
     images: { byElement: {} },
     music: [],
   }, 0, { title: "Target selection", pillar: "Risk and reward assessment" });
-  assert.notEqual(payload.source, "NASA");
+  assert.notEqual(payload.kind, "science");
 });
