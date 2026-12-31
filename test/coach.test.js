@@ -222,6 +222,19 @@ test("Spotify appears on about one in six or seven action posts and never on con
   db.close();
 });
 
+test("Your week can set the daily to-do count between 6 and 9", async () => {
+  const { saveWeekSettings } = await import("../server/plan.js");
+  const { db } = tempDb();
+  saveWeekSettings(db, { dailyTodos: 6 });
+  assert.equal(buildDailyPlan(db, "2026-06-02").cards.length, 6);
+  saveWeekSettings(db, { dailyTodos: 9 });
+  assert.equal(buildDailyPlan(db, "2026-06-02").cards.length, 9);
+  saveWeekSettings(db, { dailyTodos: 7 });
+  assert.equal(buildDailyPlan(db, "2026-06-01").cards.length, 8);
+  assert.equal(buildDailyPlan(db, "2026-06-06").cards.length, 8);
+  db.close();
+});
+
 test("no action card uses an in-round stat widget", async () => {
   const { db } = tempDb();
   for (let i = 0; i < 7; i += 1) {
