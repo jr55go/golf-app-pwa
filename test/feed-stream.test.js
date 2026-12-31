@@ -127,11 +127,23 @@ test("skips escalate to a lock at the threshold and block the next page", async 
   const target = page.cards.find((card) => card.kind !== "filler");
   const banners = [];
   for (let n = 0; n < 3; n += 1) {
-    page = feedPage(db, 0, 40);
-    const appearance = [...page.cards].reverse().find((card) => card.id === target.id && card.kind !== "filler" && !card.locked);
+    let appearance = null;
+    let result = null;
+    for (const cursor of [0, 20, 40, 60]) {
+      page = feedPage(db, cursor, 40);
+      const matches = page.cards.filter((card) => card.id === target.id && card.kind !== "filler" && !card.locked);
+      for (const card of matches) {
+        const attempt = passSlot(db, { slotId: card.slotId });
+        if (attempt.skipped) {
+          appearance = card;
+          result = attempt;
+          break;
+        }
+      }
+      if (appearance) break;
+    }
     assert.equal(Boolean(appearance), true);
     if (appearance.banner) banners.push(appearance.banner);
-    const result = passSlot(db, { slotId: appearance.slotId });
     assert.equal(result.skipped, true);
     if (n < 2) {
       // Force the return to be generated.

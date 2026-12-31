@@ -74,6 +74,7 @@ export const DEFAULT_WEEK = {
   playDays: ["sat"],
   mealPrepDay: "sun",
   tournamentDate: "",
+  dailyTodos: 7,
   setupComplete: false,
 };
 
@@ -99,6 +100,8 @@ export function weekSettings(db) {
 
 export function saveWeekSettings(db, body = {}) {
   const next = { ...weekSettings(db), ...body, setupComplete: true };
+  const todos = Number(next.dailyTodos);
+  next.dailyTodos = Number.isFinite(todos) ? Math.min(9, Math.max(6, Math.round(todos))) : 7;
   setSetting(db, "week_plan", JSON.stringify(next));
   return next;
 }
@@ -641,8 +644,8 @@ export function applyDailyPlan(db, date) {
   db.prepare("INSERT OR IGNORE INTO feed_days (date, created_at, refresh_count) VALUES (?, ?, 0)").run(date, new Date().toISOString());
   const existing = db.prepare("SELECT id, status, payload FROM feed_cards WHERE date = ?").all(date);
   const stale = existing.some((row) => {
-    try { return JSON.parse(row.payload).planVersion !== 8; } catch { return true; }
-  }) || existing.filter((row) => row.status === "active").length > 22;
+    try { return JSON.parse(row.payload).planVersion !== 12; } catch { return true; }
+  }) || existing.filter((row) => row.status === "active").length > 9;
   if (stale && existing.length) {
     db.prepare("DELETE FROM feed_cards WHERE date = ? AND status = 'active'").run(date);
     try { db.prepare("DELETE FROM feed_stream WHERE date = ?").run(date); } catch { /* stream table may not exist yet */ }

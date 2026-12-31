@@ -510,26 +510,19 @@ function renderFeed() {
   feedEl.innerHTML = cards.map((card) => {
     if (card.kind === "filler") {
       return `
-        <article class="post pillar-course-strategy-mapping" data-slot="${escapeHtml(card.slotId)}" data-filler="1" style="--pillar:#2f9e44">
-          <div class="media-fallback"></div>
-          <div class="scrim"></div>
+        <article class="post todo-post pillar-course-strategy-mapping" data-slot="${escapeHtml(card.slotId)}" data-filler="1" style="--pillar:#2f9e44">
           <header class="post-head">
             <span class="type-pill">DID YOU KNOW · GOLF</span>
             <small>Filler</small>
           </header>
-          ${fillerStage(card)}
-          <div class="caption">
-            <strong>${escapeHtml(card.payload?.title || "")}</strong>
-            <p>${escapeHtml((card.fillerKind === "trivia" || card.fillerKind === "poll" || card.fillerKind === "rules") && !state.revealed[card.slotId] ? "Choose an answer." : (card.payload?.explain || card.payload?.body || ""))}</p>
-            <div class="credit">${escapeHtml(card.payload?.source || "Keep")}</div>
+          <div class="todo-body">
+            ${fillerStage(card)}
+            <p class="todo-why">${escapeHtml((card.fillerKind === "trivia" || card.fillerKind === "poll" || card.fillerKind === "rules") && !state.revealed[card.slotId] ? "Choose an answer." : (card.payload?.explain || card.payload?.body || ""))}</p>
           </div>
         </article>`;
     }
-    const image = mediaFor(card);
-    const bg = Boolean(image);
     const pillarClass = `pillar-${String(card.element.pillar || "").toLowerCase().replace(/[^a-z]+/g, "-")}`;
     const caption = captionFor(card);
-    const open = state.expanded[card.id] ? " open" : "";
     if (card.locked) {
       return `
         <article class="post lock-screen ${pillarClass}" data-card="${card.id}" data-slot="${escapeHtml(card.slotId)}" style="--pillar:${COLORS[card.payload?.pillar || card.element.pillar] || "#444"}">
@@ -547,25 +540,21 @@ function renderFeed() {
     }
     const banner = card.banner ? `<div class="skip-banner${card.skips >= 2 ? " strong" : ""}">${escapeHtml(card.banner)}</div>` : "";
     return `
-      <article class="post ${pillarClass}${bg ? " has-photo" : ""}" data-card="${card.id}" data-slot="${escapeHtml(card.slotId)}" style="--pillar:${COLORS[card.payload?.pillar || card.element.pillar] || "#444"}">
-        ${bg ? `<img class="media" src="${escapeHtml(image)}" alt="" />` : `<div class="media-fallback"></div>`}
+      <article class="post todo-post ${pillarClass}" data-card="${card.id}" data-slot="${escapeHtml(card.slotId)}" style="--pillar:${COLORS[card.payload?.pillar || card.element.pillar] || "#444"}">
         ${banner}
-        <div class="scrim"></div>
         <header class="post-head">
           <span class="type-pill" style="color:${(card.payload?.pillar || card.element.pillar) === "Self-belief" ? "#000" : "#fff"}">${escapeHtml(card.payload?.label || card.element.title)}</span>
           <small>${escapeHtml(card.payload?.pillar || card.element.pillar)}${(card.payload?.elements || []).length > 1 ? ` · +${card.payload.elements.length - 1} more` : ""}</small>
         </header>
-        ${stageFor(card)}
-        <div class="rail">
-          <button data-complete="${card.id}" type="button"><span class="glyph">✓</span><small>Done</small></button>
-          <button data-open="${card.id}" type="button" aria-label="Plan details" title="Plan details"><span class="glyph">▤</span><small>Plan</small></button>
-          <button data-reflect="${card.id}" type="button"><span class="glyph">✎</span><small>Reflect</small></button>
-          ${card.payload?.url ? `<a href="${escapeHtml(card.payload.url)}" target="_blank" rel="noreferrer"><span class="glyph">↗</span><small>Source</small></a>` : `<button type="button" disabled><span class="glyph">↗</span><small>Source</small></button>`}
-        </div>
-        <div class="caption${open}">
-          <p>${escapeHtml(caption)}</p>
-          ${caption.length > 72 ? `<button class="more" data-more="${card.id}" type="button">${state.expanded[card.id] ? "less" : "more"}</button>` : ""}
-          <div class="credit">${escapeHtml(creditFor(card))}</div>
+        <div class="todo-body">
+          ${stageFor(card)}
+          <p class="todo-why">${escapeHtml(caption)}</p>
+          <button class="todo-done" data-complete="${card.id}" type="button">Done</button>
+          <div class="todo-links">
+            <button data-open="${card.id}" type="button">Plan</button>
+            <button data-reflect="${card.id}" type="button">Reflect</button>
+            ${card.payload?.url ? `<a href="${escapeHtml(card.payload.url)}" target="_blank" rel="noreferrer">Source</a>` : `<span>Source</span>`}
+          </div>
         </div>
       </article>`;
   }).join("");
@@ -593,6 +582,7 @@ function openSheet(card, mode) {
         <p class="plan-what">${escapeHtml(cardHeadline(card))}</p>
         <p><strong>How</strong> ${escapeHtml(payload.how || "")}</p>
         <p><strong>Why</strong> ${escapeHtml(payload.why || "")}</p>
+        ${creditFor(card) ? `<p class="meta">${escapeHtml(creditFor(card))}</p>` : ""}
         <button class="action" data-swap="${card.id}" type="button">Swap</button>
       `}
     </div>`;
@@ -709,6 +699,7 @@ function showWeekSetup() {
       <label>Play days <input name="playDays" value="${escapeHtml((week.playDays || []).join(","))}" /></label>
       <label>Meal-prep day <input name="mealPrepDay" value="${escapeHtml(week.mealPrepDay || "sun")}" /></label>
       <label>Next tournament <input name="tournamentDate" value="${escapeHtml(week.tournamentDate || "")}" placeholder="YYYY-MM-DD" /></label>
+      <label>To-dos per day <input name="dailyTodos" type="number" min="6" max="9" value="${escapeHtml(String(week.dailyTodos || 7))}" /></label>
       <label>Lock after this many passes <input name="skipThreshold" value="${escapeHtml(String(week.skipThreshold || 3))}" /></label>
       <button type="submit">Save week</button>
     </form>`;
@@ -719,6 +710,7 @@ function showWeekSetup() {
     data.gymDays = String(data.gymDays || "").split(",").map((item) => item.trim()).filter(Boolean);
     data.playDays = String(data.playDays || "").split(",").map((item) => item.trim()).filter(Boolean);
     data.skipThreshold = Number(data.skipThreshold || 3);
+    data.dailyTodos = Number(data.dailyTodos || 7);
     state.data.feed.week = await api("/api/week", { method: "POST", body: data });
     panel.classList.add("hidden");
   };

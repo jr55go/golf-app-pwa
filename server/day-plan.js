@@ -113,15 +113,7 @@ function base(partial) {
 }
 
 function withImage(rx, title) {
-  const image = imageFor(title);
-  if (!image) return rx;
-  return {
-    ...rx,
-    imageUrl: image.imageUrl || "",
-    credit: image.credit || "",
-    license: image.license || "",
-    url: rx.url || image.url || "",
-  };
+  return rx;
 }
 
 function listenCard(topic, title, date, why) {
@@ -163,7 +155,6 @@ const CATALOG = [
     session: "practice",
     place: "during",
     minutes: 0,
-    anchor: true,
     build(ctx) {
       const oz = ctx.playDay ? NUTRITION.hydrationOz.long : NUTRITION.hydrationOz.medium;
       const target = Math.max(80, oz + 40);
@@ -186,7 +177,6 @@ const CATALOG = [
     session: "fuel",
     place: "slot",
     minutes: 20,
-    anchor: true,
     build(ctx) {
       if (ctx.day === ctx.week.mealPrepDay) {
         const recipe = pick(NUTRITION.recipes, ctx.date, 1);
@@ -237,7 +227,6 @@ const CATALOG = [
     session: "practice",
     place: "after",
     minutes: 18,
-    anchor: true,
     build(ctx) {
       const variant = gymVariant("mobility", ctx.date);
       return base({
@@ -258,7 +247,6 @@ const CATALOG = [
     session: "practice",
     place: "after",
     minutes: 12,
-    anchor: true,
     build() {
       return base({
         widget: "timer",
@@ -594,7 +582,7 @@ const CATALOG = [
       if (ctx.playDay) {
         return base({
           widget: "score",
-          what: "Play 9 holes, own ball. Track GIR, up-and-downs, and three-putts",
+          what: "Play 9 holes with one written target",
           how: "Play one ball. Write the shot that cost or saved each side. No rep count.",
           why: "A scored nine is the practice that looks like tournament golf.",
           target: 9,
@@ -989,7 +977,7 @@ function matches(action, element) {
 }
 
 function recentCoverage(db, date) {
-  const start = addDays(date, -6);
+  const start = addDays(date, -11);
   const covered = new Map();
   const rows = db.prepare("SELECT date, element_id, payload FROM feed_cards WHERE date >= ? AND date < ?").all(start, date);
   for (const row of rows) {
@@ -1167,7 +1155,12 @@ function attachMusic(cards, date, db) {
           card.prescription.mode = formats[0].mode;
           card.prescription.kind = formats[0].kind;
           card.prescription.how = formats[0].how || card.prescription.how;
-          if (formats[0].headline) card.prescription.headline = formats[0].headline;
+          if (formats[0].headline) {
+            card.prescription.headline = formats[0].headline;
+            card.prescription.what = formats[0].headline;
+          }
+          if (formats[0].checklist) card.prescription.checklist = formats[0].checklist;
+          if (formats[0].steps) card.prescription.steps = formats[0].steps;
         }
       }
       return;
@@ -1264,36 +1257,29 @@ export function buildAssignedPlan(db, date) {
     return true;
   };
 
+  const baseTodos = Math.min(9, Math.max(6, Number(week.dailyTodos) || 7));
+  const target = Math.min(9, baseTodos + (gymDay || playDay ? 1 : 0));
   for (const action of CATALOG) {
-    if (action.anchor) take(action);
+    if (action.anchor && chosen.length < target) take(action);
   }
-  if (gymDay) take(CATALOG.find((row) => row.key === "gym"));
-  if (playDay) take(CATALOG.find((row) => row.key === "play"));
+  if (gymDay && chosen.length < target) take(CATALOG.find((row) => row.key === "gym"));
+  if (playDay && chosen.length < target) take(CATALOG.find((row) => row.key === "play"));
   const practiceCore = playDay
     ? ["breathe", "preshot"]
-    : ["breathe", "gates", "wedges", "lag", "journal"];
-  for (const key of practiceCore) take(CATALOG.find((row) => row.key === key));
-  if (!playDay) take(CATALOG.find((row) => row.key === "environment"));
+    : ["gates", "wedges"];
+  for (const key of practiceCore) {
+    if (chosen.length >= target) break;
+    take(CATALOG.find((row) => row.key === key));
+  }
 
   const ranked = [...CATALOG].sort((a, b) => {
     const scoreOf = (action) => Math.max(0, ...eligible(action).map((element) => element.score));
     return scoreOf(b) - scoreOf(a);
   });
   for (const action of ranked) {
-    if (chosen.length >= 20) break;
+    if (chosen.length >= target) break;
     if (chosen.some((card) => card.key === action.key)) continue;
     if (playDay && ["gates", "irons", "woods", "wedges", "driver", "lag", "putt-gate", "short", "adapt", "body-consist"].includes(action.key)) continue;
-    const open = eligible(action);
-    if (!open.length) continue;
-    const must = open.some((element) => element.uncovered);
-    if (chosen.length >= 16 && !must) continue;
-    take(action);
-  }
-
-  // Fill to at least 15 when elements remain.
-  for (const action of ranked) {
-    if (chosen.length >= 15) break;
-    if (chosen.some((card) => card.key === action.key)) continue;
     take(action);
   }
 
@@ -1303,7 +1289,7 @@ export function buildAssignedPlan(db, date) {
     if (DUPLICATE_TITLES.has(element.title) && usedTitles.has(element.title)) return;
     const action = CATALOG.find((row) => matches(row, element) && !chosen.some((card) => card.key === row.key) && eligible(row).some((item) => item.id === element.id));
     if (!action) return;
-    if (chosen.length >= 22) {
+    if (chosen.length >= target) {
       const drop = [...chosen].reverse().find((card) => !CATALOG.find((row) => row.key === card.key)?.anchor && card.key !== "gym" && card.key !== "play" && card.key !== "gates");
       if (!drop) return;
       chosen.splice(chosen.indexOf(drop), 1);
@@ -1321,7 +1307,7 @@ export function buildAssignedPlan(db, date) {
     card.prescription.when = card.when;
     card.prescription.startMin = card.startMin;
     card.prescription.durationMin = card.durationMin;
-    card.prescription.planVersion = 8;
+    card.prescription.planVersion = 12;
     applyElementFormat(card, date);
     card.prescription.label = String(card.elements[0].title || "").toUpperCase();
     card.prescription.pillar = card.elements[0].pillar;
@@ -1345,8 +1331,10 @@ function applyElementFormat(card, date) {
     sleep: "Sleep",
     rules: "Golf rules and knowledge",
     wedges: "Wedge distance control",
+    gates: "Full swing and ball striking",
     sponsor: "Sponsorships",
     visualize: "Confidence",
+    "belief-courage": "Courage and acceptance",
     gratitude: "Faith and gratitude",
     scenario: "Course management and golf IQ",
   };
@@ -1377,7 +1365,7 @@ function applyElementFormat(card, date) {
   rx.mode = format.mode;
   rx.kind = format.kind;
   rx.how = format.how || rx.how;
-  if (format.why) rx.why = format.why;
+  rx.why = format.why || `${primary.title} is on today's list. Finish this task, then mark Done.`;
   if (format.headline) rx.headline = format.headline;
   if (format.checklist) rx.checklist = format.checklist;
   if (format.steps) rx.steps = format.steps;
@@ -1388,7 +1376,6 @@ function applyElementFormat(card, date) {
     rx.credit = format.credit || "";
     rx.license = "";
   }
-  if (format.keepDrill && rx.what) rx.headline = headlineFor(card);
   if (format.widget === "fact") {
     const fact = RULES_FACTS[dayIndex(date) % RULES_FACTS.length];
     rx.fact = fact.fact;

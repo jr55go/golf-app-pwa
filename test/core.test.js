@@ -20,7 +20,7 @@ test("daily feed assigns a realistic set of today's actions", async () => {
   const data = await bootstrap(db, dir);
   assert.equal(data.map.pillars.length, 8);
   assert.equal(data.feed.elementTotal, 66);
-  assert.equal(data.feed.cards.length >= 15 && data.feed.cards.length <= 22, true);
+  assert.equal(data.feed.cards.length >= 6 && data.feed.cards.length <= 9, true);
   assert.equal(data.feed.total, data.feed.cards.length);
   assert.equal(data.feed.centralGoal, "Win multiple LPGA tournaments");
   db.close();
@@ -70,7 +70,7 @@ test("the next local day builds a new feed and leaves developed goals out", asyn
   setNow("2026-06-02T16:00:00.000Z");
   const second = await bootstrap(db, dir);
   assert.equal(second.feed.date, "2026-06-02");
-  assert.equal(second.feed.cards.length >= 15 && second.feed.cards.length <= 22, true);
+  assert.equal(second.feed.cards.length >= 6 && second.feed.cards.length <= 9, true);
   assert.equal(second.feed.cards.some((card) => (card.payload.elements || []).some((item) => item.id === goalId) || card.element.id === goalId), false);
   assert.equal(mapView(db).pillars.flatMap((pillar) => pillar.goals).find((goal) => goal.id === goalId).developed, true);
   db.close();

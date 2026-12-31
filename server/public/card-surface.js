@@ -38,7 +38,6 @@ export function stageMarkup(card, view = {}) {
     const checked = view.checks?.[id] || {};
     return `<div class="stage" data-widget="${escapeHtml(widget)}">
       <p class="prompt">${escapeHtml(headline)}</p>
-      ${payload.imageUrl && widget !== "recipe" ? `<img class="recipe-photo" src="${escapeHtml(payload.imageUrl)}" alt="" />` : ""}
       ${(payload.checklist || []).map((item, index) => `<label class="check-row"><input data-check="${id}" data-item="${index}" type="checkbox" ${checked[index] ? "checked" : ""}/> ${escapeHtml(item)}</label>`).join("")}
     </div>`;
   }
@@ -100,6 +99,9 @@ export function stageMarkup(card, view = {}) {
   }
   if (widget === "journal") {
     return `<div class="stage" data-widget="journal"><p class="prompt">${escapeHtml(headline)}</p><textarea data-note="${id}" placeholder="Write a line">${escapeHtml(view.notes?.[id] || "")}</textarea></div>`;
+  }
+  if (widget === "habit") {
+    return `<div class="stage" data-widget="habit"><p class="prompt">${escapeHtml(headline)}</p><p class="note">${escapeHtml(payload.how || "")}</p></div>`;
   }
   return `<div class="stage" data-widget="missing"><p class="prompt">${escapeHtml(headline)}</p></div>`;
 }
