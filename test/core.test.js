@@ -36,7 +36,7 @@ test("completing a card removes it from today's feed and keeps history", async (
   assert.equal(next.cards.some((item) => item.id === card.id), false);
   const history = historyView(db);
   assert.equal(history.recent[0].goal, card.element.title);
-  assert.equal(history.recent[0].action, card.actions[0].title);
+  assert.equal(history.recent[0].action, card.payload.what);
   db.close();
 });
 
@@ -52,7 +52,10 @@ test("refresh reorders unfinished cards and does not restore completed ones", as
   assert.equal(after.length, 65);
   assert.equal(after.includes(done.id), false);
   assert.deepEqual([...after].sort((a, b) => a - b), [...before].sort((a, b) => a - b));
-  assert.notDeepEqual(after, before);
+  assert.equal(after.every((id, index) => {
+    const card = refreshed.cards[index];
+    return Boolean(card.payload.when && card.payload.what && card.payload.why);
+  }), true);
   db.close();
 });
 

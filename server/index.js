@@ -15,7 +15,11 @@ import {
   refreshFeed,
   setDeveloped,
   ensureTodayFeed,
+  swapTodayCard,
 } from "./feed.js";
+import { saveWeekSettings, weekSettings } from "./plan.js";
+import { saveSkipThreshold } from "./game.js";
+import { feedPage, interactFiller, passSlot } from "./stream.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const publicDir = path.join(__dirname, "public");
@@ -61,6 +65,18 @@ app.get("/api/feed", wrap(async () => {
   await ensureTodayFeed(db, dataDir);
   return feedView(db);
 }));
+app.get("/api/feed/page", wrap(async (req) => {
+  await ensureTodayFeed(db, dataDir);
+  return feedPage(db, req.query.cursor, req.query.limit);
+}));
+app.post("/api/feed/pass", wrap(async (req) => {
+  await ensureTodayFeed(db, dataDir);
+  return passSlot(db, req.body || {});
+}));
+app.post("/api/feed/filler", wrap(async (req) => {
+  await ensureTodayFeed(db, dataDir);
+  return interactFiller(db, req.body || {});
+}));
 app.post("/api/feed/refresh", wrap(async () => {
   await ensureTodayFeed(db, dataDir);
   const feed = refreshFeed(db);
@@ -72,13 +88,25 @@ app.post("/api/cards/:id/complete", wrap(async (req) => {
   if (supabaseConfigured()) await syncSupabase(db, "push").catch((err) => console.error("Supabase push failed", err.message));
   return feed;
 }));
+app.post("/api/cards/:id/swap", wrap(async (req) => {
+  const feed = swapTodayCard(db, Number(req.params.id));
+  if (supabaseConfigured()) await syncSupabase(db, "push").catch((err) => console.error("Supabase push failed", err.message));
+  return feed;
+}));
+app.get("/api/week", wrap(() => weekSettings(db)));
+app.post("/api/week", wrap(async (req) => {
+  const week = saveWeekSettings(db, req.body || {});
+  if (req.body?.skipThreshold != null) week.skipThreshold = saveSkipThreshold(db, req.body.skipThreshold);
+  if (supabaseConfigured()) await syncSupabase(db, "push").catch((err) => console.error("Supabase push failed", err.message));
+  return week;
+}));
 app.get("/api/map", wrap(() => mapView(db)));
 app.post("/api/elements/:id/developed", wrap(async (req) => {
   const map = setDeveloped(db, Number(req.params.id), req.body?.developed !== false);
   if (supabaseConfigured()) await syncSupabase(db, "push").catch((err) => console.error("Supabase push failed", err.message));
   return map;
 }));
-app.get("/api/history", wrap(() => historyView(db)));
+app.get("/api/history", wrap((req) => historyView(db, String(req.query.date || ""))));
 app.get("/api/spotify/status", wrap(async () => {
   if (process.env.KEEP_SOLOIST !== "1") return spotifyStatus();
   return Promise.race([

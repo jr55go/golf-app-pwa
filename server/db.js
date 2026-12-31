@@ -185,6 +185,82 @@ CREATE TABLE IF NOT EXISTS content_cache (
   fetched_at TEXT NOT NULL,
   payload TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS daily_plans (
+  date TEXT PRIMARY KEY,
+  payload TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS plan_swaps (
+  id INTEGER PRIMARY KEY,
+  card_id INTEGER,
+  date TEXT NOT NULL,
+  from_what TEXT,
+  to_what TEXT,
+  swapped_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS feed_stream (
+  date TEXT NOT NULL,
+  idx INTEGER NOT NULL,
+  slot_id TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  card_id INTEGER,
+  filler_id TEXT,
+  pillar TEXT,
+  banner TEXT,
+  locked INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (date, idx)
+);
+
+CREATE TABLE IF NOT EXISTS card_skips (
+  date TEXT NOT NULL,
+  card_id INTEGER NOT NULL,
+  skips INTEGER NOT NULL DEFAULT 0,
+  locked INTEGER NOT NULL DEFAULT 0,
+  pending_return INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (date, card_id)
+);
+
+CREATE TABLE IF NOT EXISTS skip_appearances (
+  date TEXT NOT NULL,
+  slot_id TEXT NOT NULL,
+  card_id INTEGER NOT NULL,
+  PRIMARY KEY (date, slot_id)
+);
+
+CREATE TABLE IF NOT EXISTS filler_seen (
+  filler_id TEXT NOT NULL,
+  date TEXT NOT NULL,
+  PRIMARY KEY (filler_id, date)
+);
+
+CREATE TABLE IF NOT EXISTS filler_xp (
+  date TEXT NOT NULL,
+  slot_id TEXT NOT NULL,
+  PRIMARY KEY (date, slot_id)
+);
+
+CREATE TABLE IF NOT EXISTS player_state (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  xp INTEGER NOT NULL DEFAULT 0,
+  level INTEGER NOT NULL DEFAULT 1,
+  combo REAL NOT NULL DEFAULT 1,
+  streak INTEGER NOT NULL DEFAULT 0,
+  last_streak_date TEXT NOT NULL DEFAULT '',
+  cards_since_skip INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS daily_quests (
+  date TEXT NOT NULL,
+  quest_id TEXT NOT NULL,
+  title TEXT NOT NULL,
+  target INTEGER NOT NULL,
+  progress INTEGER NOT NULL DEFAULT 0,
+  done INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (date, quest_id)
+);
 `;
 
 const DEFAULTS = {
@@ -196,6 +272,7 @@ const DEFAULTS = {
   onboarding_complete: "1",
   theme: "system",
   central_goal: CENTRAL_GOAL,
+  skip_threshold: "3",
 };
 
 export const DEFAULT_AREAS = [
@@ -213,6 +290,7 @@ export function openDatabase(dataDir) {
   const db = openSqlite(dbPath);
   db.pragma("foreign_keys = ON");
   db.exec(SCHEMA);
+  migrateCoachSchema(db);
   db.prepare("INSERT OR IGNORE INTO timer (id, item_id, area_id, started_at) VALUES (1, NULL, NULL, NULL)").run();
   const insertSetting = db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES (?, ?)");
   for (const [key, value] of Object.entries(DEFAULTS)) {
@@ -221,6 +299,27 @@ export function openDatabase(dataDir) {
   seedIfEmpty(db);
   seedHarada(db);
   return db;
+}
+
+function columnNames(db, table) {
+  return db.prepare(`PRAGMA table_info(${table})`).all().map((row) => row.name);
+}
+
+function addColumn(db, table, name, spec) {
+  if (!columnNames(db, table).includes(name)) {
+    db.exec(`ALTER TABLE ${table} ADD COLUMN ${name} ${spec}`);
+  }
+}
+
+function migrateCoachSchema(db) {
+  addColumn(db, "feed_cards", "planned_start", "TEXT");
+  addColumn(db, "feed_cards", "planned_end", "TEXT");
+  addColumn(db, "feed_cards", "swapped", "INTEGER NOT NULL DEFAULT 0");
+  addColumn(db, "goal_completions", "action_title", "TEXT");
+  addColumn(db, "goal_completions", "planned_start", "TEXT");
+  addColumn(db, "goal_completions", "planned_end", "TEXT");
+  addColumn(db, "goal_completions", "values_json", "TEXT");
+  addColumn(db, "goal_completions", "timezone", "TEXT");
 }
 
 function seedHarada(db) {

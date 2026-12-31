@@ -86,11 +86,9 @@ test("the Python curator builds a feed from mocked APIs and does not listen on a
   const cards = check.prepare("SELECT kind, payload FROM feed_cards WHERE date = '2026-06-01'").all();
   assert.equal(cards.length, 66);
   const parsed = cards.map((card) => ({ kind: card.kind, payload: JSON.parse(card.payload) }));
-  const sources = new Set(parsed.map((card) => card.payload.source));
-  assert.equal(sources.has("Lichess"), true);
-  assert.equal(sources.has("NASA"), true);
-  assert.equal(sources.has("Openverse"), true);
-  assert.equal(sources.has("MusicBrainz") || sources.has("Spotify"), true);
+  assert.equal(parsed.every((card) => card.payload.when && card.payload.what && card.payload.how && card.payload.why), true);
+  assert.equal(parsed.every((card) => card.kind !== "chess"), true);
+  assert.equal(parsed.every((card) => card.payload.source === "Keep" || card.payload.source === "Spotify"), true);
   const joined = check.prepare(`
     SELECT e.title, c.kind, c.payload
     FROM feed_cards c JOIN elements e ON e.id = c.element_id
@@ -98,10 +96,8 @@ test("the Python curator builds a feed from mocked APIs and does not listen on a
   `).all();
   for (const row of joined) {
     const payload = JSON.parse(row.payload);
-    if (payload.source === "NASA") {
-      assert.match(row.title, /Environmental assessment|Faith and gratitude/);
-    }
-    if (row.title === "Nutrition") assert.notEqual(payload.source, "NASA");
+    assert.notEqual(payload.source, "NASA");
+    assert.equal(Boolean(payload.what), true);
   }
   check.close();
 });

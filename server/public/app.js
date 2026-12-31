@@ -4,7 +4,9 @@ const sheet = document.querySelector("#sheet");
 const pull = document.querySelector("#pull");
 const burst = document.querySelector("#burst");
 const countEl = document.querySelector("#count");
-const segmentsEl = document.querySelector("#segments");
+const levelEl = document.querySelector("#level");
+const comboEl = document.querySelector("#combo");
+const xpFill = document.querySelector("#xp-fill");
 
 const COLORS = {
   Body: "#e85d4c",
@@ -25,6 +27,15 @@ const state = {
   trivia: {},
   timers: {},
   ounces: {},
+  reps: {},
+  scores: {},
+  historyDate: "",
+  gratitude: {},
+  checks: {},
+  reframe: {},
+  breathe: {},
+  listen: {},
+  viz: {},
   expanded: {},
   playing: false,
   pullStart: 0,
@@ -32,6 +43,14 @@ const state = {
   lastTap: 0,
   lastTapId: 0,
   completing: false,
+  stream: [],
+  nextCursor: 0,
+  blocked: false,
+  locked: false,
+  passed: {},
+  activeIndex: 0,
+  loadingPage: false,
+  revealed: {},
 };
 
 function escapeHtml(value) {
@@ -102,8 +121,14 @@ async function loadApp() {
   showSkeletons();
   try {
     state.data = await api("/api/bootstrap");
+    state.stream = [];
+    state.nextCursor = 0;
+    state.passed = {};
+    await loadPage(true);
     renderFeed();
+    if (state.data.feed?.lock) focusLock();
     loadSpotifyStatus();
+    if (!state.data.feed?.week?.setupComplete) showWeekSetup();
   } catch (err) {
     showLoadError(err.message);
   }
@@ -119,6 +144,7 @@ function applyTheme(theme) {
 function captionFor(card) {
   const payload = card.payload || {};
   if (payload.caption) return payload.caption;
+  if (payload.when && payload.why) return `${payload.when} · ${payload.why}`;
   if (card.kind === "trivia") return payload.question || card.element.title;
   if (card.kind === "chess") return `${card.element.title}: decision training.`;
   if (card.kind === "music") return `${payload.title || "Track"} · ${payload.artist || ""}`.trim();
@@ -135,7 +161,9 @@ function creditFor(card) {
 }
 
 function mediaFor(card) {
-  return card.payload?.imageUrl || card.payload?.artwork || "";
+  if (card.payload?.imageUrl) return card.payload.imageUrl;
+  if (card.payload?.mode === "listen") return "";
+  return "";
 }
 
 function parseFen(fen) {
@@ -168,20 +196,44 @@ function chessBoard(card) {
   }).join("")).join("")}</div><p class="note">${escapeHtml(state.chess[card.id]?.note || "Play the first move.")}</p>`;
 }
 
+function ringWidget(value, target, label) {
+  const pct = Math.max(0, Math.min(1, (Number(value) || 0) / Math.max(1, Number(target) || 1)));
+  const circ = 2 * Math.PI * 42;
+  return `<div class="widget-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="8"/><circle cx="50" cy="50" r="42" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="${circ}" stroke-dashoffset="${circ * (1 - pct)}" transform="rotate(-90 50 50)"/></svg><strong>${escapeHtml(label)}</strong></div>`;
+}
+
 function stageFor(card) {
   const payload = card.payload || {};
-  if (card.kind === "music") {
-    const hint = state.data?.spotify?.loggedIn ? "" : `<p class="hint">Connect Keep in Spotify</p>`;
+  const headline = payload.what || payload.prompt || card.element.title;
+  if (card.kind === "music" || payload.mode === "listen") {
+    const hint = state.data?.spotify?.loggedIn ? "" : `<p class="hint">Play here, or open in Spotify</p>`;
+    const listened = state.listen[card.id]?.seconds || 0;
     return `
       <div class="stage">
         ${payload.artwork ? `<img class="music-art" src="${escapeHtml(payload.artwork)}" alt="" />` : `<div class="music-art"></div>`}
-        <div class="music-meta"><h2>${escapeHtml(payload.title || "Track")}</h2><p>${escapeHtml(payload.artist || "")}</p></div>
+        <div class="music-meta"><h2>${escapeHtml(payload.title || headline || "Episode")}</h2><p>${escapeHtml(payload.show || payload.artist || "")} · ${escapeHtml(payload.duration || "")}</p><p>${escapeHtml(payload.musicWhy || payload.why || "")}</p></div>
         <button class="play" data-play="${card.id}" type="button" aria-label="Play">${state.playing ? "❚❚" : "▶"}</button>
+        ${payload.embed && !state.data?.spotify?.loggedIn ? `<iframe class="spotify-embed" src="${escapeHtml(payload.embed)}" allow="encrypted-media" title="Spotify"></iframe>` : ""}
         ${hint}
+        <p class="hint">${listened ? `Listened ${listened}s` : "Press play to start"}</p>
         ${payload.url ? `<a class="open-spotify" href="${escapeHtml(payload.url)}" target="_blank" rel="noreferrer">Open in Spotify</a>` : ""}
       </div>`;
   }
-  if (card.kind === "chess") return `<div class="stage">${chessBoard(card)}</div>`;
+  if (card.kind === "scenario" || payload.widget === "scenario") {
+    const picked = state.trivia[card.id];
+    return `
+      <div class="stage">
+        <p class="action-title">${escapeHtml(headline)}</p>
+        <p class="question">${escapeHtml(payload.hole || payload.how || "")}</p>
+        <div class="chips">
+          ${(payload.choices || []).map((choice) => {
+            const mark = picked ? (choice === payload.answer ? " correct" : choice === picked ? " wrong" : "") : "";
+            return `<button class="chip${mark}" data-choice="${card.id}" data-answer="${escapeHtml(choice)}" type="button">${escapeHtml(choice)}</button>`;
+          }).join("")}
+        </div>
+        ${picked ? `<p class="note">${escapeHtml(payload.explain || "")}</p>` : ""}
+      </div>`;
+  }
   if (card.kind === "trivia") {
     const picked = state.trivia[card.id];
     return `
@@ -195,43 +247,137 @@ function stageFor(card) {
         </div>
       </div>`;
   }
-  if (card.kind === "reflection" || payload.layout === "type") {
-    const prompt = payload.prompt || payload.caption || card.element.title;
+  if (payload.widget === "gratitude") {
+    const lines = state.gratitude[card.id] || ["", "", ""];
     return `
       <div class="stage">
-        <p class="${payload.layout === "type" ? "" : "prompt"}">${payload.layout === "type" ? `<span class="type-title">${escapeHtml(card.element.title)}</span>` : escapeHtml(prompt)}</p>
-        ${card.kind === "reflection" ? `<textarea data-note="${card.id}" placeholder="Write a line">${escapeHtml(state.notes[card.id] || "")}</textarea>` : ""}
+        <p class="prompt">${escapeHtml(headline)}</p>
+        ${[0,1,2].map((i) => `<input class="gratitude" data-gratitude="${card.id}" data-line="${i}" value="${escapeHtml(lines[i] || "")}" placeholder="Gratitude ${i + 1}" />`).join("")}
       </div>`;
   }
-  if (card.kind === "challenge") {
-    if (payload.checkin === "ounces") {
+  if (payload.widget === "reframe") {
+    const row = state.reframe[card.id] || { thought: "", cue: "" };
+    return `
+      <div class="stage">
+        <p class="prompt">${escapeHtml(headline)}</p>
+        <input class="gratitude" data-reframe="${card.id}" data-field="thought" value="${escapeHtml(row.thought)}" placeholder="Negative thought" />
+        <input class="gratitude" data-reframe="${card.id}" data-field="cue" value="${escapeHtml(row.cue)}" placeholder="Committed cue" />
+      </div>`;
+  }
+  if (payload.widget === "bodyscan" || payload.widget === "reset") {
+    const step = state.viz[card.id] || 0;
+    const steps = payload.widget === "reset" ? ["Name 3 things you see", "Name 2 things you feel", "Name the next shot"] : (payload.steps || []);
+    return `
+      <div class="stage">
+        <p class="prompt">${escapeHtml(headline)}</p>
+        <p class="question">${escapeHtml(steps[Math.min(step, steps.length - 1)] || "Done")}</p>
+        <div class="timer-actions"><button data-viz="${card.id}" type="button">Next</button></div>
+      </div>`;
+  }
+  if (payload.widget === "breathe" || payload.widget === "breathe478" || payload.widget === "preshot") {
+    const phase = state.breathe[card.id]?.phase || "Ready";
+    const scale = state.breathe[card.id]?.scale || 0.7;
+    return `
+      <div class="stage">
+        <p class="prompt">${escapeHtml(headline)}</p>
+        <div class="pacer" style="transform:scale(${scale})">${escapeHtml(phase)}</div>
+        <div class="timer-actions"><button data-breathe="${card.id}" type="button">${state.breathe[card.id]?.running ? "Pause" : "Start"}</button></div>
+      </div>`;
+  }
+  if (payload.widget === "visualize") {
+    const step = state.viz[card.id] || 0;
+    const steps = payload.steps || [];
+    return `
+      <div class="stage">
+        <p class="prompt">${escapeHtml(headline)}</p>
+        <p class="question">${escapeHtml(steps[step] || "Done")}</p>
+        <div class="timer-actions"><button data-viz="${card.id}" type="button">${step + 1 >= steps.length ? "Finish" : "Next step"}</button></div>
+      </div>`;
+  }
+  if (payload.widget === "checklist") {
+    const checked = state.checks[card.id] || {};
+    return `
+      <div class="stage">
+        <p class="prompt">${escapeHtml(headline)}</p>
+        ${(payload.checklist || []).map((item, i) => `<label class="check-row"><input data-check="${card.id}" data-item="${i}" type="checkbox" ${checked[i] ? "checked" : ""}/> ${escapeHtml(item)}</label>`).join("")}
+      </div>`;
+  }
+  if (payload.widget === "journal" || card.kind === "reflection" || payload.layout === "type") {
+    return `
+      <div class="stage">
+        <p class="prompt">${escapeHtml(headline)}</p>
+        <textarea data-note="${card.id}" placeholder="Write a line">${escapeHtml(state.notes[card.id] || "")}</textarea>
+      </div>`;
+  }
+  if (card.kind === "challenge" || card.kind === "image") {
+    if (payload.widget === "ounces" || payload.checkin === "ounces") {
       const logged = state.ounces[card.id] || 0;
-      const target = payload.targetOz || 80;
+      const target = payload.targetOz || payload.target || 80;
       return `
         <div class="stage">
-          <p class="prompt">${escapeHtml(payload.prompt || card.element.title)}</p>
-          <p class="ounces">${logged} / ${target} oz</p>
+          <p class="prompt">${escapeHtml(headline)}</p>
+          ${ringWidget(logged, target, `${logged} / ${target} oz`)}
           <div class="timer-actions">
             <button data-oz="${card.id}" data-add="8" type="button">+8 oz</button>
             <button data-oz="${card.id}" data-add="20" type="button">+20 oz</button>
           </div>
         </div>`;
     }
-    if (payload.timed) {
-      const left = state.timers[card.id]?.left ?? payload.seconds ?? 180;
+    if (payload.widget === "timer" || payload.timed) {
+      const total = payload.seconds || 180;
+      const left = state.timers[card.id]?.left ?? total;
       return `
         <div class="stage">
-          <p class="prompt">${escapeHtml(payload.prompt || card.element.title)}</p>
-          <div class="timer" data-timer="${card.id}">${formatTime(left)}</div>
+          <p class="prompt">${escapeHtml(headline)}</p>
+          ${ringWidget(total - left, total, formatTime(left))}
           <div class="timer-actions">
             <button data-timer-toggle="${card.id}" type="button">${state.timers[card.id]?.running ? "Pause" : "Start"}</button>
             <button data-timer-reset="${card.id}" type="button">Reset</button>
           </div>
         </div>`;
     }
+    if (payload.widget === "sets") {
+      const sets = state.reps[card.id] || 0;
+      return `
+        <div class="stage">
+          <p class="prompt">${escapeHtml(headline)}</p>
+          ${payload.pumpTitle ? `<p class="hint">Pump-up: ${escapeHtml(payload.pumpTitle)} · ${escapeHtml(payload.pumpArtist || "")}</p><button class="play" data-play="${card.id}" type="button" aria-label="Play pump-up track">▶</button>` : ""}
+          ${ringWidget(sets, payload.target || 4, `${sets} sets`)}
+          <div class="timer-actions">
+            <button data-rep="${card.id}" data-add="-1" type="button">−</button>
+            <button data-rep="${card.id}" data-add="1" type="button">+</button>
+          </div>
+        </div>`;
+    }
+    if (payload.widget === "grocery" || payload.widget === "checklist" && payload.mode === "offline") {
+      const checked = state.checks[card.id] || {};
+      return `
+        <div class="stage">
+          <p class="prompt">${escapeHtml(headline)}</p>
+          ${(payload.checklist || []).map((item, i) => `<label class="check-row"><input data-check="${card.id}" data-item="${i}" type="checkbox" ${checked[i] ? "checked" : ""}/> ${escapeHtml(item)}</label>`).join("")}
+        </div>`;
+    }
+    if (payload.widget === "score") {
+      const score = state.scores[card.id] || { makes: 0, attempts: 0 };
+      return `
+        <div class="stage">
+          <p class="prompt">${escapeHtml(headline)}</p>
+          ${ringWidget(score.makes, payload.target || 8, `${score.makes}/${score.attempts}`)}
+          <div class="timer-actions">
+            <button data-score="${card.id}" data-make="1" type="button">Make</button>
+            <button data-score="${card.id}" data-make="0" type="button">Miss</button>
+          </div>
+        </div>`;
+    }
+    const reps = state.reps[card.id] || 0;
     return `
       <div class="stage">
-        <p class="prompt">${escapeHtml(payload.prompt || card.element.title)}</p>
+        <p class="prompt">${escapeHtml(headline)}</p>
+        ${ringWidget(reps, payload.target || 8, `${reps}`)}
+        <div class="timer-actions">
+          <button data-rep="${card.id}" data-add="-1" type="button">−</button>
+          <button data-rep="${card.id}" data-add="1" type="button">+</button>
+        </div>
       </div>`;
   }
   if (card.kind === "science") {
@@ -251,29 +397,127 @@ function renderChrome() {
   const done = feed.doneToday || 0;
   const total = feed.total || 0;
   countEl.textContent = `${done} of ${total}`;
-  const marks = Math.min(8, Math.max(1, feed.remaining || 1));
-  segmentsEl.innerHTML = Array.from({ length: marks }, (_, index) => `<i class="${index === 0 ? "on" : ""}"></i>`).join("");
+  const game = feed.game || {};
+  if (levelEl) levelEl.textContent = `Lv ${game.level || 1}`;
+  if (comboEl) comboEl.textContent = `${Number(game.combo || 1).toFixed(1)}× · ${game.streak || 0}d`;
+  if (xpFill) xpFill.style.width = `${Math.round(((game.levelProgress || 0) / (game.levelXp || 120)) * 100)}%`;
+}
+
+async function loadPage(reset = false) {
+  if (state.loadingPage) return;
+  if (!reset && (state.blocked || state.locked)) return;
+  state.loadingPage = true;
+  try {
+    const cursor = reset ? 0 : state.nextCursor;
+    const page = await api(`/api/feed/page?cursor=${cursor}&limit=20`);
+    state.stream = reset ? page.cards : state.stream.concat(page.cards);
+    state.nextCursor = page.nextCursor;
+    state.blocked = Boolean(page.blocked);
+    state.locked = Boolean(page.locked);
+    if (state.data?.feed) {
+      state.data.feed.game = page.game;
+      state.data.feed.lock = page.locked ? { index: page.lockIndex } : null;
+    }
+  } finally {
+    state.loadingPage = false;
+  }
+}
+
+function focusLock() {
+  const index = state.stream.findIndex((card) => card.locked);
+  if (index < 0) return;
+  state.locked = true;
+  feedEl.classList.add("locked");
+  feedEl.scrollTo({ top: index * feedEl.clientHeight });
+  state.activeIndex = index;
+}
+
+function fillerStage(card) {
+  const item = card.payload || {};
+  const revealed = state.revealed[card.slotId];
+  if (card.fillerKind === "poll" || item.kind === "poll") {
+    return `
+      <div class="stage">
+        <p class="filler-kicker">Which club?</p>
+        <p class="question">${escapeHtml(item.title || "")}</p>
+        ${(item.choices || []).map((choice) => `<button class="chip" data-reveal="${escapeHtml(card.slotId)}" type="button">${escapeHtml(choice)}</button>`).join("")}
+        ${revealed ? `<p class="reveal">${escapeHtml(item.answer || "")} · ${escapeHtml(item.body || "")}</p>` : ""}
+      </div>`;
+  }
+  if (card.fillerKind === "trivia" || item.kind === "trivia") {
+    return `
+      <div class="stage">
+        <p class="filler-kicker">Golf trivia</p>
+        <p class="question">${escapeHtml(item.title || "")}</p>
+        ${revealed ? `<p class="reveal">${escapeHtml(item.answer || item.body || "")}</p>` : `<button class="chip" data-reveal="${escapeHtml(card.slotId)}" type="button">Reveal</button>`}
+      </div>`;
+  }
+  if (card.fillerKind === "podcast" || item.kind === "podcast") {
+    return `
+      <div class="stage">
+        <p class="filler-kicker">Golf podcast</p>
+        ${item.artwork ? `<img class="music-art" src="${escapeHtml(item.artwork)}" alt="" />` : ""}
+        <p class="action-title">${escapeHtml(item.title || "")}</p>
+        <p>${escapeHtml(item.show || item.body || "")}</p>
+        ${item.url ? `<a class="open-spotify" href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer">Open in Spotify</a>` : ""}
+      </div>`;
+  }
+  const label = card.fillerKind === "rules" ? "Strange rules" : card.fillerKind === "legend" ? "LPGA history" : card.fillerKind === "architecture" ? "Course architecture" : card.fillerKind === "physics" ? "Equipment and physics" : "Tour pro habit";
+  return `
+    <div class="stage">
+      <p class="filler-kicker">${escapeHtml(label)}</p>
+      <p class="action-title">${escapeHtml(item.title || "")}</p>
+      <p class="question">${escapeHtml(item.body || "")}</p>
+    </div>`;
 }
 
 function renderFeed() {
-  const cards = state.data?.feed?.cards || [];
+  const cards = state.stream || [];
   renderChrome();
+  feedEl.classList.toggle("locked", Boolean(state.locked));
   if (!cards.length) {
     feedEl.innerHTML = `<section class="empty"><h2>Today is clear</h2><p>Every outstanding goal is done.</p></section>`;
     return;
   }
+  const keepTop = feedEl.scrollTop;
   feedEl.innerHTML = cards.map((card) => {
+    if (card.kind === "filler") {
+      return `
+        <article class="post pillar-course-strategy-mapping" data-slot="${escapeHtml(card.slotId)}" data-filler="1">
+          <div class="media-fallback"></div>
+          <div class="scrim"></div>
+          <header class="post-head">
+            <span class="avatar" style="background:#2f9e44">G</span>
+            <div><strong>${escapeHtml(card.element.title)}</strong><small>Golf</small></div>
+            <span class="today">Filler</span>
+          </header>
+          ${fillerStage(card)}
+          <div class="caption">
+            <strong>${escapeHtml(card.payload?.title || "")}</strong>
+            <p>${escapeHtml((card.fillerKind === "trivia" || card.fillerKind === "poll") && !state.revealed[card.slotId] ? "Tap to reveal." : (card.payload?.body || ""))}</p>
+            <div class="credit">${escapeHtml(card.payload?.source || "Keep")}</div>
+          </div>
+        </article>`;
+    }
     const image = mediaFor(card);
-    const photo = card.kind === "image" && image && card.payload?.layout !== "type";
-    const challengePhoto = card.kind === "challenge" && image;
-    const sciencePhoto = card.kind === "science" && image;
-    const bg = photo || challengePhoto || sciencePhoto;
-    const tone = card.kind === "reflection" ? "reflect" : card.payload?.layout === "type" || (card.kind === "image" && !image) ? "type-card" : "";
+    const bg = Boolean(image);
+    const pillarClass = `pillar-${String(card.element.pillar || "").toLowerCase().replace(/[^a-z]+/g, "-")}`;
     const caption = captionFor(card);
     const open = state.expanded[card.id] ? " open" : "";
+    const banner = card.banner ? `<div class="skip-banner${card.skips >= 2 ? " strong" : ""}">${escapeHtml(card.banner)}</div>` : "";
+    const gate = card.locked ? `
+      <div class="lock-gate">
+        <h2>You have to do this now.</h2>
+        <p>${escapeHtml(card.payload?.what || "")}</p>
+        <p>${escapeHtml(card.payload?.quick || "")}</p>
+        <button data-complete="${card.id}" type="button">Done</button>
+        <button data-quick="${card.id}" type="button">Quick</button>
+      </div>` : "";
     return `
-      <article class="post ${tone}" data-card="${card.id}">
+      <article class="post ${pillarClass}" data-card="${card.id}" data-slot="${escapeHtml(card.slotId)}">
         ${bg ? `<img class="media" src="${escapeHtml(image)}" alt="" />` : `<div class="media-fallback"></div>`}
+        ${banner}
+        ${gate}
         <div class="scrim"></div>
         <header class="post-head">
           <span class="avatar" style="background:${COLORS[card.element.pillar] || "#444"}">${escapeHtml(card.element.title.slice(0, 1))}</span>
@@ -283,18 +527,19 @@ function renderFeed() {
         ${stageFor(card)}
         <div class="rail">
           <button data-complete="${card.id}" type="button"><span class="glyph">✓</span><small>Done</small></button>
-          <button data-open="${card.id}" type="button"><span class="glyph">☰</span><small>Actions</small></button>
+          <button data-open="${card.id}" type="button"><span class="glyph">☰</span><small>Plan</small></button>
           <button data-reflect="${card.id}" type="button"><span class="glyph">✎</span><small>Reflect</small></button>
           ${card.payload?.url ? `<a href="${escapeHtml(card.payload.url)}" target="_blank" rel="noreferrer"><span class="glyph">↗</span><small>Source</small></a>` : `<button type="button" disabled><span class="glyph">↗</span><small>Source</small></button>`}
         </div>
         <div class="caption${open}">
-          <strong>${escapeHtml(card.element.title)}</strong>
+          <strong>${escapeHtml(card.payload?.what || card.element.title)}</strong>
           <p>${escapeHtml(caption)}</p>
           ${caption.length > 72 ? `<button class="more" data-more="${card.id}" type="button">${state.expanded[card.id] ? "less" : "more"}</button>` : ""}
           <div class="credit">${escapeHtml(creditFor(card))}</div>
         </div>
       </article>`;
   }).join("");
+  feedEl.scrollTop = keepTop;
 }
 
 function closeSheet() {
@@ -305,14 +550,18 @@ function closeSheet() {
 function openSheet(card, mode) {
   sheet.classList.remove("hidden");
   const note = state.notes[card.id] || "";
+  const payload = card.payload || {};
   sheet.innerHTML = `
     <div class="sheet-card" id="sheet-card">
       <div class="handle" id="sheet-handle"></div>
-      <h2>${escapeHtml(card.element.title)}</h2>
-      <p class="meta">${mode === "reflect" ? "Save a note with this rep." : "Choose what you want to accomplish."}</p>
-      ${mode === "reflect" ? `<textarea data-note="${card.id}" placeholder="Write a line">${escapeHtml(note)}</textarea>` : card.actions.map((action) => `
-        <button class="action${state.selected[card.id] === action.id ? " on" : ""}" data-action="${action.id}" type="button">${escapeHtml(action.title)}</button>
-      `).join("")}
+      <h2>${mode === "reflect" ? escapeHtml(card.element.title) : "Today's plan"}</h2>
+      <p class="meta">${escapeHtml(payload.when || "")} · ${escapeHtml(card.element.title)}</p>
+      ${mode === "reflect" ? `<textarea data-note="${card.id}" placeholder="Write a line">${escapeHtml(note)}</textarea>` : `
+        <p class="plan-what">${escapeHtml(payload.what || "")}</p>
+        <p><strong>How</strong> ${escapeHtml(payload.how || "")}</p>
+        <p><strong>Why</strong> ${escapeHtml(payload.why || "")}</p>
+        <button class="action" data-swap="${card.id}" type="button">Swap</button>
+      `}
     </div>`;
   const cardEl = sheet.querySelector("#sheet-card");
   let startY = 0;
@@ -321,10 +570,16 @@ function openSheet(card, mode) {
   handle.addEventListener("pointerup", (event) => {
     if (event.clientY - startY > 40) closeSheet();
   });
-  sheet.querySelectorAll("[data-action]").forEach((btn) => {
-    btn.onclick = () => {
-      state.selected[card.id] = Number(btn.dataset.action);
+  sheet.querySelectorAll("[data-swap]").forEach((btn) => {
+    btn.onclick = async () => {
+      state.data.feed = await api(`/api/cards/${btn.dataset.swap}/swap`, { method: "POST", body: {} });
       closeSheet();
+      const keep = feedEl.scrollTop;
+      state.stream = [];
+      state.nextCursor = 0;
+      await loadPage(true);
+      renderFeed();
+      feedEl.scrollTop = keep;
     };
   });
   sheet.querySelectorAll("[data-note]").forEach((field) => {
@@ -338,16 +593,97 @@ function ring(done, goal = 7) {
   return `<svg class="ring-progress" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="rgba(127,127,127,0.35)" stroke-width="3"/><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="${circ}" stroke-dashoffset="${circ * (1 - pct)}" transform="rotate(-90 14 14)"/></svg>`;
 }
 
-function showProfile(kind) {
-  const map = state.data.map;
+function formatStamp(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("en-US", { timeZone: "America/Phoenix", hour: "numeric", minute: "2-digit" }).format(date);
+}
+
+function shiftDate(date, days) {
+  const next = new Date(`${date}T12:00:00-07:00`);
+  next.setDate(next.getDate() + days);
+  return next.toISOString().slice(0, 10);
+}
+
+async function showHistory(date) {
+  const day = date || state.data.feed.date;
+  state.historyDate = day;
+  state.data.history = await api(`/api/history?date=${encodeURIComponent(day)}`);
   const history = state.data.history;
   panel.classList.remove("hidden");
-  const goals = map.pillars.flatMap((pillar) => pillar.goals.map((goal) => ({ ...goal, pillar: pillar.name })));
-  const shown = kind === "history" ? goals.filter((goal) => goal.completions > 0) : goals;
   panel.innerHTML = `
     <div class="panel-top">
       <button class="icon-btn" id="close-panel" type="button">←</button>
-      <strong>${kind === "history" ? "History" : "Map"}</strong>
+      <strong>History</strong>
+      <span>${history.summary?.completed || 0}/${history.summary?.total || 66}</span>
+    </div>
+    <div class="history-switch">
+      <button id="hist-prev" type="button">Previous</button>
+      <strong>${escapeHtml(day)}</strong>
+      <button id="hist-next" type="button">Next</button>
+    </div>
+    <p class="meta">First ${escapeHtml(formatStamp(history.summary?.first) || "—")} · Last ${escapeHtml(formatStamp(history.summary?.last) || "—")}</p>
+    <p class="meta">Week ${escapeHtml(history.week?.start || "")}–${escapeHtml(history.week?.end || "")}: ${history.week?.completions || 0} actions, ${history.week?.skips || 0} skips, ${history.week?.activeDays || 0} days, level ${history.week?.level || 1}</p>
+    <p class="meta">${(history.game?.quests || []).map((quest) => `${quest.title} ${quest.progress}/${quest.target}`).join(" · ")}</p>
+    <div class="history-list">
+      ${(history.recent || []).map((row) => `
+        <div class="history-row">
+          <strong>${escapeHtml(formatStamp(row.completedAt))} · ${escapeHtml(row.goal)}</strong>
+          <p>${escapeHtml(row.pillar)} · planned ${escapeHtml(row.plannedStart || "—")}</p>
+          <p>${escapeHtml(row.action || "")}</p>
+          <p>${escapeHtml(row.values?.score != null ? `Score ${row.values.score}` : row.values?.ounces != null ? `${row.values.ounces} oz` : row.values?.reps != null ? `${row.values.reps} reps` : row.note || "")}</p>
+        </div>
+      `).join("") || `<p class="meta">No completions this day.</p>`}
+    </div>`;
+  panel.querySelector("#close-panel").onclick = () => panel.classList.add("hidden");
+  panel.querySelector("#hist-prev").onclick = () => showHistory(shiftDate(day, -1));
+  panel.querySelector("#hist-next").onclick = () => showHistory(shiftDate(day, 1));
+}
+
+function showWeekSetup() {
+  const week = state.data.feed.week || {};
+  panel.classList.remove("hidden");
+  panel.innerHTML = `
+    <div class="panel-top">
+      <button class="icon-btn" id="close-panel" type="button">←</button>
+      <strong>Your week</strong>
+      <span></span>
+    </div>
+    <form id="week-form" class="week-form">
+      <label>Wake <input name="wake" value="${escapeHtml(week.wake || "06:00")}" /></label>
+      <label>Bedtime <input name="bedtime" value="${escapeHtml(week.bedtime || "22:00")}" /></label>
+      <label>Gym days <input name="gymDays" value="${escapeHtml((week.gymDays || []).join(","))}" /></label>
+      <label>Practice start <input name="practiceStart" value="${escapeHtml(week.practiceStart || "09:00")}" /></label>
+      <label>Practice end <input name="practiceEnd" value="${escapeHtml(week.practiceEnd || "15:30")}" /></label>
+      <label>Play days <input name="playDays" value="${escapeHtml((week.playDays || []).join(","))}" /></label>
+      <label>Meal-prep day <input name="mealPrepDay" value="${escapeHtml(week.mealPrepDay || "sun")}" /></label>
+      <label>Next tournament <input name="tournamentDate" value="${escapeHtml(week.tournamentDate || "")}" placeholder="YYYY-MM-DD" /></label>
+      <label>Lock after this many passes <input name="skipThreshold" value="${escapeHtml(String(week.skipThreshold || 3))}" /></label>
+      <button type="submit">Save week</button>
+    </form>`;
+  panel.querySelector("#close-panel").onclick = () => panel.classList.add("hidden");
+  panel.querySelector("#week-form").onsubmit = async (event) => {
+    event.preventDefault();
+    const data = Object.fromEntries(new FormData(event.target).entries());
+    data.gymDays = String(data.gymDays || "").split(",").map((item) => item.trim()).filter(Boolean);
+    data.playDays = String(data.playDays || "").split(",").map((item) => item.trim()).filter(Boolean);
+    data.skipThreshold = Number(data.skipThreshold || 3);
+    state.data.feed.week = await api("/api/week", { method: "POST", body: data });
+    panel.classList.add("hidden");
+  };
+}
+
+function showProfile(kind) {
+  if (kind === "history") return showHistory(state.data.feed.date);
+  const map = state.data.map;
+  panel.classList.remove("hidden");
+  const goals = map.pillars.flatMap((pillar) => pillar.goals.map((goal) => ({ ...goal, pillar: pillar.name })));
+  const shown = goals;
+  panel.innerHTML = `
+    <div class="panel-top">
+      <button class="icon-btn" id="close-panel" type="button">←</button>
+      <strong>Map</strong>
       <span>${map.touched || 0}/${map.total}</span>
     </div>
     <div class="highlights">
@@ -406,17 +742,49 @@ async function complete(cardId) {
   post?.classList.add("leaving");
   try {
     await new Promise((resolve) => setTimeout(resolve, 280));
+    const card = state.stream.find((item) => item.id === cardId) || state.data.feed.cards.find((item) => item.id === cardId);
     state.data.feed = await api(`/api/cards/${cardId}/complete`, {
       method: "POST",
-      body: { actionId: state.selected[cardId] || null, note: state.notes[cardId] || "" },
+      body: {
+        quick: Boolean(state.quickComplete),
+        note: state.notes[cardId] || "",
+        values: {
+          ounces: state.ounces[cardId] || 0,
+          reps: state.reps[cardId] || 0,
+          score: state.scores[cardId]?.makes || 0,
+          attempts: state.scores[cardId]?.attempts || 0,
+          gratitude: state.gratitude[cardId] || [],
+          reframe: state.reframe[cardId] || {},
+          checklist: state.checks[cardId] || {},
+          listenSeconds: state.listen[cardId]?.seconds || 0,
+          trivia: state.trivia[cardId] || "",
+          planned: card?.payload?.when || "",
+        },
+      },
     });
     state.data.history = await api("/api/history");
     state.data.map = await api("/api/map");
+    state.locked = false;
+    state.blocked = false;
+    feedEl.classList.remove("locked");
+    state.stream = [];
+    state.nextCursor = 0;
+    await loadPage(true);
     renderFeed();
-    feedEl.scrollTo({ top: 0, behavior: "smooth" });
+    showConfetti();
+    if (navigator.vibrate) navigator.vibrate(12);
   } finally {
     state.completing = false;
+    state.quickComplete = false;
   }
+}
+
+function showConfetti() {
+  const layer = document.createElement("div");
+  layer.className = "confetti";
+  layer.innerHTML = Array.from({ length: 18 }, (_, i) => `<i style="left:${8 + i * 5}%;background:${i % 2 ? "#fff" : "#f0a202"};animation-delay:${i * 12}ms"></i>`).join("");
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 800);
 }
 
 async function togglePlay(card) {
@@ -427,10 +795,13 @@ async function togglePlay(card) {
     } else {
       state.data.spotify = await api("/api/spotify/play", { method: "POST", body: { uri: card.payload?.uri || "" } });
       state.playing = true;
+      state.listen[card.id] = state.listen[card.id] || { seconds: 0, started: Date.now() };
+      state.listen[card.id].started = Date.now();
     }
   } catch (err) {
     state.data.spotify = { ...(state.data.spotify || {}), loggedIn: false, detail: err.message };
-    state.playing = false;
+    state.playing = true;
+    state.listen[card.id] = state.listen[card.id] || { seconds: 0, started: Date.now() };
   }
   renderFeed();
 }
@@ -446,6 +817,22 @@ function tickTimers() {
     else dirty = true;
   }
   if (dirty) renderFeed();
+  for (const [id, row] of Object.entries(state.listen)) {
+    if (!row.started || !state.playing) continue;
+    row.seconds = (row.seconds || 0) + 1;
+  }
+  for (const [id, row] of Object.entries(state.breathe)) {
+    if (!row.running) continue;
+    row.tick = (row.tick || 0) + 1;
+    const phases = ["In", "Hold", "Out", "Hold"];
+    row.phase = phases[Math.floor(row.tick / 4) % 4];
+    row.scale = row.phase === "In" ? 1 : row.phase === "Out" ? 0.7 : row.scale;
+    const el = feedEl.querySelector(`[data-card="${id}"] .pacer`);
+    if (el) {
+      el.textContent = row.phase;
+      el.style.transform = `scale(${row.scale})`;
+    }
+  }
 }
 
 feedEl.addEventListener("click", (event) => {
@@ -457,6 +844,39 @@ feedEl.addEventListener("click", (event) => {
   const square = event.target.closest("[data-sq]");
   const play = event.target.closest("[data-play]");
   const ounces = event.target.closest("[data-oz]");
+  const rep = event.target.closest("[data-rep]");
+  const score = event.target.closest("[data-score]");
+  const breathe = event.target.closest("[data-breathe]");
+  const viz = event.target.closest("[data-viz]");
+  if (breathe) {
+    const id = Number(breathe.dataset.breathe);
+    const row = state.breathe[id] || { running: false, tick: 0, phase: "Ready", scale: 0.7 };
+    row.running = !row.running;
+    state.breathe[id] = row;
+    renderFeed();
+    return;
+  }
+  if (viz) {
+    const id = Number(viz.dataset.viz);
+    state.viz[id] = (state.viz[id] || 0) + 1;
+    renderFeed();
+    return;
+  }
+  if (rep) {
+    const id = Number(rep.dataset.rep);
+    state.reps[id] = Math.max(0, (state.reps[id] || 0) + Number(rep.dataset.add || 0));
+    renderFeed();
+    return;
+  }
+  if (score) {
+    const id = Number(score.dataset.score);
+    const current = state.scores[id] || { makes: 0, attempts: 0 };
+    current.attempts += 1;
+    if (score.dataset.make === "1") current.makes += 1;
+    state.scores[id] = current;
+    renderFeed();
+    return;
+  }
   if (ounces) {
     const id = Number(ounces.dataset.oz);
     state.ounces[id] = (state.ounces[id] || 0) + Number(ounces.dataset.add || 0);
@@ -468,8 +888,25 @@ feedEl.addEventListener("click", (event) => {
   if (event.target.closest("a, textarea, input")) return;
   if (open || reflect) {
     const id = Number((open || reflect).dataset.open || (open || reflect).dataset.reflect);
-    const card = state.data.feed.cards.find((item) => item.id === id);
+    const card = state.stream.find((item) => item.id === id) || state.data.feed.cards.find((item) => item.id === id);
     if (card) openSheet(card, reflect ? "reflect" : "actions");
+    return;
+  }
+  const reveal = event.target.closest("[data-reveal]");
+  if (reveal) {
+    const slotId = reveal.dataset.reveal;
+    state.revealed[slotId] = true;
+    api("/api/feed/filler", { method: "POST", body: { slotId } }).then((result) => {
+      if (state.data?.feed) state.data.feed.game = result.game;
+      renderChrome();
+    }).catch(() => {});
+    renderFeed();
+    return;
+  }
+  const quick = event.target.closest("[data-quick]");
+  if (quick) {
+    state.quickComplete = true;
+    complete(Number(quick.dataset.quick));
     return;
   }
   if (done) {
@@ -526,6 +963,46 @@ feedEl.addEventListener("click", (event) => {
   }
 });
 
+async function notePass(index) {
+  const card = state.stream[index];
+  if (!card || card.kind === "filler" || card.locked) return;
+  if (state.passed[card.slotId]) return;
+  state.passed[card.slotId] = true;
+  try {
+    const result = await api("/api/feed/pass", { method: "POST", body: { slotId: card.slotId } });
+    if (state.data?.feed) state.data.feed.game = result.game;
+    renderChrome();
+    const keep = feedEl.scrollTop;
+    state.stream = [];
+    state.nextCursor = 0;
+    await loadPage(true);
+    renderFeed();
+    feedEl.scrollTop = keep;
+    if (result.locked) focusLock();
+  } catch {
+    state.passed[card.slotId] = false;
+  }
+}
+
+feedEl.addEventListener("scroll", () => {
+  const height = feedEl.clientHeight || 1;
+  const index = Math.round(feedEl.scrollTop / height);
+  if (state.locked) {
+    const lockAt = state.stream.findIndex((card) => card.locked);
+    if (lockAt >= 0 && index > lockAt) feedEl.scrollTop = lockAt * height;
+    return;
+  }
+  if (index !== state.activeIndex) {
+    const previous = state.activeIndex;
+    state.activeIndex = index;
+    clearTimeout(state.passTimer);
+    state.passTimer = setTimeout(() => notePass(previous), 450);
+  }
+  if (!state.blocked && feedEl.scrollTop + height * 2 >= feedEl.scrollHeight - 8) {
+    loadPage(false).then(() => renderFeed()).catch(() => {});
+  }
+}, { passive: true });
+
 feedEl.addEventListener("pointerup", (event) => {
   if (event.target.closest("button, a, textarea")) return;
   const post = event.target.closest("[data-card]");
@@ -540,10 +1017,34 @@ feedEl.addEventListener("pointerup", (event) => {
 feedEl.addEventListener("input", (event) => {
   const field = event.target.closest("[data-note]");
   if (field) state.notes[Number(field.dataset.note)] = field.value;
+  const gratitude = event.target.closest("[data-gratitude]");
+  if (gratitude) {
+    const id = Number(gratitude.dataset.gratitude);
+    const lines = state.gratitude[id] || ["", "", ""];
+    lines[Number(gratitude.dataset.line)] = gratitude.value;
+    state.gratitude[id] = lines;
+  }
+  const reframe = event.target.closest("[data-reframe]");
+  if (reframe) {
+    const id = Number(reframe.dataset.reframe);
+    const row = state.reframe[id] || { thought: "", cue: "" };
+    row[reframe.dataset.field] = reframe.value;
+    state.reframe[id] = row;
+  }
+});
+
+feedEl.addEventListener("change", (event) => {
+  const check = event.target.closest("[data-check]");
+  if (!check) return;
+  const id = Number(check.dataset.check);
+  const row = state.checks[id] || {};
+  row[check.dataset.item] = check.checked;
+  state.checks[id] = row;
 });
 
 document.querySelector("#map-btn").onclick = () => showProfile("map");
 document.querySelector("#history-btn").onclick = () => showProfile("history");
+document.querySelector("#week-btn").onclick = () => showWeekSetup();
 document.querySelector("#theme-btn").onclick = () => applyTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
 sheet.onclick = (event) => { if (event.target === sheet) closeSheet(); };
 
@@ -560,6 +1061,9 @@ feedEl.addEventListener("touchend", async () => {
   pull.textContent = "Refreshing";
   try {
     state.data.feed = await api("/api/feed/refresh", { method: "POST", body: {} });
+    state.stream = [];
+    state.nextCursor = 0;
+    await loadPage(true);
     renderFeed();
   } finally {
     pull.textContent = "Pull to refresh";
@@ -577,6 +1081,9 @@ async function reloadIfNewDay() {
   state.data = await api("/api/bootstrap");
   state.selected = {};
   state.chess = {};
+  state.stream = [];
+  state.nextCursor = 0;
+  await loadPage(true);
   renderFeed();
   loadSpotifyStatus();
 }

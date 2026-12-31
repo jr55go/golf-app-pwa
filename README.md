@@ -10,10 +10,11 @@ This setup is written so it does **not** take over ports, Tailscale serve, or ot
 
 ## What you get
 
-- A continuous full-screen feed of outstanding Open Window goals
+- An endless full-screen feed of outstanding Open Window goals, interleaved by pillar and mixed with authored golf filler
+- Scrolling past an unfinished action counts as a skip. After the skip lock threshold, that card stays on screen until it is done
 - Actions for each goal, daily completion, pull to refresh, and a next-day reset
 - Map and history kept off the home screen
-- A daily curator that matches existing Spotify, Lichess, Open Trivia, NASA, Openverse, and MusicBrainz content to the day's goals
+- A daily curator that builds a prescriptive plan and attaches curated Spotify tracks, playlists, and podcast episodes
 
 Default timezone is `America/Phoenix`. Set `SPOTIFY_API_KEY` in the environment file. Do not commit that key.
 
@@ -21,15 +22,15 @@ A key that starts with `spak_` is a Spotify Soloist key. It is not a Web API tok
 
 If you enable it, setup downloads the official Soloist build for this machine from Spotify, saves the key with `soloist setup-api-key` on stdin, and starts `keep-soloist.service`. The player is a Spotify Connect device named Keep. Its WebSocket binds to `127.0.0.1` on a free port that setup shows and asks you to confirm. After install, open the Spotify app on the same network and pick Keep. Premium is required. Builds expire after 90 days; update downloads a newer official build. Do not redistribute the Soloist binary.
 
-Keep proxies play, pause, and status to that local WebSocket. Music posts show album art from Spotify oEmbed or the Cover Art Archive, plus Open in Spotify. If Keep is not paired, the post still renders and shows Connect Keep in Spotify. Track URIs come from MusicBrainz links to open.spotify.com when those exist, and from the curated playlist URIs in `curator/spotify-tracks.json`. If you later add `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET`, Keep also uses Web API client-credentials search.
+Keep proxies play, pause, and status to that local WebSocket. Music posts show album art from Spotify oEmbed, plus Open in Spotify. If Keep is not paired, the post still renders and can use the Spotify embed. Track, playlist, and episode URIs are the curated, oEmbed-verified set in `content/spotify.json`.
 
-NASA picture-of-the-day images are used only on science and curiosity cards. Other photo cards use openly licensed Openverse images searched with the element's own terms, then Wikimedia Commons if needed. The curator stores those URLs and credits and reuses them for the day. If no relevant image exists, the card is a large-type gradient post.
+Photos come only from the vetted set in `content/images.json`, with credit. The curator does not fetch Lichess, trivia APIs, NASA, Openverse, Wikimedia, or MusicBrainz. Other cards use pillar gradients.
 
 The chart seeded here follows the supplied Harada map. Professional development lists 10 goals, so the map has 66 elements. The screens count the goals that are actually stored.
 
 SQLite in `~/.local/share/keep-accountability` is the default store. Supabase is optional. Apply `deploy/supabase.sql` in the Supabase SQL editor, then set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in the environment file. The service role key stays on the server.
 
-On a systemd install, `keep-curator.timer` runs `curator/curate.py` once a day at 23:50 local time. The curator does not listen on a port. It reads the shared SQLite store, fetches API content, and writes the next day's feed. If it has not run, the app builds the feed itself. Set `KEEP_MODEL_URL` only when an existing local OpenAI-compatible or Ollama endpoint should help with ranking. Keep does not start, stop, or download models.
+On a systemd install, `keep-curator.timer` runs `curator/curate.py` once a day at 23:50 local time. The curator does not listen on a port. It reads the shared SQLite store, may refresh Spotify oEmbed metadata, and writes the next day's plan. If it has not run, the app builds the feed itself. Set `KEEP_MODEL_URL` only when an existing local OpenAI-compatible or Ollama endpoint should rephrase a plan line. Keep does not start, stop, or download models.
 
 ## Setup
 

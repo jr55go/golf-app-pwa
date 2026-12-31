@@ -1,0 +1,120 @@
+{
+  "putting": [
+    {
+      "name": "Gate drill",
+      "setup": "Two tees just wider than the putter, 3 ft.",
+      "reps": 20,
+      "pass": "16/20 through the gate",
+      "minutes": 15,
+      "how": "Start the ball on line. If the putter hits a tee, the rep fails. Score makes through the gate."
+    },
+    {
+      "name": "Lag ladder",
+      "setup": "Putts from 20, 30, and 40 ft to a 3 ft circle.",
+      "reps": 12,
+      "pass": "9/12 finish inside 3 ft",
+      "minutes": 18,
+      "how": "Speed first. Leave every putt below the hole when you can. Record long/short misses."
+    },
+    {
+      "name": "Pressure 6-footer",
+      "setup": "Six balls around the hole at 6 ft.",
+      "reps": 12,
+      "pass": "9/12 holed",
+      "minutes": 12,
+      "how": "Full pre-shot routine every ball. A miss means restart the current set of 6."
+    }
+  ],
+  "short": [
+    {
+      "name": "Landing-spot chips",
+      "setup": "Towel 3 paces on the green, hole 8 paces beyond.",
+      "reps": 12,
+      "pass": "8/12 land on the towel",
+      "minutes": 16,
+      "how": "Pick a landing spot, not the hole. Score landing first, then proximity."
+    },
+    {
+      "name": "Bunker splash",
+      "setup": "Standard greenside bunker, hole 10 yards.",
+      "reps": 10,
+      "pass": "7/10 inside 8 ft",
+      "minutes": 18,
+      "how": "Open face, strike sand 2 inches behind the ball. Record proximity."
+    },
+    {
+      "name": "Up-and-down circuit",
+      "setup": "6 lies: fairway, rough, tight, bunker.",
+      "reps": 6,
+      "pass": "4/6 up and down",
+      "minutes": 22,
+      "how": "Play each ball as a hole. Record saves."
+    }
+  ],
+  "wedges": [
+    {
+      "name": "Three-distance ladder",
+      "setup": "Targets at 40, 60, and 80 yards.",
+      "reps": 12,
+      "pass": "8/12 inside 8 yards of the number",
+      "minutes": 20,
+      "how": "One ball per target, rotate. Score carry, not hope."
+    },
+    {
+      "name": "Stock 70-yard window",
+      "setup": "One flag at 70 yards, 10-yard window.",
+      "reps": 10,
+      "pass": "7/10 inside the window",
+      "minutes": 16,
+      "how": "Same routine every ball. Note start line and distance."
+    }
+  ],
+  "irons": [
+    {
+      "name": "Yardage window",
+      "setup": "Stock 7-iron to a 10-yard carry window.",
+      "reps": 10,
+      "pass": "7/10 in the window",
+      "minutes": 18,
+      "how": "Record carry. Change nothing mid-set."
+    },
+    {
+      "name": "Start-line gates",
+      "setup": "Two alignment sticks 8 yards ahead.",
+      "reps": 10,
+      "pass": "7/10 start through the gate",
+      "minutes": 16,
+      "how": "Call the start line before the swing."
+    }
+  ],
+  "woods": [
+    {
+      "name": "Fairway wood landing box",
+      "setup": "Landing area 15 yards wide.",
+      "reps": 8,
+      "pass": "5/8 in the box",
+      "minutes": 16,
+      "how": "Only swing if the lie would be playable on course."
+    }
+  ],
+  "driver": [
+    {
+      "name": "Fairway window",
+      "setup": "Two range poles as a fairway.",
+      "reps": 8,
+      "pass": "5/8 in the window",
+      "minutes": 16,
+      "how": "Track fairways, not longest drive. Full routine on the last two."
+    }
+  ],
+  "oncourse": [
+    {
+      "name": "Nine-hole scoring focus",
+      "setup": "Play 9 holes, own ball.",
+      "reps": 9,
+      "pass": "Note GIR, up-and-down, and three-putts",
+      "minutes": 110,
+      "how": "Play one ball. Write the shot that cost or saved each side."
+    }
+  ]
+}

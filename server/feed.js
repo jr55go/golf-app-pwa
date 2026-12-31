@@ -5,9 +5,13 @@ import { fileURLToPath } from "node:url";
 import { now } from "./clock.js";
 import { getSetting } from "./db.js";
 import { dateInZone } from "./time.js";
-import { assignKinds, payloadFor, rankElements, refreshContentCache } from "./curator.js";
+import { refreshContentCache } from "./curator.js";
 import { CENTRAL_GOAL } from "./harada.js";
+import { applyDailyPlan, swapCard, weekSettings } from "./plan.js";
+import { awardCompletion, gameView, weeklySummary } from "./game.js";
+import { clearLock, lockState, resetStream } from "./stream.js";
 import { spotifyStatus } from "./soloist.js";
+import { zonedParts } from "./time.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -37,6 +41,9 @@ function cardFromRow(db, row) {
     kind: row.kind,
     status: row.status,
     actionId: row.action_id,
+    plannedStart: row.planned_start,
+    plannedEnd: row.planned_end,
+    swapped: Boolean(row.swapped),
     payload: JSON.parse(row.payload),
     element,
     actions,
@@ -87,23 +94,9 @@ export function kickCurator(dataDir) {
   });
 }
 
-async function cachedContent(db) {
-  return refreshContentCache(db, { offline: true });
-}
-
 async function buildFeedFromCache(db, date) {
-  if (db.prepare("SELECT date FROM feed_days WHERE date = ?").get(date)) return;
-  const content = await cachedContent(db);
-  const ranked = assignKinds(rankElements(db));
-  db.prepare("INSERT INTO feed_days (date, created_at, refresh_count) VALUES (?, ?, 0)").run(date, new Date().toISOString());
-  const insert = db.prepare(`
-    INSERT INTO feed_cards (date, element_id, position, kind, payload, status)
-    VALUES (?, ?, ?, ?, ?, 'active')
-  `);
-  ranked.forEach((element, index) => {
-    const payload = payloadFor(element.kind, content, index, element);
-    insert.run(date, element.id, index, payload.kind, JSON.stringify(payload));
-  });
+  await refreshContentCache(db, { offline: true });
+  applyDailyPlan(db, date);
 }
 
 export async function ensureTodayFeed(db, dataDir) {
@@ -112,6 +105,10 @@ export async function ensureTodayFeed(db, dataDir) {
   if (!existing) {
     await buildFeedFromCache(db, date);
     kickCurator(dataDir);
+  } else {
+    const sample = db.prepare("SELECT payload FROM feed_cards WHERE date = ? LIMIT 1").get(date);
+    const payload = sample ? JSON.parse(sample.payload) : {};
+    if (!payload.when) applyDailyPlan(db, date);
   }
   return date;
 }
@@ -135,6 +132,10 @@ export function feedView(db) {
     total,
     touched,
     cards,
+    week: { ...weekSettings(db), skipThreshold: gameView(db).skipThreshold },
+    upNextId: cards[0]?.id || null,
+    game: gameView(db),
+    lock: lockState(db),
   };
 }
 
@@ -153,18 +154,17 @@ export function refreshFeed(db) {
   const day = db.prepare("SELECT * FROM feed_days WHERE date = ?").get(date);
   if (!day) throw httpError(409, "Today's feed is not ready yet.");
   const active = db.prepare("SELECT id FROM feed_cards WHERE date = ? AND status = 'active' ORDER BY position, id").all(date);
-  const nextCount = day.refresh_count + 1;
-  const shuffled = [...active];
-  let seed = nextCount * 1103515245 + date.split("-").join("");
-  for (let i = shuffled.length - 1; i > 0; i -= 1) {
-    seed = (seed * 1664525 + 1013904223) % 4294967296;
-    const j = seed % (i + 1);
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  const update = db.prepare("UPDATE feed_cards SET position = ? WHERE id = ?");
-  shuffled.forEach((card, index) => update.run(index, card.id));
-  db.prepare("UPDATE feed_days SET refresh_count = ? WHERE date = ?").run(nextCount, date);
+  applyDailyPlan(db, date);
+  resetStream(db, date);
+  db.prepare("UPDATE feed_days SET refresh_count = refresh_count + 1 WHERE date = ?").run(date);
   return feedView(db);
+}
+
+function phoenixStamp(date = now()) {
+  const zone = "America/Phoenix";
+  const parts = zonedParts(date, zone);
+  const stamp = `${parts.year}-${String(parts.month).padStart(2, "0")}-${String(parts.day).padStart(2, "0")}T${String(parts.hour).padStart(2, "0")}:${String(parts.minute).padStart(2, "0")}:${String(parts.second).padStart(2, "0")}-07:00`;
+  return stamp;
 }
 
 export function completeCard(db, cardId, body = {}) {
@@ -172,21 +172,43 @@ export function completeCard(db, cardId, body = {}) {
   const card = db.prepare("SELECT * FROM feed_cards WHERE id = ?").get(cardId);
   if (!card || card.date !== date) throw httpError(404, "That card is not in today's feed.");
   if (card.status === "done") return feedView(db);
-  const actionId = body.actionId ? Number(body.actionId) : null;
-  if (actionId) {
-    const action = db.prepare("SELECT id FROM actions WHERE id = ? AND element_id = ?").get(actionId, card.element_id);
-    if (!action) throw httpError(400, "Choose an action that belongs to this goal.");
-  }
-  const completedAt = new Date().toISOString();
-  db.prepare("UPDATE feed_cards SET status = 'done', action_id = ?, completed_at = ? WHERE id = ?").run(actionId, completedAt, cardId);
-  db.prepare("INSERT INTO goal_completions (date, element_id, action_id, card_id, note, completed_at) VALUES (?, ?, ?, ?, ?, ?)").run(
+  const payload = JSON.parse(card.payload);
+  const actionTitle = payload.what || payload.prompt || "";
+  const action = db.prepare("SELECT id FROM actions WHERE element_id = ? ORDER BY sort_order LIMIT 1").get(card.element_id);
+  const completedAt = phoenixStamp(now());
+  const values = body.values && typeof body.values === "object" ? body.values : {};
+  if (body.note) values.note = String(body.note).slice(0, 500);
+  if (body.quick) values.quick = true;
+  db.prepare("UPDATE feed_cards SET status = 'done', action_id = ?, completed_at = ? WHERE id = ?").run(action?.id || null, completedAt, cardId);
+  db.prepare(`
+    INSERT INTO goal_completions (date, element_id, action_id, card_id, note, completed_at, action_title, planned_start, planned_end, values_json, timezone)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `).run(
     date,
     card.element_id,
-    actionId,
+    action?.id || null,
     cardId,
     body.note ? String(body.note).slice(0, 500) : null,
-    completedAt
+    completedAt,
+    actionTitle,
+    card.planned_start || payload.when || "",
+    card.planned_end || payload.when || "",
+    JSON.stringify(values),
+    "America/Phoenix"
   );
+  const element = db.prepare(`
+    SELECT p.name AS pillar FROM elements e JOIN pillars p ON p.id = e.pillar_id WHERE e.id = ?
+  `).get(card.element_id);
+  awardCompletion(db, { payload, pillar: element?.pillar, quick: Boolean(body.quick) });
+  clearLock(db, cardId);
+  return feedView(db);
+}
+
+export function swapTodayCard(db, cardId) {
+  const date = todayDate(db);
+  const card = db.prepare("SELECT * FROM feed_cards WHERE id = ?").get(cardId);
+  if (!card || card.date !== date) throw httpError(404, "That card is not in today's feed.");
+  swapCard(db, cardId);
   return feedView(db);
 }
 
@@ -216,16 +238,24 @@ export function setDeveloped(db, elementId, developed) {
   return mapView(db);
 }
 
-export function historyView(db) {
+export function historyView(db, date = "") {
+  const day = date || todayDate(db);
   const rows = db.prepare(`
-    SELECT c.date, c.completed_at AS completedAt, c.note, e.title AS goal, p.name AS pillar, a.title AS action
+    SELECT c.date, c.completed_at AS completedAt, c.note, c.action_title AS actionTitle, c.planned_start AS plannedStart,
+      c.values_json AS valuesJson, e.title AS goal, p.name AS pillar, a.title AS action
     FROM goal_completions c
     JOIN elements e ON e.id = c.element_id
     JOIN pillars p ON p.id = e.pillar_id
     LEFT JOIN actions a ON a.id = c.action_id
-    ORDER BY c.completed_at DESC
-    LIMIT 80
-  `).all();
+    WHERE c.date = ?
+    ORDER BY c.completed_at ASC
+  `).all(day).map((row) => ({
+    ...row,
+    action: row.actionTitle || row.action,
+    values: row.valuesJson ? JSON.parse(row.valuesJson) : {},
+  }));
+  const total = db.prepare("SELECT COUNT(*) AS n FROM elements").get().n;
+  const stamps = rows.map((row) => row.completedAt).filter(Boolean);
   const byElement = db.prepare(`
     SELECT e.id, e.title, p.name AS pillar, COUNT(c.id) AS completions
     FROM elements e
@@ -234,5 +264,17 @@ export function historyView(db) {
     GROUP BY e.id
     ORDER BY completions DESC, p.sort_order, e.sort_order
   `).all();
-  return { recent: rows, byElement };
+  return {
+    date: day,
+    recent: rows,
+    byElement,
+    summary: {
+      completed: rows.length,
+      total,
+      first: stamps[0] || "",
+      last: stamps[stamps.length - 1] || "",
+    },
+    week: weeklySummary(db, day),
+    game: gameView(db),
+  };
 }

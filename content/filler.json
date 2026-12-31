@@ -1,0 +1,2276 @@
+{
+  "items": [
+    {
+      "id": "f001",
+      "kind": "trivia",
+      "title": "How many clubs may a player carry?",
+      "body": "14",
+      "source": "Keep",
+      "answer": "14",
+      "reveal": true,
+      "choices": [
+        "14",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f002",
+      "kind": "trivia",
+      "title": "What is the diameter of the hole?",
+      "body": "4.25 inches",
+      "source": "Keep",
+      "answer": "4.25 inches",
+      "reveal": true,
+      "choices": [
+        "4.25 inches",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f003",
+      "kind": "trivia",
+      "title": "A lost ball costs how many penalty strokes?",
+      "body": "1",
+      "source": "Keep",
+      "answer": "1",
+      "reveal": true,
+      "choices": [
+        "1",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f004",
+      "kind": "trivia",
+      "title": "Which club is used on the putting green?",
+      "body": "Putter",
+      "source": "Keep",
+      "answer": "Putter",
+      "reveal": true,
+      "choices": [
+        "Putter",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f005",
+      "kind": "trivia",
+      "title": "How long may you search before a ball is lost?",
+      "body": "3 minutes",
+      "source": "Keep",
+      "answer": "3 minutes",
+      "reveal": true,
+      "choices": [
+        "3 minutes",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f006",
+      "kind": "trivia",
+      "title": "A drop is usually made from what height?",
+      "body": "Knee height",
+      "source": "Keep",
+      "answer": "Knee height",
+      "reveal": true,
+      "choices": [
+        "Knee height",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f007",
+      "kind": "trivia",
+      "title": "Wrong ball in stroke play costs?",
+      "body": "2 strokes",
+      "source": "Keep",
+      "answer": "2 strokes",
+      "reveal": true,
+      "choices": [
+        "2 strokes",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f008",
+      "kind": "trivia",
+      "title": "May most loose impediments be moved?",
+      "body": "Yes",
+      "source": "Keep",
+      "answer": "Yes",
+      "reveal": true,
+      "choices": [
+        "Yes",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f009",
+      "kind": "trivia",
+      "title": "What is a bunker filled with?",
+      "body": "Sand",
+      "source": "Keep",
+      "answer": "Sand",
+      "reveal": true,
+      "choices": [
+        "Sand",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f010",
+      "kind": "trivia",
+      "title": "Can the flagstick stay in while putting?",
+      "body": "Yes",
+      "source": "Keep",
+      "answer": "Yes",
+      "reveal": true,
+      "choices": [
+        "Yes",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f011",
+      "kind": "trivia",
+      "title": "What does GIR mean?",
+      "body": "Green in regulation",
+      "source": "Keep",
+      "answer": "Green in regulation",
+      "reveal": true,
+      "choices": [
+        "Green in regulation",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f012",
+      "kind": "trivia",
+      "title": "What is a three-putt?",
+      "body": "Three putts on one green",
+      "source": "Keep",
+      "answer": "Three putts on one green",
+      "reveal": true,
+      "choices": [
+        "Three putts on one green",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f013",
+      "kind": "trivia",
+      "title": "What is an up-and-down?",
+      "body": "Holing out in two from off the green",
+      "source": "Keep",
+      "answer": "Holing out in two from off the green",
+      "reveal": true,
+      "choices": [
+        "Holing out in two from off the green",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f014",
+      "kind": "trivia",
+      "title": "What is a tap-in?",
+      "body": "A very short remaining putt",
+      "source": "Keep",
+      "answer": "A very short remaining putt",
+      "reveal": true,
+      "choices": [
+        "A very short remaining putt",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f015",
+      "kind": "trivia",
+      "title": "What does lag putting prioritize?",
+      "body": "Leaving a short next putt",
+      "source": "Keep",
+      "answer": "Leaving a short next putt",
+      "reveal": true,
+      "choices": [
+        "Leaving a short next putt",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f016",
+      "kind": "trivia",
+      "title": "What is the fat side of a green?",
+      "body": "The larger safer landing area",
+      "source": "Keep",
+      "answer": "The larger safer landing area",
+      "reveal": true,
+      "choices": [
+        "The larger safer landing area",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f017",
+      "kind": "trivia",
+      "title": "What should be chosen before the club?",
+      "body": "The target",
+      "source": "Keep",
+      "answer": "The target",
+      "reveal": true,
+      "choices": [
+        "The target",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f018",
+      "kind": "trivia",
+      "title": "What does dispersion mean?",
+      "body": "The real spread of your shots",
+      "source": "Keep",
+      "answer": "The real spread of your shots",
+      "reveal": true,
+      "choices": [
+        "The real spread of your shots",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f019",
+      "kind": "trivia",
+      "title": "What is a stock shot?",
+      "body": "Your most reliable shape and flight",
+      "source": "Keep",
+      "answer": "Your most reliable shape and flight",
+      "reveal": true,
+      "choices": [
+        "Your most reliable shape and flight",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f020",
+      "kind": "trivia",
+      "title": "What is a provisional ball for?",
+      "body": "When the original may be lost or out of bounds",
+      "source": "Keep",
+      "answer": "When the original may be lost or out of bounds",
+      "reveal": true,
+      "choices": [
+        "When the original may be lost or out of bounds",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f021",
+      "kind": "trivia",
+      "title": "LPGA stroke-play events are decided by?",
+      "body": "Total strokes",
+      "source": "Keep",
+      "answer": "Total strokes",
+      "reveal": true,
+      "choices": [
+        "Total strokes",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f022",
+      "kind": "trivia",
+      "title": "A playoff happens when?",
+      "body": "Players tie after the final round",
+      "source": "Keep",
+      "answer": "Players tie after the final round",
+      "reveal": true,
+      "choices": [
+        "Players tie after the final round",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f023",
+      "kind": "trivia",
+      "title": "Driving accuracy measures?",
+      "body": "Fairways hit",
+      "source": "Keep",
+      "answer": "Fairways hit",
+      "reveal": true,
+      "choices": [
+        "Fairways hit",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f024",
+      "kind": "trivia",
+      "title": "Scrambling measures?",
+      "body": "Up-and-downs after missing a green",
+      "source": "Keep",
+      "answer": "Up-and-downs after missing a green",
+      "reveal": true,
+      "choices": [
+        "Up-and-downs after missing a green",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f025",
+      "kind": "trivia",
+      "title": "A cut often happens after?",
+      "body": "36 holes",
+      "source": "Keep",
+      "answer": "36 holes",
+      "reveal": true,
+      "choices": [
+        "36 holes",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f026",
+      "kind": "trivia",
+      "title": "Q-Series is used to?",
+      "body": "Earn LPGA status",
+      "source": "Keep",
+      "answer": "Earn LPGA status",
+      "reveal": true,
+      "choices": [
+        "Earn LPGA status",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f027",
+      "kind": "trivia",
+      "title": "Putts per round measures?",
+      "body": "Putting",
+      "source": "Keep",
+      "answer": "Putting",
+      "reveal": true,
+      "choices": [
+        "Putting",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f028",
+      "kind": "trivia",
+      "title": "The player leading after 54 holes?",
+      "body": "Plays in the final group",
+      "source": "Keep",
+      "answer": "Plays in the final group",
+      "reveal": true,
+      "choices": [
+        "Plays in the final group",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f029",
+      "kind": "trivia",
+      "title": "Into the wind you often need?",
+      "body": "More club",
+      "source": "Keep",
+      "answer": "More club",
+      "reveal": true,
+      "choices": [
+        "More club",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f030",
+      "kind": "trivia",
+      "title": "A smart miss leaves?",
+      "body": "The easiest next shot",
+      "source": "Keep",
+      "answer": "The easiest next shot",
+      "reveal": true,
+      "choices": [
+        "The easiest next shot",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f031",
+      "kind": "trivia",
+      "title": "Playing backward means?",
+      "body": "Planning from the green to the tee",
+      "source": "Keep",
+      "answer": "Planning from the green to the tee",
+      "reveal": true,
+      "choices": [
+        "Planning from the green to the tee",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f032",
+      "kind": "trivia",
+      "title": "Aim at the center of?",
+      "body": "Your shot pattern",
+      "source": "Keep",
+      "answer": "Your shot pattern",
+      "reveal": true,
+      "choices": [
+        "Your shot pattern",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f033",
+      "kind": "trivia",
+      "title": "From a poor lie, play?",
+      "body": "The high-percentage shot",
+      "source": "Keep",
+      "answer": "The high-percentage shot",
+      "reveal": true,
+      "choices": [
+        "The high-percentage shot",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f034",
+      "kind": "trivia",
+      "title": "Green reading starts with?",
+      "body": "Speed and slope",
+      "source": "Keep",
+      "answer": "Speed and slope",
+      "reveal": true,
+      "choices": [
+        "Speed and slope",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f035",
+      "kind": "trivia",
+      "title": "A birdie is?",
+      "body": "One under par on a hole",
+      "source": "Keep",
+      "answer": "One under par on a hole",
+      "reveal": true,
+      "choices": [
+        "One under par on a hole",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f036",
+      "kind": "trivia",
+      "title": "An eagle is?",
+      "body": "Two under par on a hole",
+      "source": "Keep",
+      "answer": "Two under par on a hole",
+      "reveal": true,
+      "choices": [
+        "Two under par on a hole",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f037",
+      "kind": "trivia",
+      "title": "A bogey is?",
+      "body": "One over par on a hole",
+      "source": "Keep",
+      "answer": "One over par on a hole",
+      "reveal": true,
+      "choices": [
+        "One over par on a hole",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f038",
+      "kind": "trivia",
+      "title": "Stroke play scores?",
+      "body": "Total strokes",
+      "source": "Keep",
+      "answer": "Total strokes",
+      "reveal": true,
+      "choices": [
+        "Total strokes",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f039",
+      "kind": "trivia",
+      "title": "Match play scores?",
+      "body": "Holes won",
+      "source": "Keep",
+      "answer": "Holes won",
+      "reveal": true,
+      "choices": [
+        "Holes won",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f040",
+      "kind": "trivia",
+      "title": "A halved hole is?",
+      "body": "Tied",
+      "source": "Keep",
+      "answer": "Tied",
+      "reveal": true,
+      "choices": [
+        "Tied",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f041",
+      "kind": "trivia",
+      "title": "The fairway is?",
+      "body": "Closely mown ground between tee and green",
+      "source": "Keep",
+      "answer": "Closely mown ground between tee and green",
+      "reveal": true,
+      "choices": [
+        "Closely mown ground between tee and green",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f042",
+      "kind": "trivia",
+      "title": "The rough is?",
+      "body": "Longer grass beside the fairway",
+      "source": "Keep",
+      "answer": "Longer grass beside the fairway",
+      "reveal": true,
+      "choices": [
+        "Longer grass beside the fairway",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f043",
+      "kind": "trivia",
+      "title": "A mulligan in competition is?",
+      "body": "Not allowed",
+      "source": "Keep",
+      "answer": "Not allowed",
+      "reveal": true,
+      "choices": [
+        "Not allowed",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f044",
+      "kind": "trivia",
+      "title": "Par on a hole is?",
+      "body": "The expected score",
+      "source": "Keep",
+      "answer": "The expected score",
+      "reveal": true,
+      "choices": [
+        "The expected score",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f045",
+      "kind": "trivia",
+      "title": "White stakes mark?",
+      "body": "Out of bounds",
+      "source": "Keep",
+      "answer": "Out of bounds",
+      "reveal": true,
+      "choices": [
+        "Out of bounds",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f046",
+      "kind": "trivia",
+      "title": "A caddie may give advice?",
+      "body": "Yes, during the round",
+      "source": "Keep",
+      "answer": "Yes, during the round",
+      "reveal": true,
+      "choices": [
+        "Yes, during the round",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f047",
+      "kind": "trivia",
+      "title": "The hole is complete when?",
+      "body": "The ball is holed",
+      "source": "Keep",
+      "answer": "The ball is holed",
+      "reveal": true,
+      "choices": [
+        "The ball is holed",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f048",
+      "kind": "trivia",
+      "title": "Preferred lies apply only when?",
+      "body": "The committee posts that local rule",
+      "source": "Keep",
+      "answer": "The committee posts that local rule",
+      "reveal": true,
+      "choices": [
+        "The committee posts that local rule",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f049",
+      "kind": "trivia",
+      "title": "More than 14 clubs at the start brings?",
+      "body": "Penalty strokes",
+      "source": "Keep",
+      "answer": "Penalty strokes",
+      "reveal": true,
+      "choices": [
+        "Penalty strokes",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f050",
+      "kind": "trivia",
+      "title": "A ball marked on the green should be?",
+      "body": "Replaced on the same spot",
+      "source": "Keep",
+      "answer": "Replaced on the same spot",
+      "reveal": true,
+      "choices": [
+        "Replaced on the same spot",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f051",
+      "kind": "legend",
+      "title": "Patty Berg",
+      "body": "A founding LPGA player who helped organize the tour in 1950.",
+      "source": "Keep"
+    },
+    {
+      "id": "f052",
+      "kind": "legend",
+      "title": "Louise Suggs",
+      "body": "An early LPGA star known for ball-striking and competitive longevity.",
+      "source": "Keep"
+    },
+    {
+      "id": "f053",
+      "kind": "legend",
+      "title": "Mickey Wright",
+      "body": "Won 13 majors and is still cited for a model swing.",
+      "source": "Keep"
+    },
+    {
+      "id": "f054",
+      "kind": "legend",
+      "title": "Kathy Whitworth",
+      "body": "Finished with 88 LPGA wins, a mark that stood for decades.",
+      "source": "Keep"
+    },
+    {
+      "id": "f055",
+      "kind": "legend",
+      "title": "Nancy Lopez",
+      "body": "Won five times in 1978 and changed the tour's visibility.",
+      "source": "Keep"
+    },
+    {
+      "id": "f056",
+      "kind": "legend",
+      "title": "Annika Sorenstam",
+      "body": "Won 10 majors and shot 59 at the 2001 Standard Register Ping.",
+      "source": "Keep"
+    },
+    {
+      "id": "f057",
+      "kind": "legend",
+      "title": "Karrie Webb",
+      "body": "A Hall of Fame champion with wins across multiple decades.",
+      "source": "Keep"
+    },
+    {
+      "id": "f058",
+      "kind": "legend",
+      "title": "Lorena Ochoa",
+      "body": "Reached world No. 1 and won two majors.",
+      "source": "Keep"
+    },
+    {
+      "id": "f059",
+      "kind": "legend",
+      "title": "Se Ri Pak",
+      "body": "Her 1998 season opened a new wave of LPGA winners.",
+      "source": "Keep"
+    },
+    {
+      "id": "f060",
+      "kind": "legend",
+      "title": "Juli Inkster",
+      "body": "Won majors in three different decades.",
+      "source": "Keep"
+    },
+    {
+      "id": "f061",
+      "kind": "legend",
+      "title": "Beth Daniel",
+      "body": "Won the 1990 LPGA Championship and later captained.",
+      "source": "Keep"
+    },
+    {
+      "id": "f062",
+      "kind": "legend",
+      "title": "Betsy King",
+      "body": "Won six majors and later became a Solheim Cup captain.",
+      "source": "Keep"
+    },
+    {
+      "id": "f063",
+      "kind": "legend",
+      "title": "Pat Bradley",
+      "body": "Completed the career Grand Slam in 1986.",
+      "source": "Keep"
+    },
+    {
+      "id": "f064",
+      "kind": "legend",
+      "title": "Babe Zaharias",
+      "body": "A founding LPGA figure and multi-sport champion.",
+      "source": "Keep"
+    },
+    {
+      "id": "f065",
+      "kind": "legend",
+      "title": "Carol Mann",
+      "body": "Won the 1965 U.S. Women's Open and later led the LPGA.",
+      "source": "Keep"
+    },
+    {
+      "id": "f066",
+      "kind": "legend",
+      "title": "Mickey Wright's 13",
+      "body": "Wright's 13 majors stood as the LPGA standard for years.",
+      "source": "Keep"
+    },
+    {
+      "id": "f067",
+      "kind": "legend",
+      "title": "Lopez streak",
+      "body": "Lopez won five straight starts during her 1978 rookie season.",
+      "source": "Keep"
+    },
+    {
+      "id": "f068",
+      "kind": "legend",
+      "title": "Sorenstam 59",
+      "body": "A 59 remains one of the rarest scoring rounds in LPGA history.",
+      "source": "Keep"
+    },
+    {
+      "id": "f069",
+      "kind": "legend",
+      "title": "Whitworth longevity",
+      "body": "Whitworth's win total came from years of steady contention, not one season.",
+      "source": "Keep"
+    },
+    {
+      "id": "f070",
+      "kind": "legend",
+      "title": "Inkster decades",
+      "body": "Winning majors in three decades is a test of lasting competitive skill.",
+      "source": "Keep"
+    },
+    {
+      "id": "f071",
+      "kind": "legend",
+      "title": "Solheim Cup",
+      "body": "The Solheim Cup is the team event between LPGA and European players.",
+      "source": "Keep"
+    },
+    {
+      "id": "f072",
+      "kind": "legend",
+      "title": "Major week",
+      "body": "Major weeks reward patience and a clear miss plan.",
+      "source": "Keep"
+    },
+    {
+      "id": "f073",
+      "kind": "legend",
+      "title": "Sunday finish",
+      "body": "Closing a tournament uses the same routine as the first hole.",
+      "source": "Keep"
+    },
+    {
+      "id": "f074",
+      "kind": "legend",
+      "title": "Rookie scoring",
+      "body": "A strong rookie year usually comes from scoring, not just distance.",
+      "source": "Keep"
+    },
+    {
+      "id": "f075",
+      "kind": "legend",
+      "title": "Tour longevity",
+      "body": "Players who last protect sleep, practice quality, and decisions.",
+      "source": "Keep"
+    },
+    {
+      "id": "f076",
+      "kind": "legend",
+      "title": "Hall of Fame path",
+      "body": "LPGA Hall of Fame cases rest on wins, majors, and sustained play.",
+      "source": "Keep"
+    },
+    {
+      "id": "f077",
+      "kind": "legend",
+      "title": "Dinah Shore era",
+      "body": "The Nabisco Dinah Shore became a landmark LPGA major week.",
+      "source": "Keep"
+    },
+    {
+      "id": "f078",
+      "kind": "legend",
+      "title": "Kraft Nabisco",
+      "body": "The event later known as the ANA Inspiration kept the desert major tradition.",
+      "source": "Keep"
+    },
+    {
+      "id": "f079",
+      "kind": "legend",
+      "title": "Women's Open",
+      "body": "The U.S. Women's Open is one of the LPGA's major championships.",
+      "source": "Keep"
+    },
+    {
+      "id": "f080",
+      "kind": "legend",
+      "title": "Evian",
+      "body": "The Evian Championship is a modern LPGA major.",
+      "source": "Keep"
+    },
+    {
+      "id": "f081",
+      "kind": "rules",
+      "title": "Ball moved by wind",
+      "body": "If wind moves a ball at rest after you have addressed it, the ball is usually replaced.",
+      "source": "Keep"
+    },
+    {
+      "id": "f082",
+      "kind": "rules",
+      "title": "Embedded ball",
+      "body": "An embedded ball in the general area may get free relief when the rules conditions are met.",
+      "source": "Keep"
+    },
+    {
+      "id": "f083",
+      "kind": "rules",
+      "title": "Wrong green",
+      "body": "Standing on a wrong green is not allowed. Free relief is required.",
+      "source": "Keep"
+    },
+    {
+      "id": "f084",
+      "kind": "rules",
+      "title": "Animal hole",
+      "body": "A hole made by a burrowing animal can be an abnormal course condition.",
+      "source": "Keep"
+    },
+    {
+      "id": "f085",
+      "kind": "rules",
+      "title": "Loose impediment in a bunker",
+      "body": "You may remove a loose impediment from a bunker. The lie rules still apply.",
+      "source": "Keep"
+    },
+    {
+      "id": "f086",
+      "kind": "rules",
+      "title": "Double hit",
+      "body": "If the club hits the ball twice in one stroke, it usually counts as one stroke.",
+      "source": "Keep"
+    },
+    {
+      "id": "f087",
+      "kind": "rules",
+      "title": "Ball overhanging the hole",
+      "body": "A short wait is allowed to see whether the ball falls in.",
+      "source": "Keep"
+    },
+    {
+      "id": "f088",
+      "kind": "rules",
+      "title": "Caddie advice",
+      "body": "A caddie may give advice during the round.",
+      "source": "Keep"
+    },
+    {
+      "id": "f089",
+      "kind": "rules",
+      "title": "Practice swing in a bunker",
+      "body": "Do not ground the club in a bunker while the ball is still there.",
+      "source": "Keep"
+    },
+    {
+      "id": "f090",
+      "kind": "rules",
+      "title": "Preferred lies",
+      "body": "Preferred lies apply only when the committee posts that local rule.",
+      "source": "Keep"
+    },
+    {
+      "id": "f091",
+      "kind": "rules",
+      "title": "Out of bounds",
+      "body": "A white stake marks the course boundary.",
+      "source": "Keep"
+    },
+    {
+      "id": "f092",
+      "kind": "rules",
+      "title": "Red stakes",
+      "body": "Red stakes mark a penalty area with extra relief options.",
+      "source": "Keep"
+    },
+    {
+      "id": "f093",
+      "kind": "rules",
+      "title": "Yellow stakes",
+      "body": "Yellow stakes mark a penalty area with more limited relief.",
+      "source": "Keep"
+    },
+    {
+      "id": "f094",
+      "kind": "rules",
+      "title": "Ball moved on the green",
+      "body": "If you accidentally move your ball on the green, replace it.",
+      "source": "Keep"
+    },
+    {
+      "id": "f095",
+      "kind": "rules",
+      "title": "Identifying a ball",
+      "body": "You may lift to identify a ball after announcing it, then replace it.",
+      "source": "Keep"
+    },
+    {
+      "id": "f096",
+      "kind": "rules",
+      "title": "Stroke and distance",
+      "body": "Add a penalty stroke and play again from the previous spot.",
+      "source": "Keep"
+    },
+    {
+      "id": "f097",
+      "kind": "rules",
+      "title": "Unplayable ball",
+      "body": "Relief options include stroke and distance, back-on-the-line, and lateral relief.",
+      "source": "Keep"
+    },
+    {
+      "id": "f098",
+      "kind": "rules",
+      "title": "Penalty area",
+      "body": "You may play a ball in a penalty area as it lies, with no penalty.",
+      "source": "Keep"
+    },
+    {
+      "id": "f099",
+      "kind": "rules",
+      "title": "Provisional ball",
+      "body": "If the original ball is found in bounds, the provisional is abandoned.",
+      "source": "Keep"
+    },
+    {
+      "id": "f100",
+      "kind": "rules",
+      "title": "Maximum clubs",
+      "body": "Starting with more than 14 clubs brings penalty strokes.",
+      "source": "Keep"
+    },
+    {
+      "id": "f101",
+      "kind": "rules",
+      "title": "Spectator moves a ball",
+      "body": "If a spectator moves your ball, it is usually replaced.",
+      "source": "Keep"
+    },
+    {
+      "id": "f102",
+      "kind": "rules",
+      "title": "Ball at rest moves",
+      "body": "A ball at rest that moves for no clear reason is often replaced.",
+      "source": "Keep"
+    },
+    {
+      "id": "f103",
+      "kind": "rules",
+      "title": "Mark before lifting",
+      "body": "Mark the ball before lifting it on the putting green.",
+      "source": "Keep"
+    },
+    {
+      "id": "f104",
+      "kind": "rules",
+      "title": "Teeing area",
+      "body": "The tee shot starts from inside the teeing area.",
+      "source": "Keep"
+    },
+    {
+      "id": "f105",
+      "kind": "rules",
+      "title": "Hole complete",
+      "body": "A hole is complete when the ball is holed.",
+      "source": "Keep"
+    },
+    {
+      "id": "f106",
+      "kind": "rules",
+      "title": "Wrong ball",
+      "body": "Playing a wrong ball in stroke play brings a penalty, then the correct ball must be played.",
+      "source": "Keep"
+    },
+    {
+      "id": "f107",
+      "kind": "rules",
+      "title": "Ball in motion deflected",
+      "body": "If a ball in motion is deflected by you or your equipment, a penalty can apply.",
+      "source": "Keep"
+    },
+    {
+      "id": "f108",
+      "kind": "rules",
+      "title": "Drop in the relief area",
+      "body": "A drop is made in the relief area, and the ball must come to rest there.",
+      "source": "Keep"
+    },
+    {
+      "id": "f109",
+      "kind": "rules",
+      "title": "Nearest point of relief",
+      "body": "Free relief from an abnormal condition uses the nearest point of complete relief.",
+      "source": "Keep"
+    },
+    {
+      "id": "f110",
+      "kind": "rules",
+      "title": "Flagstick attended",
+      "body": "You may have the flagstick attended, removed, or left in while putting.",
+      "source": "Keep"
+    },
+    {
+      "id": "f111",
+      "kind": "architecture",
+      "title": "Redan hole",
+      "body": "A redan green is angled and often falls away, rewarding a shaped approach.",
+      "source": "Keep"
+    },
+    {
+      "id": "f112",
+      "kind": "architecture",
+      "title": "Cape hole",
+      "body": "A cape hole asks you to carry a hazard toward a green that juts toward the tee.",
+      "source": "Keep"
+    },
+    {
+      "id": "f113",
+      "kind": "architecture",
+      "title": "Punchbowl green",
+      "body": "A punchbowl green gathers shots toward the center.",
+      "source": "Keep"
+    },
+    {
+      "id": "f114",
+      "kind": "architecture",
+      "title": "Plateau green",
+      "body": "A plateau green sits above the surrounds and sheds poorly struck shots.",
+      "source": "Keep"
+    },
+    {
+      "id": "f115",
+      "kind": "architecture",
+      "title": "Forced carry",
+      "body": "A forced carry over water or waste changes the risk of the tee shot.",
+      "source": "Keep"
+    },
+    {
+      "id": "f116",
+      "kind": "architecture",
+      "title": "Dogleg",
+      "body": "A dogleg rewards a tee shot that opens the best angle, not just the longest one.",
+      "source": "Keep"
+    },
+    {
+      "id": "f117",
+      "kind": "architecture",
+      "title": "False front",
+      "body": "A false front rejects shots that land short and roll back.",
+      "source": "Keep"
+    },
+    {
+      "id": "f118",
+      "kind": "architecture",
+      "title": "Run-off",
+      "body": "A run-off area sends a shot that lands hot away from the hole.",
+      "source": "Keep"
+    },
+    {
+      "id": "f119",
+      "kind": "architecture",
+      "title": "Alister Mackenzie",
+      "body": "Mackenzie designed courses that use natural ground and wide playing angles.",
+      "source": "Keep"
+    },
+    {
+      "id": "f120",
+      "kind": "architecture",
+      "title": "Donald Ross",
+      "body": "Ross greens often sit on plateaus with closely mown surrounds.",
+      "source": "Keep"
+    },
+    {
+      "id": "f121",
+      "kind": "architecture",
+      "title": "Pete Dye",
+      "body": "Dye courses often use pot bunkers and bold carries.",
+      "source": "Keep"
+    },
+    {
+      "id": "f122",
+      "kind": "architecture",
+      "title": "A. W. Tillinghast",
+      "body": "Tillinghast holes often demand a precise angle into the green.",
+      "source": "Keep"
+    },
+    {
+      "id": "f123",
+      "kind": "architecture",
+      "title": "Links golf",
+      "body": "Links courses are firm, windy, and reward a running game.",
+      "source": "Keep"
+    },
+    {
+      "id": "f124",
+      "kind": "architecture",
+      "title": "Parkland",
+      "body": "Parkland courses are tree-lined and usually softer underfoot.",
+      "source": "Keep"
+    },
+    {
+      "id": "f125",
+      "kind": "architecture",
+      "title": "Waste area",
+      "body": "A waste area is not always a bunker, so the club may be grounded.",
+      "source": "Keep"
+    },
+    {
+      "id": "f126",
+      "kind": "architecture",
+      "title": "Pot bunker",
+      "body": "A pot bunker is small, deep, and often a full-shot escape.",
+      "source": "Keep"
+    },
+    {
+      "id": "f127",
+      "kind": "architecture",
+      "title": "Fairway bunker",
+      "body": "A fairway bunker asks for enough club to clear the lip.",
+      "source": "Keep"
+    },
+    {
+      "id": "f128",
+      "kind": "architecture",
+      "title": "Collection area",
+      "body": "A collection area gathers balls below a green.",
+      "source": "Keep"
+    },
+    {
+      "id": "f129",
+      "kind": "architecture",
+      "title": "Punchbowl approach",
+      "body": "Landing short of a punchbowl can feed the ball toward the hole.",
+      "source": "Keep"
+    },
+    {
+      "id": "f130",
+      "kind": "architecture",
+      "title": "Redan tee shot",
+      "body": "On a redan, the ideal tee shot often starts away from the green and curves in.",
+      "source": "Keep"
+    },
+    {
+      "id": "f131",
+      "kind": "architecture",
+      "title": "Island green",
+      "body": "An island green is surrounded by water and asks for a committed carry.",
+      "source": "Keep"
+    },
+    {
+      "id": "f132",
+      "kind": "architecture",
+      "title": "Split fairway",
+      "body": "A split fairway offers two routes with different angles.",
+      "source": "Keep"
+    },
+    {
+      "id": "f133",
+      "kind": "architecture",
+      "title": "Plateau miss",
+      "body": "Missing a plateau green short often leaves a delicate pitch.",
+      "source": "Keep"
+    },
+    {
+      "id": "f134",
+      "kind": "architecture",
+      "title": "Cape risk",
+      "body": "The safe cape line is the one that still leaves a full shot.",
+      "source": "Keep"
+    },
+    {
+      "id": "f135",
+      "kind": "architecture",
+      "title": "Punchbowl surround",
+      "body": "Short grass around a punchbowl can feed a shot back toward the hole.",
+      "source": "Keep"
+    },
+    {
+      "id": "f136",
+      "kind": "architecture",
+      "title": "Bierman carry",
+      "body": "A long carry over a hazard asks for a committed club, not a hopeful swing.",
+      "source": "Keep"
+    },
+    {
+      "id": "f137",
+      "kind": "architecture",
+      "title": "Hogsback fairway",
+      "body": "A hogsback fairway sheds shots to either side.",
+      "source": "Keep"
+    },
+    {
+      "id": "f138",
+      "kind": "architecture",
+      "title": "Valley green",
+      "body": "A green in a valley can gather shots that land short.",
+      "source": "Keep"
+    },
+    {
+      "id": "f139",
+      "kind": "architecture",
+      "title": "Thumbprint green",
+      "body": "A thumbprint green has a small central hollow that holds a well-struck shot.",
+      "source": "Keep"
+    },
+    {
+      "id": "f140",
+      "kind": "architecture",
+      "title": "Redan Miss",
+      "body": "Missing a redan on the high side often leaves a long, sloping putt.",
+      "source": "Keep"
+    },
+    {
+      "id": "f141",
+      "kind": "physics",
+      "title": "Backspin",
+      "body": "Grooves and a descending strike create backspin that helps a wedge stop.",
+      "source": "Keep"
+    },
+    {
+      "id": "f142",
+      "kind": "physics",
+      "title": "Launch angle",
+      "body": "A higher launch with enough spin holds a green. Too much spin balloons into wind.",
+      "source": "Keep"
+    },
+    {
+      "id": "f143",
+      "kind": "physics",
+      "title": "Smash factor",
+      "body": "Smash factor is ball speed divided by clubhead speed.",
+      "source": "Keep"
+    },
+    {
+      "id": "f144",
+      "kind": "physics",
+      "title": "Clubhead speed",
+      "body": "More clubhead speed raises distance only if strike quality holds.",
+      "source": "Keep"
+    },
+    {
+      "id": "f145",
+      "kind": "physics",
+      "title": "Angle of attack",
+      "body": "Irons usually strike down. A driver often strikes slightly up.",
+      "source": "Keep"
+    },
+    {
+      "id": "f146",
+      "kind": "physics",
+      "title": "Gear effect",
+      "body": "Off-center hits can curve the ball because of gear effect.",
+      "source": "Keep"
+    },
+    {
+      "id": "f147",
+      "kind": "physics",
+      "title": "Dimples",
+      "body": "Dimples reduce drag and help the ball fly farther than a smooth sphere.",
+      "source": "Keep"
+    },
+    {
+      "id": "f148",
+      "kind": "physics",
+      "title": "Groove wear",
+      "body": "Worn grooves reduce spin, especially from rough.",
+      "source": "Keep"
+    },
+    {
+      "id": "f149",
+      "kind": "physics",
+      "title": "Ball compression",
+      "body": "Compression affects feel and, with speed, launch and spin.",
+      "source": "Keep"
+    },
+    {
+      "id": "f150",
+      "kind": "physics",
+      "title": "Loft",
+      "body": "More loft launches the ball higher and usually adds spin.",
+      "source": "Keep"
+    },
+    {
+      "id": "f151",
+      "kind": "physics",
+      "title": "Lie angle",
+      "body": "Lie angle affects start direction, especially on short irons.",
+      "source": "Keep"
+    },
+    {
+      "id": "f152",
+      "kind": "physics",
+      "title": "Shaft flex",
+      "body": "Shaft flex changes feel and timing more than raw distance for most players.",
+      "source": "Keep"
+    },
+    {
+      "id": "f153",
+      "kind": "physics",
+      "title": "Center strike",
+      "body": "A center strike transfers energy more efficiently than a toe or heel strike.",
+      "source": "Keep"
+    },
+    {
+      "id": "f154",
+      "kind": "physics",
+      "title": "Rough flyer",
+      "body": "Grass between the face and the ball can reduce spin and send a flyer.",
+      "source": "Keep"
+    },
+    {
+      "id": "f155",
+      "kind": "physics",
+      "title": "Wet face",
+      "body": "Water on the face can cut spin and change distance.",
+      "source": "Keep"
+    },
+    {
+      "id": "f156",
+      "kind": "physics",
+      "title": "Altitude",
+      "body": "Thinner air at altitude usually adds carry.",
+      "source": "Keep"
+    },
+    {
+      "id": "f157",
+      "kind": "physics",
+      "title": "Temperature",
+      "body": "Cold air is denser, so the ball usually flies shorter.",
+      "source": "Keep"
+    },
+    {
+      "id": "f158",
+      "kind": "physics",
+      "title": "Humidity",
+      "body": "Humidity has a smaller effect than temperature and altitude.",
+      "source": "Keep"
+    },
+    {
+      "id": "f159",
+      "kind": "physics",
+      "title": "Rollout",
+      "body": "Firm fairways add rollout after the ball lands.",
+      "source": "Keep"
+    },
+    {
+      "id": "f160",
+      "kind": "physics",
+      "title": "Spin loft",
+      "body": "Spin loft is the gap between dynamic loft and angle of attack.",
+      "source": "Keep"
+    },
+    {
+      "id": "f161",
+      "kind": "physics",
+      "title": "Wind layers",
+      "body": "Wind at ball height can differ from wind at ground level.",
+      "source": "Keep"
+    },
+    {
+      "id": "f162",
+      "kind": "physics",
+      "title": "Sidehill lie",
+      "body": "A sidehill lie changes start direction and balance.",
+      "source": "Keep"
+    },
+    {
+      "id": "f163",
+      "kind": "physics",
+      "title": "Uphill lie",
+      "body": "An uphill lie adds loft and usually reduces roll.",
+      "source": "Keep"
+    },
+    {
+      "id": "f164",
+      "kind": "physics",
+      "title": "Downhill lie",
+      "body": "A downhill lie reduces loft and can add roll.",
+      "source": "Keep"
+    },
+    {
+      "id": "f165",
+      "kind": "physics",
+      "title": "Flyer lie",
+      "body": "A flyer comes out hot with less spin.",
+      "source": "Keep"
+    },
+    {
+      "id": "f166",
+      "kind": "physics",
+      "title": "Groove direction",
+      "body": "Grooves are cut to grab the ball and start spin.",
+      "source": "Keep"
+    },
+    {
+      "id": "f167",
+      "kind": "physics",
+      "title": "Toe strike",
+      "body": "A toe strike on a driver often starts left and curves for a right-handed player.",
+      "source": "Keep"
+    },
+    {
+      "id": "f168",
+      "kind": "physics",
+      "title": "Heel strike",
+      "body": "A heel strike often loses speed and can start the ball offline.",
+      "source": "Keep"
+    },
+    {
+      "id": "f169",
+      "kind": "physics",
+      "title": "Low point",
+      "body": "Iron contact is cleaner when the low point is just after the ball.",
+      "source": "Keep"
+    },
+    {
+      "id": "f170",
+      "kind": "physics",
+      "title": "Descent angle",
+      "body": "A steeper descent helps a wedge hold a firm green.",
+      "source": "Keep"
+    },
+    {
+      "id": "f171",
+      "kind": "habit",
+      "title": "Pre-shot routine",
+      "body": "Tour players use the same routine length so the swing starts the same way under pressure.",
+      "source": "Keep"
+    },
+    {
+      "id": "f172",
+      "kind": "habit",
+      "title": "Target first",
+      "body": "They pick a specific target before naming the club.",
+      "source": "Keep"
+    },
+    {
+      "id": "f173",
+      "kind": "habit",
+      "title": "One swing thought",
+      "body": "Most keep one simple cue, not a list of mechanics.",
+      "source": "Keep"
+    },
+    {
+      "id": "f174",
+      "kind": "habit",
+      "title": "Walk pace",
+      "body": "A steady walk between shots keeps tempo and heart rate even.",
+      "source": "Keep"
+    },
+    {
+      "id": "f175",
+      "kind": "habit",
+      "title": "Miss plan",
+      "body": "They decide the acceptable miss before the swing.",
+      "source": "Keep"
+    },
+    {
+      "id": "f176",
+      "kind": "habit",
+      "title": "Warm-up order",
+      "body": "Many start with wedges and finish with the club they will hit first.",
+      "source": "Keep"
+    },
+    {
+      "id": "f177",
+      "kind": "habit",
+      "title": "Green reading",
+      "body": "They read speed first, then line.",
+      "source": "Keep"
+    },
+    {
+      "id": "f178",
+      "kind": "habit",
+      "title": "Acceptance",
+      "body": "After a miss they reset. They do not rewrite the whole plan.",
+      "source": "Keep"
+    },
+    {
+      "id": "f179",
+      "kind": "habit",
+      "title": "Practice scoring",
+      "body": "They score practice blocks instead of only counting balls.",
+      "source": "Keep"
+    },
+    {
+      "id": "f180",
+      "kind": "habit",
+      "title": "Hydration",
+      "body": "They drink on a schedule, not only when thirsty.",
+      "source": "Keep"
+    },
+    {
+      "id": "f181",
+      "kind": "habit",
+      "title": "Yardage book",
+      "body": "They use actual numbers, not hoped-for carries.",
+      "source": "Keep"
+    },
+    {
+      "id": "f182",
+      "kind": "habit",
+      "title": "Wind check",
+      "body": "They recheck wind on exposed holes.",
+      "source": "Keep"
+    },
+    {
+      "id": "f183",
+      "kind": "habit",
+      "title": "Lag practice",
+      "body": "They practice leaving long putts inside tap-in range.",
+      "source": "Keep"
+    },
+    {
+      "id": "f184",
+      "kind": "habit",
+      "title": "Bunker routine",
+      "body": "They rehearse the splash before stepping in.",
+      "source": "Keep"
+    },
+    {
+      "id": "f185",
+      "kind": "habit",
+      "title": "First tee",
+      "body": "They treat the first tee like any other shot, with the full routine.",
+      "source": "Keep"
+    },
+    {
+      "id": "f186",
+      "kind": "habit",
+      "title": "Between rounds",
+      "body": "They recover with food, fluid, and sleep, not extra range balls.",
+      "source": "Keep"
+    },
+    {
+      "id": "f187",
+      "kind": "habit",
+      "title": "Caddie talk",
+      "body": "They ask for a number and a wind, then make the decision.",
+      "source": "Keep"
+    },
+    {
+      "id": "f188",
+      "kind": "habit",
+      "title": "Commit",
+      "body": "Once the club is chosen, they commit to that shot.",
+      "source": "Keep"
+    },
+    {
+      "id": "f189",
+      "kind": "habit",
+      "title": "Short memory",
+      "body": "They judge the process of the last shot, then move on.",
+      "source": "Keep"
+    },
+    {
+      "id": "f190",
+      "kind": "habit",
+      "title": "Closing routine",
+      "body": "On the last holes they keep the same routine, not a faster one.",
+      "source": "Keep"
+    },
+    {
+      "id": "f191",
+      "kind": "habit",
+      "title": "One-ball practice",
+      "body": "Tournament practice uses one ball and a full routine.",
+      "source": "Keep"
+    },
+    {
+      "id": "f192",
+      "kind": "habit",
+      "title": "Honest scorecard",
+      "body": "They write the real score, then the lesson.",
+      "source": "Keep"
+    },
+    {
+      "id": "f193",
+      "kind": "habit",
+      "title": "Scored finish",
+      "body": "They end practice with a scored set, not random swings.",
+      "source": "Keep"
+    },
+    {
+      "id": "f194",
+      "kind": "habit",
+      "title": "Breakfast timing",
+      "body": "They eat early enough that the first tee is not rushed.",
+      "source": "Keep"
+    },
+    {
+      "id": "f195",
+      "kind": "habit",
+      "title": "Phone away",
+      "body": "Phones stay away during the practice block.",
+      "source": "Keep"
+    },
+    {
+      "id": "f196",
+      "kind": "habit",
+      "title": "Same ball mark",
+      "body": "They mark the ball the same way so the line stays consistent.",
+      "source": "Keep"
+    },
+    {
+      "id": "f197",
+      "kind": "habit",
+      "title": "Club cover habit",
+      "body": "They cover and uncover clubs the same way to keep the bag quiet.",
+      "source": "Keep"
+    },
+    {
+      "id": "f198",
+      "kind": "habit",
+      "title": "Practice window",
+      "body": "They protect a start time instead of waiting for a perfect mood.",
+      "source": "Keep"
+    },
+    {
+      "id": "f199",
+      "kind": "habit",
+      "title": "One decision",
+      "body": "They make the club decision before the rehearsal swing.",
+      "source": "Keep"
+    },
+    {
+      "id": "f200",
+      "kind": "habit",
+      "title": "Walk-off",
+      "body": "After a poor shot they walk to the ball before judging the round.",
+      "source": "Keep"
+    },
+    {
+      "id": "f201",
+      "kind": "poll",
+      "title": "Par 3, 155 yards, wind into.",
+      "body": "Into the wind, take the extra club and swing smooth.",
+      "source": "Keep",
+      "choices": [
+        "7-iron",
+        "6-iron",
+        "8-iron"
+      ],
+      "answer": "6-iron",
+      "reveal": true
+    },
+    {
+      "id": "f202",
+      "kind": "poll",
+      "title": "Par 4, water right, pin tucked right.",
+      "body": "The fat side leaves the easier next shot.",
+      "source": "Keep",
+      "choices": [
+        "Driver at the water",
+        "Fairway wood to the fat side",
+        "Go at the pin"
+      ],
+      "answer": "Fairway wood to the fat side",
+      "reveal": true
+    },
+    {
+      "id": "f203",
+      "kind": "poll",
+      "title": "Greenside bunker, hole 8 yards on.",
+      "body": "A standard splash is the high-percentage bunker shot.",
+      "source": "Keep",
+      "choices": [
+        "Lob it high",
+        "Standard splash",
+        "Putt from the sand"
+      ],
+      "answer": "Standard splash",
+      "reveal": true
+    },
+    {
+      "id": "f204",
+      "kind": "poll",
+      "title": "Long lag, 40 feet, downhill.",
+      "body": "Speed first. Leave the next putt short and simple.",
+      "source": "Keep",
+      "choices": [
+        "Blast it to the hole",
+        "Die it to tap-in range",
+        "Putt past for a comeback"
+      ],
+      "answer": "Die it to tap-in range",
+      "reveal": true
+    },
+    {
+      "id": "f205",
+      "kind": "poll",
+      "title": "Tight lie, short-sided.",
+      "body": "If the lie is tight, a lower shot is usually safer.",
+      "source": "Keep",
+      "choices": [
+        "Flop shot",
+        "Bump and run",
+        "Full wedge"
+      ],
+      "answer": "Bump and run",
+      "reveal": true
+    },
+    {
+      "id": "f206",
+      "kind": "poll",
+      "title": "Par 5, 230 to a back pin.",
+      "body": "A known wedge yardage beats a forced long shot.",
+      "source": "Keep",
+      "choices": [
+        "Go for it",
+        "Lay up to a full wedge",
+        "Punch a hybrid sideways"
+      ],
+      "answer": "Lay up to a full wedge",
+      "reveal": true
+    },
+    {
+      "id": "f207",
+      "kind": "poll",
+      "title": "Tee shot, out of bounds left.",
+      "body": "Take the penalty side out of play.",
+      "source": "Keep",
+      "choices": [
+        "Aim at the left edge",
+        "Aim center-right",
+        "Driver as hard as possible"
+      ],
+      "answer": "Aim center-right",
+      "reveal": true
+    },
+    {
+      "id": "f208",
+      "kind": "poll",
+      "title": "Wet rough, 40 yards.",
+      "body": "Wet rough grabs the club. A firmer strike gets the ball out.",
+      "source": "Keep",
+      "choices": [
+        "Hard sand wedge",
+        "Soft lob",
+        "Putter"
+      ],
+      "answer": "Hard sand wedge",
+      "reveal": true
+    },
+    {
+      "id": "f209",
+      "kind": "poll",
+      "title": "Downhill putt, 8 feet.",
+      "body": "Downhill, die the ball so a miss stays close.",
+      "source": "Keep",
+      "choices": [
+        "Firm",
+        "Die it at the front edge",
+        "Lag past"
+      ],
+      "answer": "Die it at the front edge",
+      "reveal": true
+    },
+    {
+      "id": "f210",
+      "kind": "poll",
+      "title": "Into the grain chip.",
+      "body": "Into the grain, the ball comes out slower, so strike it firmly.",
+      "source": "Keep",
+      "choices": [
+        "Soft hands",
+        "Firm strike",
+        "Putt"
+      ],
+      "answer": "Firm strike",
+      "reveal": true
+    },
+    {
+      "id": "f211",
+      "kind": "poll",
+      "title": "Uphill lie, 140 yards.",
+      "body": "Uphill adds effective yardage.",
+      "source": "Keep",
+      "choices": [
+        "Same club",
+        "One more club",
+        "One less club"
+      ],
+      "answer": "One more club",
+      "reveal": true
+    },
+    {
+      "id": "f212",
+      "kind": "poll",
+      "title": "Downhill putt, fast green.",
+      "body": "A fast downhill putt needs soft speed.",
+      "source": "Keep",
+      "choices": [
+        "Firm",
+        "Soft",
+        "Lag well past"
+      ],
+      "answer": "Soft",
+      "reveal": true
+    },
+    {
+      "id": "f213",
+      "kind": "poll",
+      "title": "Short-sided chip, tight lie.",
+      "body": "A tight lie favors a lower, simpler shot.",
+      "source": "Keep",
+      "choices": [
+        "Flop",
+        "Bump",
+        "Full lob"
+      ],
+      "answer": "Bump",
+      "reveal": true
+    },
+    {
+      "id": "f214",
+      "kind": "poll",
+      "title": "Par 3 over water, swirling wind.",
+      "body": "Center green is the scoring miss.",
+      "source": "Keep",
+      "choices": [
+        "Hero line",
+        "Center green",
+        "Lay up short of water"
+      ],
+      "answer": "Center green",
+      "reveal": true
+    },
+    {
+      "id": "f215",
+      "kind": "poll",
+      "title": "Fairway bunker, 170 to the green.",
+      "body": "Get back in play to a known number.",
+      "source": "Keep",
+      "choices": [
+        "Go for the green",
+        "Advance to a full wedge",
+        "Chip sideways"
+      ],
+      "answer": "Advance to a full wedge",
+      "reveal": true
+    },
+    {
+      "id": "f216",
+      "kind": "poll",
+      "title": "Pin tucked behind a bunker, 120 yards.",
+      "body": "The tucked pin makes the short side the costly miss.",
+      "source": "Keep",
+      "choices": [
+        "At the pin",
+        "Center green",
+        "Short of the bunker"
+      ],
+      "answer": "Center green",
+      "reveal": true
+    },
+    {
+      "id": "f217",
+      "kind": "poll",
+      "title": "Firm green, 90 yards, pin front.",
+      "body": "On a firm green, land it short of a front pin and let it release.",
+      "source": "Keep",
+      "choices": [
+        "Full lob",
+        "Landing short and releasing",
+        "Punch low"
+      ],
+      "answer": "Landing short and releasing",
+      "reveal": true
+    },
+    {
+      "id": "f218",
+      "kind": "poll",
+      "title": "Tree trouble, 150 to the green.",
+      "body": "Get back in play. A hero shot through trees is the costly miss.",
+      "source": "Keep",
+      "choices": [
+        "Punch out sideways",
+        "Hook under the branches",
+        "Full swing through the gap"
+      ],
+      "answer": "Punch out sideways",
+      "reveal": true
+    },
+    {
+      "id": "f219",
+      "kind": "poll",
+      "title": "Uphill chip, grain with you.",
+      "body": "Uphill with the grain, the ball releases. Soft hands keep it close.",
+      "source": "Keep",
+      "choices": [
+        "Soft hands",
+        "Firm strike",
+        "Putt from off the green"
+      ],
+      "answer": "Soft hands",
+      "reveal": true
+    },
+    {
+      "id": "f220",
+      "kind": "poll",
+      "title": "Long par 4, wind behind.",
+      "body": "Downwind, the fairway still matters more than one extra club.",
+      "source": "Keep",
+      "choices": [
+        "Driver no matter what",
+        "Club that finds the fairway",
+        "Lay up to a wedge always"
+      ],
+      "answer": "Club that finds the fairway",
+      "reveal": true
+    },
+    {
+      "id": "f221",
+      "kind": "podcast",
+      "title": "314: The Ultimate Guide to Practicing Well (and Build Real Confidence)",
+      "body": "The Mental Golf Show",
+      "source": "Spotify",
+      "uri": "spotify:episode:0KtW9sucuWNRvw7h20r4gA",
+      "url": "https://open.spotify.com/episode/0KtW9sucuWNRvw7h20r4gA",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "show": "The Mental Golf Show"
+    },
+    {
+      "id": "f222",
+      "kind": "podcast",
+      "title": "A New Approach to Golf Psychology w/ Jared Tendler",
+      "body": "The Sweet Spot",
+      "source": "Spotify",
+      "uri": "spotify:episode:34VoCQlTVnpYZT4kWWGFhK",
+      "url": "https://open.spotify.com/episode/34VoCQlTVnpYZT4kWWGFhK",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f67fa2d06b1f2edc0b1bc209f",
+      "show": "The Sweet Spot"
+    },
+    {
+      "id": "f223",
+      "kind": "podcast",
+      "title": "Think better to play better - an exclusive from a world class Sports Psychologist, Martin Perry",
+      "body": "The Only Way Is Golf",
+      "source": "Spotify",
+      "uri": "spotify:episode:4b9Weet4Dan7vhEtve9amp",
+      "url": "https://open.spotify.com/episode/4b9Weet4Dan7vhEtve9amp",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fe8093f7d80a266bcd90d4fb5",
+      "show": "The Only Way Is Golf"
+    },
+    {
+      "id": "f224",
+      "kind": "podcast",
+      "title": "Episode 107: Dr. Rick Sessinghaus \u2013 What comes first the chicken or the egg? Why being in a good flow state is better than thinking positive, How being an expert in swing mechanics AND having a doctorate in psychology is highly beneficial to his clients",
+      "body": "Golf 360",
+      "source": "Spotify",
+      "uri": "spotify:episode:3EEAunRwll12PubZz1TTXE",
+      "url": "https://open.spotify.com/episode/3EEAunRwll12PubZz1TTXE",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fab3a4e8648b58e041c20c9c8",
+      "show": "Golf 360"
+    },
+    {
+      "id": "f225",
+      "kind": "podcast",
+      "title": "316: How Do You Stop Having a Million Swing Thoughts Over the Ball?",
+      "body": "The Mental Golf Show",
+      "source": "Spotify",
+      "uri": "spotify:episode:3xqrPCesn8Soal1MsMyzyM",
+      "url": "https://open.spotify.com/episode/3xqrPCesn8Soal1MsMyzyM",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "show": "The Mental Golf Show"
+    },
+    {
+      "id": "f226",
+      "kind": "podcast",
+      "title": "The Psychology of Resilience | Derek Hough - From The Vault",
+      "body": "Finding Mastery",
+      "source": "Spotify",
+      "uri": "spotify:episode:0g1IEjBwGotbLaWJgWdaRA",
+      "url": "https://open.spotify.com/episode/0g1IEjBwGotbLaWJgWdaRA",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab6772ab000015be3fbfd533f7d1ff99d6fe5c14",
+      "show": "Finding Mastery"
+    },
+    {
+      "id": "f227",
+      "kind": "podcast",
+      "title": "318: How to Stop One Bad Shot From Becoming Three Bad Holes",
+      "body": "The Mental Golf Show",
+      "source": "Spotify",
+      "uri": "spotify:episode:20CMi6xUeTwcjQYTwlHxcT",
+      "url": "https://open.spotify.com/episode/20CMi6xUeTwcjQYTwlHxcT",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "show": "The Mental Golf Show"
+    },
+    {
+      "id": "f228",
+      "kind": "podcast",
+      "title": "The Psychology of Sleep | Dr Michael Breus - The Sleep Doctor",
+      "body": "Finding Mastery",
+      "source": "Spotify",
+      "uri": "spotify:episode:5ZZyxE5QRSmrQQI0xJWcDm",
+      "url": "https://open.spotify.com/episode/5ZZyxE5QRSmrQQI0xJWcDm",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab6772ab000015be1927a4f606c8fc3b1f43ec99",
+      "show": "Finding Mastery"
+    },
+    {
+      "id": "f229",
+      "kind": "trivia",
+      "title": "A sand save is?",
+      "body": "Getting up and down from a bunker",
+      "source": "Keep",
+      "answer": "Getting up and down from a bunker",
+      "reveal": true,
+      "choices": [
+        "Getting up and down from a bunker",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f230",
+      "kind": "trivia",
+      "title": "A greenie is?",
+      "body": "Hitting the green on a par 3",
+      "source": "Keep",
+      "answer": "Hitting the green on a par 3",
+      "reveal": true,
+      "choices": [
+        "Hitting the green on a par 3",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f231",
+      "kind": "trivia",
+      "title": "A stinger is?",
+      "body": "A low, boring iron or wood shot",
+      "source": "Keep",
+      "answer": "A low, boring iron or wood shot",
+      "reveal": true,
+      "choices": [
+        "A low, boring iron or wood shot",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f232",
+      "kind": "trivia",
+      "title": "A bump and run is?",
+      "body": "A low chip that lands and releases",
+      "source": "Keep",
+      "answer": "A low chip that lands and releases",
+      "reveal": true,
+      "choices": [
+        "A low chip that lands and releases",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f233",
+      "kind": "trivia",
+      "title": "A flop shot is?",
+      "body": "A high, soft shot over a short distance",
+      "source": "Keep",
+      "answer": "A high, soft shot over a short distance",
+      "reveal": true,
+      "choices": [
+        "A high, soft shot over a short distance",
+        "A different ruling",
+        "It depends on the pin"
+      ]
+    },
+    {
+      "id": "f234",
+      "kind": "legend",
+      "title": "Wright and Whitworth",
+      "body": "Wright and Whitworth defined two different eras of LPGA winning.",
+      "source": "Keep"
+    },
+    {
+      "id": "f235",
+      "kind": "legend",
+      "title": "Lopez and Pak",
+      "body": "Lopez and Pak each expanded who the LPGA audience included.",
+      "source": "Keep"
+    },
+    {
+      "id": "f236",
+      "kind": "rules",
+      "title": "Ball moved by natural forces",
+      "body": "Wind, water, and gravity can be natural forces. The ruling depends on whether the ball was at rest and whether it was addressed.",
+      "source": "Keep"
+    },
+    {
+      "id": "f237",
+      "kind": "rules",
+      "title": "Immovable obstruction",
+      "body": "A cart path or sprinkler head can give free relief when it interferes with stance or swing.",
+      "source": "Keep"
+    },
+    {
+      "id": "f238",
+      "kind": "architecture",
+      "title": "Redan Green",
+      "body": "A redan green asks the player to use the slope instead of flying the ball straight at the hole.",
+      "source": "Keep"
+    },
+    {
+      "id": "f239",
+      "kind": "architecture",
+      "title": "Cape carry line",
+      "body": "The aggressive cape line only pays when the carry is inside the player's real dispersion.",
+      "source": "Keep"
+    },
+    {
+      "id": "f240",
+      "kind": "physics",
+      "title": "Launch monitor numbers",
+      "body": "Ball speed, launch, and spin explain a shot better than the club name alone.",
+      "source": "Keep"
+    },
+    {
+      "id": "f241",
+      "kind": "physics",
+      "title": "Strike location",
+      "body": "Where the ball meets the face changes both speed and start line.",
+      "source": "Keep"
+    },
+    {
+      "id": "f242",
+      "kind": "habit",
+      "title": "Same pre-round meal",
+      "body": "A repeated pre-round meal removes one more decision from tournament morning.",
+      "source": "Keep"
+    },
+    {
+      "id": "f243",
+      "kind": "habit",
+      "title": "Yardage before the swing",
+      "body": "Confirm the number, then start the routine.",
+      "source": "Keep"
+    },
+    {
+      "id": "f244",
+      "kind": "poll",
+      "title": "Downwind par 3, 160 yards.",
+      "body": "Take the percentage play.",
+      "source": "Keep",
+      "choices": [
+        "More club",
+        "One less club",
+        "Same club, harder swing"
+      ],
+      "answer": "One less club",
+      "reveal": true
+    }
+  ]
+}

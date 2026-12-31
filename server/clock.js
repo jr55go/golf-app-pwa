@@ -1,7 +1,9 @@
 let frozen = null;
 
 export function now() {
-  return frozen ? new Date(frozen.getTime()) : new Date();
+  if (frozen) return new Date(frozen.getTime());
+  if (process.env.KEEP_NOW) return new Date(process.env.KEEP_NOW);
+  return new Date();
 }
 
 export function setNow(value) {
