@@ -634,7 +634,7 @@ export function buildDailyPlan(db, date) {
   return buildAssignedPlan(db, date);
 }
 
-const PLAN_VERSION = 13;
+const PLAN_VERSION = 14;
 
 function cardPlanVersion(payload) {
   try { return JSON.parse(payload).planVersion; } catch { return 0; }

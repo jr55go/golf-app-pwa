@@ -16,7 +16,7 @@ export const PILLARS = [
     goals: ["Focus and present moment awareness", "Mental toughness", "Resilience", "Self-belief", "Accountability", "Consistency and humility", "Adaptability", "Courage and acceptance"],
   },
   {
-    name: "Focus and present moment awareness",
+    name: "Practice and competition",
     goals: ["Time management", "Practice quality", "Tournament preparation", "Tournament routines", "Competitive development", "Professional development", "Performance analysis", "Target accuracy"],
   },
   {
@@ -24,7 +24,7 @@ export const PILLARS = [
     goals: ["Target selection", "Club and shot selection", "Course management and golf IQ", "Environmental assessment", "Course strategy mapping", "Dispersion awareness", "Miss management and recovery", "Golf rules and knowledge"],
   },
   {
-    name: "Course strategy mapping",
+    name: "Ball striking",
     goals: ["Driving accuracy and distance", "Fairway wood accuracy and distance", "Iron accuracy and distance", "Full swing and ball striking", "Swing mechanics", "Shot shaping", "Wedge distance control", "Short game and putting"],
   },
   {

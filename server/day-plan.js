@@ -10,6 +10,7 @@ import {
   buildSessions,
 } from "./plan.js";
 import { RULES_FACTS, formatsFor } from "./element-formats.js";
+import { choiceScenarioFor, scenarioFor } from "./todo-scenarios.js";
 import { pickSpotifyItem, recentSpotifyUris, typeLabel } from "./spotify-select.js";
 
 const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
@@ -1307,7 +1308,7 @@ export function buildAssignedPlan(db, date) {
     card.prescription.when = card.when;
     card.prescription.startMin = card.startMin;
     card.prescription.durationMin = card.durationMin;
-    card.prescription.planVersion = 13;
+    card.prescription.planVersion = 14;
     applyElementFormat(card, date);
     card.prescription.label = String(card.elements[0].title || "").toUpperCase();
     card.prescription.pillar = card.elements[0].pillar;
@@ -1391,21 +1392,22 @@ function applyElementFormat(card, date) {
     rx.headline = "Quick rules quiz";
     rx.what = quiz.question;
   }
+  if (format.widget === "journal" || format.widget === "reframe" || format.widget === "scenario" || format.widget === "visualize") {
+    rx.scenario = scenarioFor(primary.title, format.id, date);
+  }
   if (format.widget === "scenario") {
-    if (!rx.choices) {
-      rx.hole = "Par 4, water right, pin tucked right.";
-      rx.choices = ["Fat left-center of the green", "Go at the pin", "Driver at the water"];
-      rx.answer = "Fat left-center of the green";
-    }
-    if (!rx.explain) {
-      const explains = {
-        "Fat left-center of the green": "The fat side leaves the easiest next shot.",
-        "Take one more club and swing smooth": "Into the wind, extra club and a smooth swing hold the green.",
-        "Lay up to a full wedge": "A full wedge from a known yardage beats a forced long shot.",
-      };
-      rx.explain = explains[rx.answer] || "The safe miss is the scoring miss.";
+    const picked = choiceScenarioFor(primary.title, format.id, date);
+    if (picked) {
+      rx.hole = picked.hole;
+      rx.scenario = picked.hole;
+      rx.choices = picked.choices;
+      rx.answer = picked.answer;
+      rx.explain = picked.explain;
+      rx.question = picked.hole;
     }
   }
+  if (format.thoughtLabel) rx.thoughtLabel = format.thoughtLabel;
+  if (format.cueLabel) rx.cueLabel = format.cueLabel;
   if (format.widget === "plate") {
     rx.plate = ["Protein", "Carbohydrate", "Produce", "Fat"];
     rx.what = "Build the practice-day plate";

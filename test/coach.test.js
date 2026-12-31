@@ -254,6 +254,31 @@ test("every to-do has its own why, and none uses the generic list line", async (
   db.close();
 });
 
+test("writing and decision cards carry a concrete daily scenario", async () => {
+  const { formatsFor, allFormatTitles } = await import("../server/element-formats.js");
+  const { scenarioFor, situationTitles } = await import("../server/todo-scenarios.js");
+  for (const title of allFormatTitles()) {
+    assert.equal(situationTitles().includes(title), true, title);
+    for (const format of formatsFor(title)) {
+      if (format.widget !== "journal" && format.widget !== "reframe" && format.widget !== "scenario") continue;
+      const first = scenarioFor(title, format.id, "2026-06-01");
+      const second = scenarioFor(title, format.id, "2026-06-02");
+      assert.equal(first.length > 24, true, `${title} ${format.id}`);
+      assert.equal(/off the course, before the next session/i.test(first), false, first);
+      assert.notEqual(first, second, `${title} ${format.id}`);
+    }
+  }
+  const wood = scenarioFor("Fairway wood accuracy and distance", "start", "2026-06-01");
+  assert.match(wood, /start line/i);
+  const { db } = tempDb();
+  const plan = buildDailyPlan(db, "2026-06-01");
+  for (const card of plan.cards) {
+    if (!["journal", "reframe", "scenario"].includes(card.prescription.widget)) continue;
+    assert.equal(Boolean(card.prescription.scenario), true, card.prescription.headline);
+  }
+  db.close();
+});
+
 test("no action card uses an in-round stat widget", async () => {
   const { db } = tempDb();
   for (let i = 0; i < 7; i += 1) {
