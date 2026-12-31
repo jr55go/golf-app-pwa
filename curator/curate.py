@@ -16,11 +16,25 @@ import re
 import sqlite3
 import sys
 import time
+
+sys.path.insert(0, os.path.dirname(__file__))
 import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
+
+from relevance import (
+    authored_activity,
+    authored_trivia,
+    kind_for_plan,
+    log_rejection,
+    model_allows,
+    music_allowed,
+    nasa_allowed,
+    plan_for,
+    score_item,
+)
 
 UA = "KeepHarada/1.0 (personal development PWA)"
 STARTED = time.monotonic()
@@ -107,21 +121,7 @@ def is_curiosity(goal: str) -> bool:
 
 
 def kind_for(goal: str, index: int) -> str:
-    text = goal.lower()
-    if is_curiosity(goal):
-        return "science"
-    if re.search(r"rule|knowledge|iq|financial|business|career|sponsor|brand", text):
-        return "trivia" if index % 2 else "reflection"
-    if re.search(r"focus|target|strategy|selection|reading|tough|competitive|closing", text):
-        return "chess"
-    if re.search(r"nutrition|sleep|recovery|mobility|hydration|body|course|green|swing|wedge|putt|driv|iron|short", text):
-        return "image" if index % 3 == 0 else "challenge"
-    if re.search(r"confidence|belief|faith|gratitude|resilien|courage|commit", text):
-        return "music" if index % 2 else "reflection"
-    if re.search(r"professional|tournament|network|coach|equipment", text):
-        return "trivia" if index % 2 else "reflection"
-    cycle = ["reflection", "challenge", "music", "trivia", "image", "chess"]
-    return cycle[index % len(cycle)]
+    return kind_for_plan(plan_for(goal), index)
 
 
 def pick_best(items: list, goal: str, fields: tuple[str, ...], index: int):
@@ -165,7 +165,7 @@ def spotify_token() -> str:
 
 def fetch_trivia():
     rows = []
-    for category in ("21", "17", "9"):
+    for category in ("21", "17"):
         url = env_url("KEEP_TRIVIA_URL", "https://opentdb.com/api.php") + f"?amount=8&category={category}&type=multiple"
         try:
             data = get_json(url)
@@ -333,7 +333,8 @@ def fetch_images(db: sqlite3.Connection):
     by_query = {}
     by_element = {}
     for title in titles:
-        query = IMAGE_QUERIES.get(title) or title
+        plan = plan_for(title) or {}
+        query = ((plan.get("search") or {}).get("openverse")) or IMAGE_QUERIES.get(title) or title
         if timed_out():
             break
         if query not in by_query:
@@ -600,49 +601,80 @@ def ranked_elements(db: sqlite3.Connection):
     return ranked
 
 
+def with_caption(goal: str, payload: dict, fallback: str) -> dict:
+    payload = dict(payload)
+    payload["caption"] = payload.get("caption") or fallback or f"{goal}: take the next committed action toward winning LPGA tournaments."
+    return payload
+
+
+def first_allowed(plan: dict | None, rows: list, source: str, goal: str):
+    for row in rows or []:
+        verdict = score_item(plan, row, source)
+        if not verdict["ok"]:
+            log_rejection(source, goal, verdict["reason"], row.get("question") or row.get("title") or row.get("caption"))
+            continue
+        if not model_allows(row, plan or {"title": goal}):
+            log_rejection(source, goal, "model-no", row.get("question") or row.get("title") or "")
+            continue
+        return row
+    return None
+
+
 def payload_for(kind: str, content: dict, index: int, goal: str, pillar: str = "") -> dict:
-    if kind == "trivia":
-        professional = bool(re.search(r"tournament|competitive|network|coach|financial|sponsor|brand|business|equipment|career|professional", goal, re.I))
-        bank = content.get("trivia") if professional and content.get("trivia") else FALLBACK["trivia"]
-        chosen = pick_best(bank, goal, ("question", "category"), index) or FALLBACK["trivia"][0]
-        return {"kind": kind, **chosen}
-    if kind == "chess":
-        chosen = pick_best(content.get("chess") or [], goal, ("themes",), index) or FALLBACK["chess"][0]
-        if isinstance(chosen.get("themes"), list):
-            chosen = {**chosen, "themes": chosen["themes"]}
-        return {"kind": kind, **chosen}
-    if kind == "science" and is_curiosity(goal):
-        chosen = pick_best(content.get("science") or [], goal, ("title", "explanation"), index) or FALLBACK["science"][0]
-        return {"kind": kind, **chosen}
-    if kind == "science":
+    plan = plan_for(goal, pillar)
+    activity = authored_activity(plan, index, kind)
+    if kind == "trivia" and "trivia" in ((plan or {}).get("apis") or []):
+        hit = first_allowed(plan, content.get("trivia") or [], "trivia", goal)
+        chosen = hit or authored_trivia(plan, index)
+        return with_caption(goal, {"kind": "trivia", **chosen}, f"{goal}: answer this question, then train.")
+    if kind == "chess" and (plan or {}).get("lichess"):
+        puzzle = first_allowed(plan, content.get("chess") or [], "lichess", goal)
+        if puzzle:
+            return with_caption(goal, {"kind": "chess", **puzzle}, f"{goal}: use this puzzle as decision training.")
         kind = "reflection"
+        activity = authored_activity(plan, index, "reflection")
+    if kind == "science" and "nasa" in ((plan or {}).get("apis") or []):
+        item = first_allowed(plan, [row for row in (content.get("science") or []) if nasa_allowed(plan, row)], "nasa", goal)
+        if item:
+            return with_caption(goal, {"kind": "science", **item}, f"{goal}: use this image, then return to the next action.")
+        kind = "reflection"
+        activity = authored_activity(plan, index, "reflection")
     image = ((content.get("images") or {}).get("byElement") or {}).get(goal)
-    if kind == "image" and image:
-        return {"kind": kind, **image}
     if kind == "image":
-        return {"kind": "image", "layout": "type", "caption": goal, "credit": "", "source": "Keep", "prompt": goal}
-    if kind == "challenge":
-        return {
-            "kind": kind,
-            "prompt": f"Complete one scored set for {goal}. Record the result before you leave the card.",
-            "seconds": 90,
-            "source": (image or {}).get("source") or "Keep",
-            "imageUrl": (image or {}).get("imageUrl") or "",
-            "credit": (image or {}).get("credit") or "",
-            "url": (image or {}).get("url") or "",
-            "caption": (image or {}).get("caption") or goal,
-        }
-    if kind == "music":
+        if image and score_item(plan, image, "openverse")["ok"] and model_allows(image, plan or {"title": goal}):
+            return with_caption(goal, {"kind": "image", **image}, f"{goal}: use this image, then do the next rep.")
+        if image:
+            log_rejection("openverse", goal, score_item(plan, image, "openverse")["reason"], image.get("caption"))
+        fallback = authored_activity(plan, index, "challenge")
+        return with_caption(goal, {"kind": "challenge", "prompt": fallback.get("prompt"), "caption": fallback.get("caption"), "source": "Keep", "checkin": fallback.get("checkin") or "", "timed": bool(fallback.get("timed")), "seconds": fallback.get("seconds") or 0}, fallback.get("caption"))
+    if kind == "music" and music_allowed(plan):
         linked = [row for row in (content.get("music") or []) if row.get("uri") and (not row.get("pillar") or row.get("pillar") == pillar)]
-        chosen = (linked[index % len(linked)] if linked else None) or SPOTIFY_TRACKS.get(pillar) or {
-            "title": "Practice with one steady track",
+        chosen = linked[index % len(linked)] if linked else SPOTIFY_TRACKS.get(pillar) or {
+            "title": "Deep Focus",
             "artist": "Spotify",
             "artwork": "",
-            "url": "https://open.spotify.com",
+            "url": "https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ",
+            "uri": "spotify:playlist:37i9dQZF1DWZeKCadgRdKQ",
             "source": "Spotify",
         }
-        return {"kind": kind, **chosen}
-    return {"kind": "reflection", "prompt": f"Where did {goal} show up today, and what is the next honest action?", "source": "Keep"}
+        return with_caption(goal, {"kind": "music", **chosen}, f"{goal}: play this, then start the routine.")
+    if kind == "challenge" or activity.get("kind") == "challenge":
+        return with_caption(goal, {
+            "kind": "challenge",
+            "prompt": activity.get("prompt"),
+            "caption": activity.get("caption"),
+            "source": "Keep",
+            "checkin": activity.get("checkin") or "",
+            "targetOz": activity.get("targetOz") or 0,
+            "timed": bool(activity.get("timed")),
+            "seconds": activity.get("seconds") or 0 if activity.get("timed") else 0,
+        }, activity.get("caption"))
+    return with_caption(goal, {
+        "kind": "reflection",
+        "prompt": activity.get("prompt"),
+        "caption": activity.get("caption"),
+        "source": "Keep",
+    }, activity.get("caption"))
 
 
 def write_feed(db: sqlite3.Connection, date: str, content: dict) -> int:

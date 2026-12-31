@@ -24,6 +24,7 @@ const state = {
   chess: {},
   trivia: {},
   timers: {},
+  ounces: {},
   expanded: {},
   playing: false,
   pullStart: 0,
@@ -117,13 +118,14 @@ function applyTheme(theme) {
 
 function captionFor(card) {
   const payload = card.payload || {};
+  if (payload.caption) return payload.caption;
   if (card.kind === "trivia") return payload.question || card.element.title;
-  if (card.kind === "chess") return `Puzzle ${payload.rating || ""}`.trim();
+  if (card.kind === "chess") return `${card.element.title}: decision training.`;
   if (card.kind === "music") return `${payload.title || "Track"} · ${payload.artist || ""}`.trim();
   if (card.kind === "science") return payload.title || card.element.title;
   if (card.kind === "reflection") return payload.prompt || card.element.title;
   if (card.kind === "challenge") return payload.prompt || card.element.title;
-  return payload.caption || payload.prompt || card.element.title;
+  return payload.prompt || card.element.title;
 }
 
 function creditFor(card) {
@@ -202,14 +204,34 @@ function stageFor(card) {
       </div>`;
   }
   if (card.kind === "challenge") {
-    const left = state.timers[card.id]?.left ?? payload.seconds ?? 90;
+    if (payload.checkin === "ounces") {
+      const logged = state.ounces[card.id] || 0;
+      const target = payload.targetOz || 80;
+      return `
+        <div class="stage">
+          <p class="prompt">${escapeHtml(payload.prompt || card.element.title)}</p>
+          <p class="ounces">${logged} / ${target} oz</p>
+          <div class="timer-actions">
+            <button data-oz="${card.id}" data-add="8" type="button">+8 oz</button>
+            <button data-oz="${card.id}" data-add="20" type="button">+20 oz</button>
+          </div>
+        </div>`;
+    }
+    if (payload.timed) {
+      const left = state.timers[card.id]?.left ?? payload.seconds ?? 180;
+      return `
+        <div class="stage">
+          <p class="prompt">${escapeHtml(payload.prompt || card.element.title)}</p>
+          <div class="timer" data-timer="${card.id}">${formatTime(left)}</div>
+          <div class="timer-actions">
+            <button data-timer-toggle="${card.id}" type="button">${state.timers[card.id]?.running ? "Pause" : "Start"}</button>
+            <button data-timer-reset="${card.id}" type="button">Reset</button>
+          </div>
+        </div>`;
+    }
     return `
       <div class="stage">
-        <div class="timer" data-timer="${card.id}">${formatTime(left)}</div>
-        <div class="timer-actions">
-          <button data-timer-toggle="${card.id}" type="button">${state.timers[card.id]?.running ? "Pause" : "Start"}</button>
-          <button data-timer-reset="${card.id}" type="button">Reset</button>
-        </div>
+        <p class="prompt">${escapeHtml(payload.prompt || card.element.title)}</p>
       </div>`;
   }
   if (card.kind === "science") {
@@ -434,6 +456,13 @@ feedEl.addEventListener("click", (event) => {
   const choice = event.target.closest("[data-choice]");
   const square = event.target.closest("[data-sq]");
   const play = event.target.closest("[data-play]");
+  const ounces = event.target.closest("[data-oz]");
+  if (ounces) {
+    const id = Number(ounces.dataset.oz);
+    state.ounces[id] = (state.ounces[id] || 0) + Number(ounces.dataset.add || 0);
+    renderFeed();
+    return;
+  }
   const toggle = event.target.closest("[data-timer-toggle]");
   const reset = event.target.closest("[data-timer-reset]");
   if (event.target.closest("a, textarea, input")) return;

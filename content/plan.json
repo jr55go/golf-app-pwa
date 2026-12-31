@@ -1,0 +1,2933 @@
+{
+  "centralGoal": "Win multiple LPGA tournaments",
+  "reviewed": true,
+  "elements": [
+    {
+      "pillar": "Body",
+      "title": "Nutrition",
+      "kinds": [
+        "challenge",
+        "reflection",
+        "trivia",
+        "image"
+      ],
+      "apis": [
+        "trivia",
+        "openverse"
+      ],
+      "keywords": [
+        "nutrition",
+        "meal",
+        "food",
+        "protein",
+        "eat",
+        "diet",
+        "fuel"
+      ],
+      "search": {
+        "trivia": "nutrition meal protein athlete",
+        "openverse": "healthy meal athlete nutrition"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Nutrition: plate a practice-day meal with protein, carbs, and produce.",
+          "prompt": "Build one plate for today's session: protein, carbohydrate, and produce.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Nutrition: write what you will eat within an hour after training.",
+          "prompt": "What will you eat within an hour after today's work?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Nutrition: pack tomorrow's food before the evening.",
+          "prompt": "Pack tomorrow's practice food before tonight.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "trivia",
+          "caption": "Nutrition: answer one fueling question before you train.",
+          "prompt": "Answer the nutrition question, then train.",
+          "source": "Keep"
+        }
+      ],
+      "triviaCategories": [
+        17
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Body",
+      "title": "Hydration",
+      "kinds": [
+        "challenge",
+        "challenge",
+        "reflection",
+        "trivia"
+      ],
+      "apis": [
+        "trivia"
+      ],
+      "keywords": [
+        "hydration",
+        "water",
+        "fluid",
+        "drink",
+        "ounce",
+        "electrolyte"
+      ],
+      "search": {
+        "trivia": "hydration water fluid athlete"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Hydration: drink 20 oz before your range session.",
+          "prompt": "Log ounces toward today's 80 oz target. Start with 20 oz before the range.",
+          "source": "Keep",
+          "checkin": "ounces",
+          "targetOz": 80
+        },
+        {
+          "kind": "reflection",
+          "caption": "Hydration: check urine color once and correct if needed.",
+          "prompt": "If urine is dark, drink water now and note the correction.",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Hydration: carry a bottle through the full session.",
+          "prompt": "Keep a bottle with you for every practice block and log the ounces.",
+          "source": "Keep",
+          "checkin": "ounces",
+          "targetOz": 80
+        },
+        {
+          "kind": "trivia",
+          "caption": "Hydration: answer one fluid question before practice.",
+          "prompt": "Answer the hydration question.",
+          "source": "Keep"
+        }
+      ],
+      "triviaCategories": [
+        17
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Body",
+      "title": "Recovery",
+      "kinds": [
+        "challenge",
+        "reflection",
+        "music",
+        "trivia"
+      ],
+      "apis": [
+        "trivia",
+        "spotify"
+      ],
+      "keywords": [
+        "recovery",
+        "rest",
+        "stretch",
+        "foam",
+        "sore",
+        "sleep"
+      ],
+      "search": {
+        "trivia": "recovery rest muscle athlete",
+        "spotify": "calm recovery"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Recovery: take 10 quiet minutes after practice.",
+          "prompt": "Do 10 quiet recovery minutes after the session.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Recovery: log how the body feels before bed.",
+          "prompt": "Write how the body feels tonight.",
+          "source": "Keep"
+        },
+        {
+          "kind": "music",
+          "caption": "Recovery: use a wind-down track after training.",
+          "prompt": "Play the recovery playlist, then stop.",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Recovery: foam roll the areas that worked hardest.",
+          "prompt": "Foam roll or stretch the hardest-worked areas.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "triviaCategories": [
+        17
+      ],
+      "mood": "recovery",
+      "golfSkill": false
+    },
+    {
+      "pillar": "Body",
+      "title": "Mobility and flexibility",
+      "kinds": [
+        "challenge",
+        "reflection",
+        "image"
+      ],
+      "apis": [
+        "openverse"
+      ],
+      "keywords": [
+        "mobility",
+        "flexibility",
+        "stretch",
+        "hips",
+        "thoracic",
+        "warmup"
+      ],
+      "search": {
+        "openverse": "golf mobility stretch warmup"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Mobility and flexibility: complete a 12-minute mobility circuit.",
+          "prompt": "Do the 12-minute mobility circuit before swinging.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Mobility and flexibility: open hips and thoracic spine before the first ball.",
+          "prompt": "Open hips and thoracic spine, then hit the first ball.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Mobility and flexibility: name the tight area that limited yesterday.",
+          "prompt": "Which tight area limited yesterday's swing?",
+          "source": "Keep"
+        },
+        {
+          "kind": "image",
+          "caption": "Mobility and flexibility: use a stretch photo only if it shows mobility work.",
+          "prompt": "Look at the mobility image, then do the circuit.",
+          "source": "Keep"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Body",
+      "title": "Sleep",
+      "kinds": [
+        "challenge",
+        "reflection",
+        "music",
+        "trivia"
+      ],
+      "apis": [
+        "trivia",
+        "spotify"
+      ],
+      "keywords": [
+        "sleep",
+        "bed",
+        "night",
+        "rest",
+        "lights"
+      ],
+      "search": {
+        "trivia": "sleep rest night athlete",
+        "spotify": "sleep wind-down"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Sleep: set a fixed lights-out time tonight.",
+          "prompt": "Write tonight's lights-out time and keep it.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Sleep: put the phone away 30 minutes before bed.",
+          "prompt": "What time will the phone go away tonight?",
+          "source": "Keep"
+        },
+        {
+          "kind": "music",
+          "caption": "Sleep: play a wind-down playlist, then stop.",
+          "prompt": "Use the sleep playlist as a wind-down, not background noise.",
+          "source": "Keep"
+        },
+        {
+          "kind": "trivia",
+          "caption": "Sleep: answer one recovery-sleep question.",
+          "prompt": "Answer the sleep question.",
+          "source": "Keep"
+        }
+      ],
+      "triviaCategories": [
+        17
+      ],
+      "mood": "sleep",
+      "golfSkill": false
+    },
+    {
+      "pillar": "Body",
+      "title": "Accountability",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "accountability",
+        "promise",
+        "plan",
+        "check",
+        "honest"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "reflection",
+          "caption": "Accountability: name today's one non-negotiable.",
+          "prompt": "What is today's one non-negotiable for LPGA-level work?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Accountability: check off the plan before the day ends.",
+          "prompt": "Check off the plan before the day ends.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Accountability: write what you did, not what you meant to do.",
+          "prompt": "Write what you actually did today.",
+          "source": "Keep"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Body",
+      "title": "Habits and character",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "habit",
+        "character",
+        "promise",
+        "routine",
+        "honest"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "reflection",
+          "caption": "Habits and character: keep one small promise to yourself today.",
+          "prompt": "Which small promise will you keep today?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Habits and character: leave the practice area better than you found it.",
+          "prompt": "Leave the practice area better than you found it.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Habits and character: choose the harder honest rep.",
+          "prompt": "Where will you choose the harder honest rep today?",
+          "source": "Keep"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Body",
+      "title": "Consistency and humility",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "consistency",
+        "humility",
+        "routine",
+        "repeat",
+        "basic"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "reflection",
+          "caption": "Consistency and humility: repeat yesterday's useful routine without adding noise.",
+          "prompt": "Which useful routine will you repeat today?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Consistency and humility: finish on a basic, clean rep.",
+          "prompt": "End the session on one basic clean rep.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Consistency and humility: ask what still needs work after a good shot.",
+          "prompt": "After a good shot, what still needs work?",
+          "source": "Keep"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Self-belief",
+      "title": "Confidence",
+      "kinds": [
+        "reflection",
+        "challenge",
+        "music"
+      ],
+      "apis": [
+        "spotify"
+      ],
+      "keywords": [
+        "confidence",
+        "routine",
+        "commit",
+        "own"
+      ],
+      "search": {
+        "spotify": "confident focus"
+      },
+      "activities": [
+        {
+          "kind": "reflection",
+          "caption": "Confidence: recall one shot you own and rehearse it.",
+          "prompt": "Which shot do you own, and how will you rehearse it?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Confidence: use a confident pre-shot routine on five balls.",
+          "prompt": "Hit five balls with the full confident routine.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "music",
+          "caption": "Confidence: play a steady track, then start the routine.",
+          "prompt": "Use the confidence playlist as a start cue.",
+          "source": "Keep"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Confidence: write one sentence of earned confidence.",
+          "prompt": "Write one sentence of earned confidence.",
+          "source": "Keep"
+        }
+      ],
+      "mood": "confidence",
+      "golfSkill": false
+    },
+    {
+      "pillar": "Self-belief",
+      "title": "Self-validation",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "self-validation",
+        "credit",
+        "work",
+        "improvement"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "reflection",
+          "caption": "Self-validation: credit the work, not only the result.",
+          "prompt": "What work can you credit today, regardless of the score?",
+          "source": "Keep"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Self-validation: note one improvement that does not need applause.",
+          "prompt": "Name one improvement that does not need applause.",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Self-validation: stop seeking a second opinion after a solid decision.",
+          "prompt": "Make one solid decision and do not reopen it.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Self-belief",
+      "title": "Commitment and trust",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "commitment",
+        "trust",
+        "target",
+        "routine"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "reflection",
+          "caption": "Commitment and trust: commit to the chosen target before the swing.",
+          "prompt": "Which target will you commit to before the next swing?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Commitment and trust: finish the planned block without renegotiating it.",
+          "prompt": "Finish the planned block as written.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Commitment and trust: trust the routine even if the last shot missed.",
+          "prompt": "How will you trust the routine after a miss?",
+          "source": "Keep"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Self-belief",
+      "title": "Courage and acceptance",
+      "kinds": [
+        "reflection",
+        "challenge",
+        "music"
+      ],
+      "apis": [
+        "spotify"
+      ],
+      "keywords": [
+        "courage",
+        "acceptance",
+        "fear",
+        "miss",
+        "commit"
+      ],
+      "search": {
+        "spotify": "courage calm"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Courage and acceptance: hit the shot you have been avoiding, once, with intent.",
+          "prompt": "Hit the avoided shot once, with intent.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Courage and acceptance: name the fear, then take the next committed action.",
+          "prompt": "Name the fear, then the next committed action.",
+          "source": "Keep"
+        },
+        {
+          "kind": "music",
+          "caption": "Courage and acceptance: use a calm track before the committed shot.",
+          "prompt": "Play the courage playlist, then take the shot.",
+          "source": "Keep"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Courage and acceptance: accept a miss without rewriting the plan.",
+          "prompt": "How will you accept a miss without rewriting the plan?",
+          "source": "Keep"
+        }
+      ],
+      "mood": "courage",
+      "golfSkill": false
+    },
+    {
+      "pillar": "Self-belief",
+      "title": "Faith and gratitude",
+      "kinds": [
+        "reflection",
+        "science",
+        "image"
+      ],
+      "apis": [
+        "nasa",
+        "openverse"
+      ],
+      "keywords": [
+        "faith",
+        "gratitude",
+        "thank",
+        "quiet",
+        "earth",
+        "perspective",
+        "awe"
+      ],
+      "search": {
+        "nasa": "earth perspective awe",
+        "openverse": "sunrise gratitude quiet"
+      },
+      "activities": [
+        {
+          "kind": "reflection",
+          "caption": "Faith and gratitude: write three things that support today's work.",
+          "prompt": "Write three things that support today's work.",
+          "source": "Keep"
+        },
+        {
+          "kind": "science",
+          "caption": "Faith and gratitude: take one quiet minute before practice starts.",
+          "prompt": "Take one quiet minute before practice starts.",
+          "source": "Keep"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Faith and gratitude: thank the process after the session.",
+          "prompt": "What will you thank after today's session?",
+          "source": "Keep"
+        }
+      ],
+      "nasaMode": "awe",
+      "golfSkill": false
+    },
+    {
+      "pillar": "Self-belief",
+      "title": "Self-reflection",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "reflection",
+        "learn",
+        "pattern",
+        "journal"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "reflection",
+          "caption": "Self-reflection: answer what you learned in the last session.",
+          "prompt": "What did you learn in the last session?",
+          "source": "Keep"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Self-reflection: name one pattern to keep and one to change.",
+          "prompt": "One pattern to keep, one to change.",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Self-reflection: write the day in five honest lines.",
+          "prompt": "Write the day in five honest lines.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Self-belief",
+      "title": "Resilience",
+      "kinds": [
+        "reflection",
+        "challenge",
+        "music"
+      ],
+      "apis": [
+        "spotify"
+      ],
+      "keywords": [
+        "resilience",
+        "reset",
+        "miss",
+        "next"
+      ],
+      "search": {
+        "spotify": "resilience steady"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Resilience: after a miss, reset with the same routine.",
+          "prompt": "After a miss, reset with the same routine.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Resilience: do the next rep before judging the last one.",
+          "prompt": "What is the next rep, before you judge the last one?",
+          "source": "Keep"
+        },
+        {
+          "kind": "music",
+          "caption": "Resilience: play a steady track through the reset.",
+          "prompt": "Use the resilience playlist during the reset.",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Resilience: finish the block even if the start was messy.",
+          "prompt": "Finish the block even if the start was messy.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "mood": "resilience",
+      "golfSkill": false
+    },
+    {
+      "pillar": "Self-belief",
+      "title": "Mental toughness",
+      "kinds": [
+        "reflection",
+        "challenge",
+        "chess"
+      ],
+      "apis": [
+        "lichess"
+      ],
+      "keywords": [
+        "tough",
+        "pressure",
+        "reset",
+        "breath",
+        "decision"
+      ],
+      "search": {
+        "lichess": "decision training"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Mental toughness: stay with the plan for the full practice window.",
+          "prompt": "Stay with the plan for the full practice window.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Mental toughness: use one reset breath after every miss.",
+          "prompt": "How will you reset after the next miss?",
+          "source": "Keep"
+        },
+        {
+          "kind": "chess",
+          "caption": "Mental toughness: solve one decision puzzle, then return to the plan.",
+          "prompt": "Treat the puzzle as decision training, then return to golf.",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Mental toughness: complete a pressure set of five balls, one target.",
+          "prompt": "Hit five balls to one target as a pressure set.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "lichess": true,
+      "golfSkill": false
+    },
+    {
+      "pillar": "Emotional regulation",
+      "title": "Focus and present moment awareness",
+      "kinds": [
+        "reflection",
+        "challenge",
+        "chess",
+        "music"
+      ],
+      "apis": [
+        "lichess",
+        "spotify"
+      ],
+      "keywords": [
+        "focus",
+        "present",
+        "attention",
+        "breath",
+        "next"
+      ],
+      "search": {
+        "lichess": "decision training",
+        "spotify": "deep focus"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Focus and present moment awareness: play five shots with attention only on the next one.",
+          "prompt": "Hit five shots attending only to the next one.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Focus and present moment awareness: put the phone away for the whole practice block.",
+          "prompt": "When does the phone go away for the practice block?",
+          "source": "Keep"
+        },
+        {
+          "kind": "chess",
+          "caption": "Focus and present moment awareness: solve one decision puzzle without rushing.",
+          "prompt": "Use the puzzle as present-moment decision training.",
+          "source": "Keep"
+        },
+        {
+          "kind": "music",
+          "caption": "Focus and present moment awareness: start the block with a focus track.",
+          "prompt": "Play the focus playlist, then begin.",
+          "source": "Keep"
+        }
+      ],
+      "lichess": true,
+      "mood": "focus",
+      "golfSkill": false
+    },
+    {
+      "pillar": "Emotional regulation",
+      "title": "Mental toughness",
+      "kinds": [
+        "reflection",
+        "challenge",
+        "chess"
+      ],
+      "apis": [
+        "lichess"
+      ],
+      "keywords": [
+        "tough",
+        "pressure",
+        "reset",
+        "breath",
+        "decision"
+      ],
+      "search": {
+        "lichess": "decision training"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Mental toughness: stay with the plan for the full practice window.",
+          "prompt": "Stay with the plan for the full practice window.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Mental toughness: use one reset breath after every miss.",
+          "prompt": "How will you reset after the next miss?",
+          "source": "Keep"
+        },
+        {
+          "kind": "chess",
+          "caption": "Mental toughness: solve one decision puzzle, then return to the plan.",
+          "prompt": "Treat the puzzle as decision training, then return to golf.",
+          "source": "Keep"
+        }
+      ],
+      "lichess": true,
+      "golfSkill": false
+    },
+    {
+      "pillar": "Emotional regulation",
+      "title": "Resilience",
+      "kinds": [
+        "reflection",
+        "challenge",
+        "music"
+      ],
+      "apis": [
+        "spotify"
+      ],
+      "keywords": [
+        "resilience",
+        "reset",
+        "miss",
+        "next"
+      ],
+      "search": {
+        "spotify": "resilience steady"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Resilience: after a miss, reset with the same routine.",
+          "prompt": "After a miss, reset with the same routine.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Resilience: finish the block even if the start was messy.",
+          "prompt": "How will you finish if the start is messy?",
+          "source": "Keep"
+        },
+        {
+          "kind": "music",
+          "caption": "Resilience: play a steady track through the reset.",
+          "prompt": "Use the resilience playlist during the reset.",
+          "source": "Keep"
+        }
+      ],
+      "mood": "resilience",
+      "golfSkill": false
+    },
+    {
+      "pillar": "Emotional regulation",
+      "title": "Self-belief",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "belief",
+        "trust",
+        "commit",
+        "own"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "reflection",
+          "caption": "Self-belief: name one skill you trust under pressure.",
+          "prompt": "Which skill do you trust under pressure?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Self-belief: rehearse that skill for eight committed reps.",
+          "prompt": "Hit eight committed reps of the trusted skill.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Self-belief: write the sentence you want on the first tee.",
+          "prompt": "Write the first-tee sentence.",
+          "source": "Keep"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Emotional regulation",
+      "title": "Accountability",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "accountability",
+        "promise",
+        "plan",
+        "check",
+        "honest"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "reflection",
+          "caption": "Accountability: name today's one non-negotiable.",
+          "prompt": "What is today's one non-negotiable?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Accountability: check off the plan before the day ends.",
+          "prompt": "Check off the plan before the day ends.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Accountability: write what you did, not what you meant to do.",
+          "prompt": "Write what you actually did today.",
+          "source": "Keep"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Emotional regulation",
+      "title": "Consistency and humility",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "consistency",
+        "humility",
+        "routine",
+        "repeat"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "reflection",
+          "caption": "Consistency and humility: repeat yesterday's useful routine.",
+          "prompt": "Which routine will you repeat today?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Consistency and humility: finish on a basic, clean rep.",
+          "prompt": "End on one basic clean rep.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Consistency and humility: ask what still needs work after a good shot.",
+          "prompt": "What still needs work after a good shot?",
+          "source": "Keep"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Emotional regulation",
+      "title": "Adaptability",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "adapt",
+        "adjust",
+        "condition",
+        "change",
+        "plan"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "reflection",
+          "caption": "Adaptability: name one condition that may change today's plan.",
+          "prompt": "Which condition may change today's plan?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Adaptability: write the backup plan before practice starts.",
+          "prompt": "Write the backup plan before practice.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Adaptability: after a surprise, what is the next committed action?",
+          "prompt": "If the plan breaks, what is the next committed action?",
+          "source": "Keep"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Emotional regulation",
+      "title": "Courage and acceptance",
+      "kinds": [
+        "reflection",
+        "challenge",
+        "music"
+      ],
+      "apis": [
+        "spotify"
+      ],
+      "keywords": [
+        "courage",
+        "acceptance",
+        "fear",
+        "miss"
+      ],
+      "search": {
+        "spotify": "courage calm"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Courage and acceptance: hit the shot you have been avoiding, once, with intent.",
+          "prompt": "Hit the avoided shot once, with intent.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Courage and acceptance: accept a miss without rewriting the plan.",
+          "prompt": "How will you accept a miss without rewriting the plan?",
+          "source": "Keep"
+        },
+        {
+          "kind": "music",
+          "caption": "Courage and acceptance: use a calm track before the committed shot.",
+          "prompt": "Play the courage playlist, then take the shot.",
+          "source": "Keep"
+        }
+      ],
+      "mood": "courage",
+      "golfSkill": false
+    },
+    {
+      "pillar": "Focus and present moment awareness",
+      "title": "Time management",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "time",
+        "schedule",
+        "block",
+        "calendar",
+        "start"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Time management: block today's practice and recovery times.",
+          "prompt": "Write today's practice and recovery blocks.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Time management: start the first session within 10 minutes of the plan.",
+          "prompt": "When does the first session start?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Time management: cut one low-value task from the day.",
+          "prompt": "Name and cut one low-value task.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Focus and present moment awareness",
+      "title": "Practice quality",
+      "kinds": [
+        "challenge",
+        "reflection",
+        "image"
+      ],
+      "apis": [
+        "openverse"
+      ],
+      "keywords": [
+        "practice",
+        "quality",
+        "range",
+        "drill",
+        "score"
+      ],
+      "search": {
+        "openverse": "golf practice range"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Practice quality: give one skill 25 focused minutes.",
+          "prompt": "Pick one skill and give it 25 focused minutes.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Practice quality: track makes, not just balls hit.",
+          "prompt": "Track makes for the scored set.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Practice quality: end with a scored challenge, not random swings.",
+          "prompt": "What scored challenge will end the session?",
+          "source": "Keep"
+        },
+        {
+          "kind": "image",
+          "caption": "Practice quality: use a range photo only if it shows practice.",
+          "prompt": "Look at the practice image, then start the scored set.",
+          "source": "Keep"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Focus and present moment awareness",
+      "title": "Tournament preparation",
+      "kinds": [
+        "challenge",
+        "reflection",
+        "image"
+      ],
+      "apis": [
+        "openverse"
+      ],
+      "keywords": [
+        "tournament",
+        "preparation",
+        "checklist",
+        "pack",
+        "event"
+      ],
+      "search": {
+        "openverse": "golf tournament bag"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Tournament preparation: review the week's tournament checklist.",
+          "prompt": "Review the tournament checklist and mark what is missing.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Tournament preparation: list what competition day requires.",
+          "prompt": "What does competition day require?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Tournament preparation: rehearse the opening-hole routine.",
+          "prompt": "Rehearse the opening-hole routine once.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Focus and present moment awareness",
+      "title": "Tournament routines",
+      "kinds": [
+        "challenge",
+        "reflection"
+      ],
+      "apis": [],
+      "keywords": [
+        "routine",
+        "pre-shot",
+        "tee",
+        "walk",
+        "tournament"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Tournament routines: walk through the full pre-shot routine five times.",
+          "prompt": "Do the full pre-shot routine five times.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Tournament routines: practice the between-shot walk and reset.",
+          "prompt": "Practice the between-shot walk and reset.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Tournament routines: rehearse the first tee routine once, slowly.",
+          "prompt": "What is the first-tee routine, step by step?",
+          "source": "Keep"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Focus and present moment awareness",
+      "title": "Competitive development",
+      "kinds": [
+        "challenge",
+        "reflection"
+      ],
+      "apis": [],
+      "keywords": [
+        "competitive",
+        "score",
+        "pressure",
+        "game"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Competitive development: play a scored nine-shot game.",
+          "prompt": "Play a scored nine-shot game and record the score.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Competitive development: add a consequence to the last three reps.",
+          "prompt": "Add a consequence to the last three reps.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Competitive development: record the score and one competitive note.",
+          "prompt": "What did the scored game show?",
+          "source": "Keep"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Focus and present moment awareness",
+      "title": "Professional development",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "professional",
+        "career",
+        "standard",
+        "skill"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Professional development: spend 20 minutes on one career skill.",
+          "prompt": "Spend 20 minutes on one career skill.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Professional development: review one professional standard you want to meet.",
+          "prompt": "Which professional standard will you meet this week?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Professional development: write the next professional step and its date.",
+          "prompt": "Write the next professional step and its date.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Focus and present moment awareness",
+      "title": "Performance analysis",
+      "kinds": [
+        "reflection",
+        "challenge",
+        "chess"
+      ],
+      "apis": [
+        "lichess"
+      ],
+      "keywords": [
+        "analysis",
+        "stat",
+        "miss",
+        "pattern",
+        "score"
+      ],
+      "search": {
+        "lichess": "decision training"
+      },
+      "activities": [
+        {
+          "kind": "reflection",
+          "caption": "Performance analysis: review yesterday's misses by pattern.",
+          "prompt": "What miss pattern showed up yesterday?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Performance analysis: pick one stat to watch in the next session.",
+          "prompt": "Name the one stat for the next session.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "chess",
+          "caption": "Performance analysis: solve one decision puzzle, then name the golf decision.",
+          "prompt": "Use the puzzle as decision training for performance review.",
+          "source": "Keep"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Performance analysis: write what the numbers say, then what to train.",
+          "prompt": "What do the numbers say, and what will you train?",
+          "source": "Keep"
+        }
+      ],
+      "lichess": true,
+      "golfSkill": false
+    },
+    {
+      "pillar": "Focus and present moment awareness",
+      "title": "Target accuracy",
+      "kinds": [
+        "challenge",
+        "reflection",
+        "image"
+      ],
+      "apis": [
+        "openverse"
+      ],
+      "keywords": [
+        "target",
+        "accuracy",
+        "flag",
+        "landing",
+        "window"
+      ],
+      "search": {
+        "openverse": "golf target flag green"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Target accuracy: hit 10 balls to a specific landing spot.",
+          "prompt": "Hit 10 balls to a named landing spot and score the window.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Target accuracy: call the target out loud before each swing.",
+          "prompt": "Call the target out loud before each of 8 swings.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Target accuracy: score how many finished inside the window.",
+          "prompt": "How many finished inside the window?",
+          "source": "Keep"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Risk and reward assessment",
+      "title": "Target selection",
+      "kinds": [
+        "challenge",
+        "reflection",
+        "chess",
+        "image"
+      ],
+      "apis": [
+        "lichess",
+        "openverse"
+      ],
+      "keywords": [
+        "target",
+        "selection",
+        "pin",
+        "green",
+        "safe"
+      ],
+      "search": {
+        "lichess": "decision training",
+        "openverse": "golf green flag"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Target selection: choose the fat side of three imagined greens.",
+          "prompt": "Choose the fat side of three imagined greens.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Target selection: reject one sucker pin and name the safer target.",
+          "prompt": "Which sucker pin will you reject today?",
+          "source": "Keep"
+        },
+        {
+          "kind": "chess",
+          "caption": "Target selection: solve one decision puzzle, then pick the fat side.",
+          "prompt": "Use the puzzle as target-decision training.",
+          "source": "Keep"
+        },
+        {
+          "kind": "image",
+          "caption": "Target selection: use a green photo only if it shows a flag or target.",
+          "prompt": "Look at the target image, then name the safe side.",
+          "source": "Keep"
+        }
+      ],
+      "lichess": true,
+      "golfSkill": true
+    },
+    {
+      "pillar": "Risk and reward assessment",
+      "title": "Club and shot selection",
+      "kinds": [
+        "challenge",
+        "reflection",
+        "image"
+      ],
+      "apis": [
+        "openverse"
+      ],
+      "keywords": [
+        "club",
+        "shot",
+        "selection",
+        "yardage",
+        "stock"
+      ],
+      "search": {
+        "openverse": "golf clubs bag"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Club and shot selection: pick the club only after the target is clear.",
+          "prompt": "For three holes, pick the club after the target is clear.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Club and shot selection: name the shot shape before choosing the club.",
+          "prompt": "What shape comes before the club choice?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Club and shot selection: practice the stock shot you would actually play.",
+          "prompt": "Hit 8 stock shots you would actually play.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Risk and reward assessment",
+      "title": "Course management and golf IQ",
+      "kinds": [
+        "challenge",
+        "reflection",
+        "chess",
+        "trivia"
+      ],
+      "apis": [
+        "lichess",
+        "trivia"
+      ],
+      "keywords": [
+        "course",
+        "management",
+        "iq",
+        "strategy",
+        "miss",
+        "smart"
+      ],
+      "search": {
+        "lichess": "decision training",
+        "trivia": "golf strategy course management"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Course management and golf IQ: play one hole backward from the green.",
+          "prompt": "Play one hole backward from the green.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Course management and golf IQ: choose the miss that leaves the easiest next shot.",
+          "prompt": "Which miss leaves the easiest next shot?",
+          "source": "Keep"
+        },
+        {
+          "kind": "chess",
+          "caption": "Course management and golf IQ: solve one decision puzzle as course-IQ training.",
+          "prompt": "Treat the puzzle as course-management decision training.",
+          "source": "Keep"
+        },
+        {
+          "kind": "trivia",
+          "caption": "Course management and golf IQ: answer one golf strategy question.",
+          "prompt": "Answer the strategy question.",
+          "source": "Keep"
+        }
+      ],
+      "lichess": true,
+      "triviaCategories": [
+        21
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Risk and reward assessment",
+      "title": "Environmental assessment",
+      "kinds": [
+        "challenge",
+        "reflection",
+        "science",
+        "image"
+      ],
+      "apis": [
+        "nasa",
+        "openverse"
+      ],
+      "keywords": [
+        "wind",
+        "weather",
+        "lie",
+        "temperature",
+        "condition",
+        "cloud"
+      ],
+      "search": {
+        "nasa": "weather wind earth cloud",
+        "openverse": "golf course wind weather"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Environmental assessment: check wind, lie, and temperature before practice.",
+          "prompt": "Check wind, lie, and temperature before the first ball.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "science",
+          "caption": "Environmental assessment: use weather or wind imagery, then hit three shots.",
+          "prompt": "Read the weather image, then hit three shots accounting for wind.",
+          "source": "Keep"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Environmental assessment: note how conditions change club choice.",
+          "prompt": "How do today's conditions change club choice?",
+          "source": "Keep"
+        },
+        {
+          "kind": "image",
+          "caption": "Environmental assessment: use a course photo only if it shows weather or wind.",
+          "prompt": "Look at the conditions image, then start.",
+          "source": "Keep"
+        }
+      ],
+      "nasaMode": "weather",
+      "golfSkill": true
+    },
+    {
+      "pillar": "Risk and reward assessment",
+      "title": "Course strategy mapping",
+      "kinds": [
+        "challenge",
+        "reflection",
+        "image"
+      ],
+      "apis": [
+        "openverse"
+      ],
+      "keywords": [
+        "strategy",
+        "mapping",
+        "hole",
+        "layup",
+        "plan"
+      ],
+      "search": {
+        "openverse": "golf course hole fairway"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Course strategy mapping: sketch tee, layup, and target for one hole.",
+          "prompt": "Sketch tee, layup, and target for one hole.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Course strategy mapping: mark the safe miss on that hole.",
+          "prompt": "Where is the safe miss on that hole?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Course strategy mapping: decide the scoring club before you get there.",
+          "prompt": "Name the scoring club before you reach the hole.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Risk and reward assessment",
+      "title": "Dispersion awareness",
+      "kinds": [
+        "challenge",
+        "reflection",
+        "image"
+      ],
+      "apis": [
+        "openverse"
+      ],
+      "keywords": [
+        "dispersion",
+        "spread",
+        "pattern",
+        "aim",
+        "miss"
+      ],
+      "search": {
+        "openverse": "golf driving range"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Dispersion awareness: hit 8 balls and note the real spread.",
+          "prompt": "Hit 8 balls and note the real spread.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Dispersion awareness: aim for the center of your pattern, not the flag.",
+          "prompt": "Where is the center of your pattern?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Dispersion awareness: write the miss you actually own with one club.",
+          "prompt": "Write the miss you own with one club.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Risk and reward assessment",
+      "title": "Miss management and recovery",
+      "kinds": [
+        "challenge",
+        "reflection"
+      ],
+      "apis": [],
+      "keywords": [
+        "miss",
+        "recovery",
+        "lie",
+        "uphill",
+        "scramble"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Miss management and recovery: practice the shot you hit when the drive misses.",
+          "prompt": "Hit 8 recovery shots from a missed-drive lie.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Miss management and recovery: leave yourself an uphill putt on purpose.",
+          "prompt": "How will you leave an uphill putt on purpose?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Miss management and recovery: recover from a poor lie without a hero shot.",
+          "prompt": "Play 6 poor-lie recoveries without a hero shot.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Risk and reward assessment",
+      "title": "Golf rules and knowledge",
+      "kinds": [
+        "trivia",
+        "reflection",
+        "challenge"
+      ],
+      "apis": [
+        "trivia"
+      ],
+      "keywords": [
+        "rule",
+        "rules",
+        "drop",
+        "penalty",
+        "usga",
+        "knowledge",
+        "golf"
+      ],
+      "search": {
+        "trivia": "golf rules drop penalty"
+      },
+      "activities": [
+        {
+          "kind": "trivia",
+          "caption": "Golf rules and knowledge: answer one rules question before checking.",
+          "prompt": "Answer the rules question, then check.",
+          "source": "Keep"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Golf rules and knowledge: write the correct drop procedure for one situation.",
+          "prompt": "Write the drop procedure for one situation.",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Golf rules and knowledge: review one rule you might meet in competition.",
+          "prompt": "Review one competition rule and say it out loud.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "triviaCategories": [
+        21
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Course strategy mapping",
+      "title": "Driving accuracy and distance",
+      "kinds": [
+        "challenge",
+        "reflection",
+        "image"
+      ],
+      "apis": [
+        "openverse"
+      ],
+      "keywords": [
+        "driving",
+        "driver",
+        "tee",
+        "fairway",
+        "accuracy"
+      ],
+      "search": {
+        "openverse": "golf driver tee shot"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Driving accuracy and distance: hit 8 drives to a fairway window.",
+          "prompt": "Hit 8 drives to a fairway window and count fairways.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Driving accuracy and distance: track fairways, not only longest drive.",
+          "prompt": "How many of today's drives found the window?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Driving accuracy and distance: finish with one committed tee-shot routine.",
+          "prompt": "Finish with one committed tee-shot routine.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Course strategy mapping",
+      "title": "Fairway wood accuracy and distance",
+      "kinds": [
+        "challenge",
+        "reflection"
+      ],
+      "apis": [],
+      "keywords": [
+        "fairway",
+        "wood",
+        "landing",
+        "accuracy"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Fairway wood accuracy and distance: hit 8 fairway woods to a landing area.",
+          "prompt": "Hit 8 fairway woods to a landing area.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Fairway wood accuracy and distance: note start line and curve.",
+          "prompt": "What start line and curve did you see?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Fairway wood accuracy and distance: choose the wood only when the lie supports it.",
+          "prompt": "Hit the wood only from a lie that supports it.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Course strategy mapping",
+      "title": "Iron accuracy and distance",
+      "kinds": [
+        "challenge",
+        "reflection"
+      ],
+      "apis": [],
+      "keywords": [
+        "iron",
+        "yardage",
+        "carry",
+        "accuracy"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Iron accuracy and distance: hit 10 irons to a yardage window.",
+          "prompt": "Hit 10 irons to a yardage window and record carry.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Iron accuracy and distance: record carry, not hope.",
+          "prompt": "What carry did the stock iron actually produce?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Iron accuracy and distance: change targets every two balls.",
+          "prompt": "Change targets every two balls for 10 irons.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Course strategy mapping",
+      "title": "Full swing and ball striking",
+      "kinds": [
+        "challenge",
+        "reflection",
+        "image"
+      ],
+      "apis": [
+        "openverse"
+      ],
+      "keywords": [
+        "swing",
+        "strike",
+        "contact",
+        "ball",
+        "striking"
+      ],
+      "search": {
+        "openverse": "golf swing strike"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Full swing and ball striking: hit 12 balls with one strike priority.",
+          "prompt": "Hit 12 balls with one strike priority.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Full swing and ball striking: stop the set when contact quality drops.",
+          "prompt": "When did contact quality drop?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Full swing and ball striking: use a strike mark if available.",
+          "prompt": "Check strike location on 8 balls.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Course strategy mapping",
+      "title": "Swing mechanics",
+      "kinds": [
+        "challenge",
+        "reflection"
+      ],
+      "apis": [],
+      "keywords": [
+        "swing",
+        "mechanics",
+        "position",
+        "feel",
+        "rehearse"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Swing mechanics: rehearse one mechanical feel for 10 slow swings.",
+          "prompt": "Make 10 slow swings with one mechanical feel.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Swing mechanics: film or mirror-check one position.",
+          "prompt": "Which position will you check today?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Swing mechanics: blend the feel into five normal swings.",
+          "prompt": "Blend the feel into five normal swings.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Course strategy mapping",
+      "title": "Shot shaping",
+      "kinds": [
+        "challenge",
+        "reflection"
+      ],
+      "apis": [],
+      "keywords": [
+        "shape",
+        "draw",
+        "fade",
+        "curve",
+        "start"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Shot shaping: hit five draws or fades to a start line.",
+          "prompt": "Hit five shaped shots to a start line.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Shot shaping: call the shape before the swing.",
+          "prompt": "Which shape will you call before the swing?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Shot shaping: return to the stock shot after the set.",
+          "prompt": "Hit five stock shots after the shaping set.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Course strategy mapping",
+      "title": "Wedge distance control",
+      "kinds": [
+        "challenge",
+        "reflection"
+      ],
+      "apis": [],
+      "keywords": [
+        "wedge",
+        "distance",
+        "yardage",
+        "proximity",
+        "control"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Wedge distance control: hit 12 wedges to three distances.",
+          "prompt": "Hit 12 wedges to three distances and score proximity.",
+          "source": "Keep",
+          "timed": true,
+          "seconds": 180,
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Wedge distance control: score proximity, not effort.",
+          "prompt": "What proximity did the three distances produce?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Wedge distance control: finish with the yardage you miss most.",
+          "prompt": "Hit 6 wedges at the yardage you miss most.",
+          "source": "Keep",
+          "timed": true,
+          "seconds": 120,
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Course strategy mapping",
+      "title": "Short game and putting",
+      "kinds": [
+        "challenge",
+        "reflection"
+      ],
+      "apis": [],
+      "keywords": [
+        "short",
+        "game",
+        "putt",
+        "up-and-down",
+        "chip"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Short game and putting: play 9 up-and-downs from different lies.",
+          "prompt": "Play 9 up-and-downs from different lies and record saves.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Short game and putting: finish with 10 putts inside 6 feet.",
+          "prompt": "Make as many of 10 putts inside 6 feet as you can.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Short game and putting: record makes and the miss pattern.",
+          "prompt": "What miss pattern showed up around the green?",
+          "source": "Keep"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Miss management and recovery",
+      "title": "Scrambling",
+      "kinds": [
+        "challenge",
+        "reflection"
+      ],
+      "apis": [],
+      "keywords": [
+        "scramble",
+        "up-and-down",
+        "save",
+        "recovery"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Scrambling: get up and down from 6 different spots.",
+          "prompt": "Get up and down from 6 different spots and count saves.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Scrambling: choose the high-percentage recovery shot.",
+          "prompt": "Which high-percentage recovery will you choose?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Scrambling: count saves out of attempts.",
+          "prompt": "Record saves out of attempts.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Miss management and recovery",
+      "title": "Short game",
+      "kinds": [
+        "challenge",
+        "reflection",
+        "image"
+      ],
+      "apis": [
+        "openverse"
+      ],
+      "keywords": [
+        "short",
+        "chip",
+        "pitch",
+        "green",
+        "towel"
+      ],
+      "search": {
+        "openverse": "golf chip shot green"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Short game: play 12 chips to a towel or circle.",
+          "prompt": "Play 12 chips to a towel or circle and count makes.",
+          "source": "Keep",
+          "timed": true,
+          "seconds": 180,
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Short game: vary lie and landing spot.",
+          "prompt": "Which lie and landing spot will you vary?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Short game: leave the ball below the hole when you can.",
+          "prompt": "Leave 8 chips below the hole when you can.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Miss management and recovery",
+      "title": "Putting strategy and lie control",
+      "kinds": [
+        "challenge",
+        "reflection"
+      ],
+      "apis": [],
+      "keywords": [
+        "putt",
+        "speed",
+        "line",
+        "lag",
+        "strategy"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Putting strategy and lie control: read three putts for speed first, then line.",
+          "prompt": "Read three putts for speed first, then line.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Putting strategy and lie control: lag 8 putts to a three-foot circle.",
+          "prompt": "Lag 8 putts to a three-foot circle.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Putting strategy and lie control: choose the side that leaves the easier second putt.",
+          "prompt": "Which side leaves the easier second putt?",
+          "source": "Keep"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Miss management and recovery",
+      "title": "Putting speed control",
+      "kinds": [
+        "challenge",
+        "challenge",
+        "reflection"
+      ],
+      "apis": [],
+      "keywords": [
+        "putt",
+        "speed",
+        "lag",
+        "distance",
+        "control"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Putting speed control: lag 10 putts from 30 to 40 feet.",
+          "prompt": "Lag 10 putts from 30 to 40 feet and finish inside tap-in range.",
+          "source": "Keep",
+          "timed": true,
+          "seconds": 180,
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Putting speed control: note whether misses were short or long.",
+          "prompt": "Were the misses short or long?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Putting speed control: finish every putt inside tap-in range.",
+          "prompt": "Finish 8 lag putts inside tap-in range.",
+          "source": "Keep",
+          "timed": true,
+          "seconds": 150,
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Miss management and recovery",
+      "title": "Green reading",
+      "kinds": [
+        "challenge",
+        "reflection",
+        "image"
+      ],
+      "apis": [
+        "openverse"
+      ],
+      "keywords": [
+        "green",
+        "read",
+        "break",
+        "slope",
+        "putt"
+      ],
+      "search": {
+        "openverse": "golf putting green"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Green reading: read three putts from both sides.",
+          "prompt": "Read three putts from both sides.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Green reading: mark the high side and the fall line.",
+          "prompt": "Where is the high side and the fall line?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Green reading: commit to the read before stepping in.",
+          "prompt": "Commit to the read before stepping in on 6 putts.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Miss management and recovery",
+      "title": "Scoring ability",
+      "kinds": [
+        "challenge",
+        "reflection"
+      ],
+      "apis": [],
+      "keywords": [
+        "score",
+        "scoring",
+        "green",
+        "three-putt",
+        "round"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Scoring ability: play a scored short loop or practice nine.",
+          "prompt": "Play a scored short loop and record the score.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Scoring ability: track greens, up-and-downs, and three-putts.",
+          "prompt": "How many greens, up-and-downs, and three-putts?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Scoring ability: write the shot that cost or saved the score.",
+          "prompt": "Write the shot that cost or saved the score.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Miss management and recovery",
+      "title": "Multi-round performance",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "multi-round",
+        "repeat",
+        "recovery",
+        "performance"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "reflection",
+          "caption": "Multi-round performance: plan recovery between two practice days.",
+          "prompt": "How will you recover between the two practice days?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Multi-round performance: repeat the same scoring test tomorrow.",
+          "prompt": "Schedule the same scoring test for tomorrow.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Multi-round performance: note what held up and what faded.",
+          "prompt": "What held up, and what faded?",
+          "source": "Keep"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Miss management and recovery",
+      "title": "Closing and winning",
+      "kinds": [
+        "challenge",
+        "reflection"
+      ],
+      "apis": [],
+      "keywords": [
+        "closing",
+        "winning",
+        "last",
+        "pressure",
+        "finish"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Closing and winning: play the last five reps as if they decide the round.",
+          "prompt": "Play the last five reps as if they decide the round.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Closing and winning: use the full routine when the score is tight.",
+          "prompt": "How will the routine stay the same when the score is tight?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Closing and winning: write how you want to feel on the last hole.",
+          "prompt": "Write how you want to feel on the last hole.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": true
+    },
+    {
+      "pillar": "Professional development",
+      "title": "Tournament experience",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "tournament",
+        "experience",
+        "lesson",
+        "event",
+        "compete"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "reflection",
+          "caption": "Tournament experience: review one past competitive lesson.",
+          "prompt": "What competitive lesson still applies?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Tournament experience: rehearse a first-tee feeling once.",
+          "prompt": "Rehearse the first-tee feeling once.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Tournament experience: write what you want the next event to teach.",
+          "prompt": "What should the next event teach?",
+          "source": "Keep"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Professional development",
+      "title": "Competitive progression",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "progression",
+        "score",
+        "next",
+        "competitive"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "reflection",
+          "caption": "Competitive progression: compare this week's scores with last week's.",
+          "prompt": "How do this week's scores compare with last week's?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Competitive progression: pick the next competitive step.",
+          "prompt": "Name the next competitive step.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Competitive progression: schedule the next scored test.",
+          "prompt": "Put the next scored test on the calendar.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Professional development",
+      "title": "Networking",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "network",
+        "contact",
+        "coach",
+        "follow",
+        "conversation"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Networking: send one useful note to a coach, player, or contact.",
+          "prompt": "Send one useful note today.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Networking: ask one specific question of someone ahead of you.",
+          "prompt": "What specific question will you ask?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Networking: follow up on a conversation you left open.",
+          "prompt": "Follow up on one open conversation.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Professional development",
+      "title": "Coaching and support team",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "coach",
+        "team",
+        "support",
+        "question",
+        "session"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "reflection",
+          "caption": "Coaching and support team: write this week's question for your coach.",
+          "prompt": "What is this week's question for your coach?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Coaching and support team: share one honest practice note with your team.",
+          "prompt": "Share one honest practice note.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Coaching and support team: confirm the next session or check-in.",
+          "prompt": "Confirm the next session or check-in.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Professional development",
+      "title": "Financial stability and management",
+      "kinds": [
+        "reflection",
+        "challenge",
+        "trivia"
+      ],
+      "apis": [
+        "trivia"
+      ],
+      "keywords": [
+        "budget",
+        "money",
+        "finance",
+        "spend",
+        "fund"
+      ],
+      "search": {
+        "trivia": "budget money finance planning"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Financial stability and management: review this week's spending against the plan.",
+          "prompt": "Review this week's spending against the plan.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Financial stability and management: move one amount toward the competition fund.",
+          "prompt": "What amount moves toward the competition fund?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Financial stability and management: write the next money decision and its date.",
+          "prompt": "Write the next money decision and its date.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "triviaCategories": [
+        17
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Professional development",
+      "title": "Sponsorships",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "sponsor",
+        "brand",
+        "outreach",
+        "partner",
+        "relationship"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Sponsorships: list three brands that fit the competitive story.",
+          "prompt": "List three brands that fit the LPGA story.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Sponsorships: update one line of the sponsorship one-pager.",
+          "prompt": "Which line of the one-pager needs an update?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Sponsorships: note one relationship to nurture this month.",
+          "prompt": "Name one sponsorship relationship to nurture.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Professional development",
+      "title": "Personal brand and marketing",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "brand",
+        "marketing",
+        "profile",
+        "caption",
+        "photo"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Personal brand and marketing: write one honest post or caption draft.",
+          "prompt": "Write one honest caption draft.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Personal brand and marketing: collect one photo or result worth keeping.",
+          "prompt": "Which photo or result is worth keeping?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Personal brand and marketing: check that public profiles say the same thing.",
+          "prompt": "Check that public profiles say the same thing.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Professional development",
+      "title": "Business management",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "business",
+        "admin",
+        "calendar",
+        "receipt",
+        "obligation"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Business management: clear one admin task that supports the career.",
+          "prompt": "Clear one admin task today.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Business management: update the weekly calendar and obligations.",
+          "prompt": "Which obligation needs a calendar update?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Business management: file one receipt, contract, or note.",
+          "prompt": "File one receipt, contract, or note.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Professional development",
+      "title": "Equipment and training resources",
+      "kinds": [
+        "reflection",
+        "challenge",
+        "image"
+      ],
+      "apis": [
+        "openverse"
+      ],
+      "keywords": [
+        "equipment",
+        "club",
+        "grip",
+        "ball",
+        "training"
+      ],
+      "search": {
+        "openverse": "golf equipment clubs"
+      },
+      "activities": [
+        {
+          "kind": "challenge",
+          "caption": "Equipment and training resources: check grips, balls, and clubs before practice.",
+          "prompt": "Check grips, balls, and clubs before practice.",
+          "source": "Keep",
+          "checkin": "habit"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Equipment and training resources: note any equipment issue before it costs a round.",
+          "prompt": "Is any equipment issue waiting?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Equipment and training resources: list the next training resource you actually need.",
+          "prompt": "List the next training resource you actually need.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": false
+    },
+    {
+      "pillar": "Professional development",
+      "title": "Career planning",
+      "kinds": [
+        "reflection",
+        "challenge"
+      ],
+      "apis": [],
+      "keywords": [
+        "career",
+        "plan",
+        "goal",
+        "90-day",
+        "calendar"
+      ],
+      "search": {},
+      "activities": [
+        {
+          "kind": "reflection",
+          "caption": "Career planning: write the next 90-day competitive goal.",
+          "prompt": "What is the next 90-day competitive goal?",
+          "source": "Keep"
+        },
+        {
+          "kind": "reflection",
+          "caption": "Career planning: name the skill that most limits that goal.",
+          "prompt": "Which skill most limits that goal?",
+          "source": "Keep"
+        },
+        {
+          "kind": "challenge",
+          "caption": "Career planning: put the next career action on the calendar.",
+          "prompt": "Put the next career action on the calendar.",
+          "source": "Keep",
+          "checkin": "habit"
+        }
+      ],
+      "golfSkill": false
+    }
+  ]
+}

@@ -3,6 +3,17 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { isoNow } from "./clock.js";
 import { isCuriosity, kindFor } from "./harada.js";
+import {
+  authoredActivity,
+  authoredTrivia,
+  logRejection,
+  modelAllows,
+  musicAllowed,
+  nasaAllowed,
+  planFor,
+  scoreItem,
+  sourceAllowed,
+} from "./relevance.js";
 
 const UA = "KeepHarada/1.0 (personal development PWA)";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -126,7 +137,7 @@ async function spotifyToken() {
 
 async function fetchTrivia() {
   const rows = [];
-  for (const category of [21, 17, 9]) {
+  for (const category of [21, 17]) {
     let data;
     try {
       data = await getJson(`https://opentdb.com/api.php?amount=8&category=${category}&type=multiple`);
@@ -263,7 +274,7 @@ export async function fetchElementImages(titles) {
   const byQuery = new Map();
   const byElement = {};
   for (const title of titles) {
-    const query = IMAGE_QUERIES[title] || title;
+    const query = planFor(title)?.search?.openverse || IMAGE_QUERIES[title] || title;
     if (!byQuery.has(query)) {
       byQuery.set(query, await imageForQuery(query));
       if (!process.env.KEEP_OPENVERSE_URL) await sleep(800);
@@ -469,36 +480,75 @@ function musicFor(content, element, index) {
   return chosen;
 }
 
+function withCaption(element, payload, fallbackCaption) {
+  return {
+    ...payload,
+    caption: payload.caption || fallbackCaption || `${element.title}: take the next committed action toward winning LPGA tournaments.`,
+  };
+}
+
 export function payloadFor(kind, content, index, element) {
-  if (kind === "trivia") {
-    const professional = /tournament|competitive|network|coach|financial|sponsor|brand|business|equipment|career|professional/i.test(element.title);
-    const bank = professional && content.trivia?.length ? content.trivia : FALLBACK.trivia;
-    return { kind, ...(pick(bank, index) || FALLBACK.trivia[0]) };
-  }
-  if (kind === "chess") return { kind, ...(pick(content.chess, index) || FALLBACK.chess[0]) };
-  if (kind === "science" && isCuriosity(element.title)) {
-    return { kind, ...(pick(content.science, index) || FALLBACK.science[0]) };
-  }
-  if (kind === "science") kind = "reflection";
-  if (kind === "image" || kind === "challenge") {
-    const image = imageFor(content, element);
-    if (kind === "image" && image) return { kind, ...image };
-    if (kind === "image") {
-      return { kind: "image", layout: "type", caption: element.title, credit: "", source: "Keep", prompt: element.title };
+  const plan = planFor(element.title, element.pillar);
+  let activity = authoredActivity(plan, index, kind);
+  if (kind === "trivia" && sourceAllowed(plan, "trivia")) {
+    const apiHit = (content.trivia || []).find((row) => {
+      const verdict = scoreItem(plan, row, "trivia");
+      if (!verdict.ok) logRejection("trivia", element.title, verdict.reason, row.question);
+      return verdict.ok;
+    });
+    if (apiHit) {
+      return withCaption(element, { kind: "trivia", ...apiHit }, `${element.title}: answer this question, then train.`);
     }
-    return {
-      kind: "challenge",
-      prompt: `Complete one scored set for ${element.title}. Record the result before you leave the card.`,
-      seconds: 90,
-      source: image?.source || "Keep",
-      imageUrl: image?.imageUrl || "",
-      credit: image?.credit || "",
-      url: image?.url || "",
-      caption: image?.caption || element.title,
-    };
+    const authored = authoredTrivia(plan, index);
+    return withCaption(element, { kind: "trivia", ...authored }, `${element.title}: answer this question, then train.`);
   }
-  if (kind === "music") return { kind, ...musicFor(content, element, index) };
-  return { kind: "reflection", prompt: `Where did ${element.title} show up today, and what is the next honest action?`, source: "Keep" };
+  if (kind === "chess" && plan?.lichess) {
+    const puzzle = (content.chess || []).find((row) => scoreItem(plan, row, "lichess").ok);
+    if (puzzle) {
+      return withCaption(element, { kind: "chess", ...puzzle }, `${element.title}: use this puzzle as decision training.`);
+    }
+    kind = "reflection";
+    activity = authoredActivity(plan, index, "reflection");
+  }
+  if (kind === "science" && sourceAllowed(plan, "nasa")) {
+    const item = (content.science || []).find((row) => nasaAllowed(plan, row) && scoreItem(plan, row, "nasa").ok);
+    if (item) {
+      return withCaption(element, { kind: "science", ...item, explanation: item.explanation || "" }, `${element.title}: use this image, then return to the next action.`);
+    }
+    kind = "reflection";
+    activity = authoredActivity(plan, index, "reflection");
+  }
+  if (kind === "image") {
+    const image = imageFor(content, element);
+    if (image && scoreItem(plan, image, "openverse").ok) {
+      return withCaption(element, { kind: "image", ...image }, `${element.title}: use this image, then do the next rep.`);
+    }
+    const fallback = authoredActivity(plan, index, "challenge");
+    return withCaption(element, { kind: "challenge", prompt: fallback.prompt, caption: fallback.caption, source: "Keep", checkin: fallback.checkin || "", timed: Boolean(fallback.timed), seconds: fallback.seconds || 0 }, fallback.caption);
+  }
+  if (kind === "music" && musicAllowed(plan)) {
+    const moodTracks = (content.music || []).filter((row) => !row.pillar || row.pillar === element.pillar);
+    const track = moodTracks[index % Math.max(moodTracks.length, 1)] || musicFor(content, element, index);
+    return withCaption(element, { kind: "music", ...track }, `${element.title}: play this, then start the routine.`);
+  }
+  if (kind === "challenge" || activity.kind === "challenge") {
+    return withCaption(element, {
+      kind: "challenge",
+      prompt: activity.prompt,
+      caption: activity.caption,
+      source: "Keep",
+      checkin: activity.checkin || "",
+      targetOz: activity.targetOz || 0,
+      timed: Boolean(activity.timed),
+      seconds: activity.timed ? activity.seconds || 180 : 0,
+    }, activity.caption);
+  }
+  return withCaption(element, {
+    kind: "reflection",
+    prompt: activity.prompt,
+    caption: activity.caption,
+    source: "Keep",
+  }, activity.caption);
 }
 
 export function rankElements(db) {
@@ -522,5 +572,7 @@ export function rankElements(db) {
 export function assignKinds(elements) {
   return elements.map((element, index) => ({ ...element, kind: kindFor(element.title, index) }));
 }
+
+export { scoreItem, planFor, isGolfSkill } from "./relevance.js";
 
 export { isCuriosity };

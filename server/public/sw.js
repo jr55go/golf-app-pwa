@@ -1,4 +1,4 @@
-const CACHE = "keep-shell-v16";
+const CACHE = "keep-shell-v17";
 const SHELL = [
   "/",
   "/index.html",

@@ -30,7 +30,7 @@ test("the Python curator builds a feed from mocked APIs and does not listen on a
     const url = new URL(req.url, "http://127.0.0.1");
     res.setHeader("Content-Type", "application/json");
     if (url.pathname === "/trivia") {
-      res.end(JSON.stringify({ results: [{ question: "Which club starts most holes?", incorrect_answers: ["Putter"], correct_answer: "Driver", category: "Sports" }] }));
+      res.end(JSON.stringify({ results: [{ question: "Which golf club starts most holes from the tee?", incorrect_answers: ["Putter"], correct_answer: "Driver", category: "Sports" }] }));
       return;
     }
     if (url.pathname === "/daily" || url.pathname === "/next") {
@@ -38,12 +38,12 @@ test("the Python curator builds a feed from mocked APIs and does not listen on a
       return;
     }
     if (url.pathname === "/nasa") {
-      res.end(JSON.stringify([{ title: "Mock sky", explanation: "A real archived sky image.", media_type: "image", hdurl: "https://example.test/sky.jpg", permalink: "https://example.test/apod" }]));
+      res.end(JSON.stringify([{ title: "Earth wind and weather over the horizon", explanation: "A weather and wind view of Earth.", media_type: "image", hdurl: "https://example.test/sky.jpg", permalink: "https://example.test/apod" }]));
       return;
     }
     if (url.pathname === "/openverse") {
       const query = url.searchParams.get("q") || "golf";
-      res.end(JSON.stringify({ results: [{ url: "https://example.test/photo.jpg", thumbnail: "https://example.test/photo.jpg", title: query, creator: "Mock", license: "cc0", foreign_landing_url: "https://example.test/photo" }] }));
+      res.end(JSON.stringify({ results: [{ url: "https://example.test/photo.jpg", thumbnail: "https://example.test/photo.jpg", title: `${query} golf water meal stretch`, tags: [{ name: "golf" }, { name: "water" }], creator: "Mock", license: "cc0", foreign_landing_url: "https://example.test/photo" }] }));
       return;
     }
     if (url.pathname === "/music") {
@@ -99,7 +99,7 @@ test("the Python curator builds a feed from mocked APIs and does not listen on a
   for (const row of joined) {
     const payload = JSON.parse(row.payload);
     if (payload.source === "NASA") {
-      assert.match(row.title, /Environmental assessment|Performance analysis/);
+      assert.match(row.title, /Environmental assessment|Faith and gratitude/);
     }
     if (row.title === "Nutrition") assert.notEqual(payload.source, "NASA");
   }
