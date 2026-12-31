@@ -27,6 +27,7 @@ init_paths() {
   UNIT_FILE="$SYSTEMD_DIR/${SERVICE_NAME}.service"
   CURATOR_SERVICE_FILE="$SYSTEMD_DIR/keep-curator.service"
   CURATOR_TIMER_FILE="$SYSTEMD_DIR/keep-curator.timer"
+  SOLOIST_UNIT_FILE="$SYSTEMD_DIR/keep-soloist.service"
 }
 
 json_file_to_python() {
@@ -306,12 +307,16 @@ load_state() {
   OWN_HOST=""
   OWN_HTTPS=""
   OWN_RUNTIME=""
+  OWN_SOLOIST=""
+  OWN_SOLOIST_ON=""
   if [[ -f "$STATE_FILE" ]]; then
     # shellcheck disable=SC1090
     source "$STATE_FILE"
     OWN_HOST="${KEEP_HOST_PORT:-${PORT:-}}"
     OWN_HTTPS="${KEEP_HTTPS_PORT:-}"
     OWN_RUNTIME="${KEEP_RUNTIME:-}"
+    OWN_SOLOIST="${KEEP_SOLOIST_PORT:-${SOLOIST_WS_PORT:-}}"
+    OWN_SOLOIST_ON="${KEEP_SOLOIST:-}"
   elif [[ -f "$ROOT/.keep-setup.env" ]]; then
     # shellcheck disable=SC1091
     source "$ROOT/.keep-setup.env"
@@ -332,7 +337,7 @@ write_state() {
       [[ "$line" == *=* ]] || continue
       key="${line%%=*}"
       case "$key" in
-        HOST|PORT|DATA_DIR|KEEP_HOST_PORT|KEEP_HTTPS_PORT|KEEP_RUNTIME|KEEP_ROOT) ;;
+        HOST|PORT|DATA_DIR|KEEP_HOST_PORT|KEEP_HTTPS_PORT|KEEP_RUNTIME|KEEP_ROOT|KEEP_SOLOIST|KEEP_SOLOIST_PORT|SOLOIST_WS_PORT|SOLOIST_BIN) ;;
         TZ) tz="${line#TZ=}" ;;
         *) preserved+="${line}"$'\n' ;;
       esac
@@ -348,6 +353,10 @@ KEEP_HOST_PORT=${HOST_PORT}
 KEEP_HTTPS_PORT=${HTTPS_PORT}
 KEEP_RUNTIME=${RUNTIME}
 KEEP_ROOT=${ROOT}
+KEEP_SOLOIST=${KEEP_SOLOIST_VALUE:-}
+KEEP_SOLOIST_PORT=${SOLOIST_PORT:-}
+SOLOIST_WS_PORT=${SOLOIST_PORT:-}
+SOLOIST_BIN=${SOLOIST_BIN_PATH:-}
 EOF
     if [[ -n "$preserved" ]]; then
       printf '%s' "$preserved"
@@ -420,6 +429,25 @@ Unit=keep-curator.service
 [Install]
 WantedBy=timers.target
 EOF
+  if [[ "${KEEP_SOLOIST_VALUE:-}" == "1" ]]; then
+    cat > "$SOLOIST_UNIT_FILE" <<EOF
+[Unit]
+Description=Keep Spotify Soloist player
+After=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=${STATE_FILE}
+WorkingDirectory=${ROOT}
+ExecStart=${ROOT}/scripts/keep-soloist.sh
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=default.target
+EOF
+  fi
 }
 
 start_systemd() {
@@ -427,6 +455,12 @@ start_systemd() {
   systemctl --user daemon-reload
   systemctl --user enable --now "$SERVICE_NAME"
   systemctl --user enable --now keep-curator.timer
+  if [[ "${KEEP_SOLOIST_VALUE:-}" == "1" ]]; then
+    systemctl --user enable --now keep-soloist.service
+  elif [[ -f "$SOLOIST_UNIT_FILE" ]]; then
+    systemctl --user disable --now keep-soloist.service >/dev/null 2>&1 || true
+    rm -f "$SOLOIST_UNIT_FILE"
+  fi
 }
 
 restart_systemd() {
@@ -434,6 +468,13 @@ restart_systemd() {
   systemctl --user daemon-reload
   systemctl --user restart "$SERVICE_NAME"
   systemctl --user enable --now keep-curator.timer
+  if [[ "${KEEP_SOLOIST_VALUE:-}" == "1" ]]; then
+    systemctl --user enable --now keep-soloist.service
+    systemctl --user restart keep-soloist.service
+  elif [[ -f "$SOLOIST_UNIT_FILE" ]]; then
+    systemctl --user disable --now keep-soloist.service >/dev/null 2>&1 || true
+    rm -f "$SOLOIST_UNIT_FILE"
+  fi
 }
 
 wait_for_health() {

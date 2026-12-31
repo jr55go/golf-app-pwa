@@ -1,7 +1,13 @@
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { isoNow } from "./clock.js";
-import { kindFor } from "./harada.js";
+import { isCuriosity, kindFor } from "./harada.js";
 
 const UA = "KeepHarada/1.0 (personal development PWA)";
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const IMAGE_QUERIES = JSON.parse(fs.readFileSync(path.join(ROOT, "curator", "image-queries.json"), "utf8"));
+const SPOTIFY_TRACKS = JSON.parse(fs.readFileSync(path.join(ROOT, "curator", "spotify-tracks.json"), "utf8"));
 
 function decode(text) {
   return String(text || "")
@@ -12,21 +18,36 @@ function decode(text) {
     .replace(/&gt;/g, ">");
 }
 
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+let openverseCooling = false;
+
 async function getJson(url, headers = {}) {
   let lastError;
-  for (let attempt = 0; attempt < 3; attempt += 1) {
+  for (let attempt = 0; attempt < 5; attempt += 1) {
     try {
       const res = await fetch(url, { headers: { Accept: "application/json", "User-Agent": UA, ...headers }, signal: AbortSignal.timeout(8000) });
-      if ((res.status === 429 || res.status === 503) && attempt < 2) {
-        await new Promise((resolve) => setTimeout(resolve, 900 * (attempt + 1)));
-        continue;
+      if (res.status === 429 || res.status === 503) {
+        const retryAfter = Number(res.headers.get("retry-after"));
+        if (Number.isFinite(retryAfter) && retryAfter > 30) {
+          const err = new Error(`${url} ${res.status}`);
+          err.retryAfter = retryAfter;
+          throw err;
+        }
+        if (attempt < 4) {
+          const wait = Number.isFinite(retryAfter) && retryAfter > 0 ? Math.min(retryAfter, 8) * 1000 : 600 * (attempt + 1);
+          await sleep(wait);
+          continue;
+        }
       }
       if (!res.ok) throw new Error(`${url} ${res.status}`);
       return res.json();
     } catch (err) {
       lastError = err;
-      if (attempt === 2) break;
-      await new Promise((resolve) => setTimeout(resolve, 400 * (attempt + 1)));
+      if (attempt === 4) break;
+      await sleep(400 * (attempt + 1));
     }
   }
   throw lastError;
@@ -36,9 +57,21 @@ function stripHtml(value) {
   return decode(String(value || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
 }
 
+function tokens(text) {
+  return new Set(String(text || "").toLowerCase().match(/[a-z0-9]+/g)?.filter((part) => part.length > 2) || []);
+}
+
+function relevant(query, text) {
+  const wanted = tokens(query);
+  const found = tokens(text);
+  if (!wanted.size) return true;
+  for (const token of wanted) if (found.has(token)) return true;
+  return false;
+}
+
 function readCache(db, key) {
-  const row = db.prepare("SELECT payload FROM content_cache WHERE key = ?").get(key);
-  return row ? JSON.parse(row.payload) : null;
+  const row = db.prepare("SELECT payload, fetched_at FROM content_cache WHERE key = ?").get(key);
+  return row ? { payload: JSON.parse(row.payload), fetchedAt: row.fetched_at } : null;
 }
 
 function writeCache(db, key, payload) {
@@ -47,10 +80,29 @@ function writeCache(db, key, payload) {
   ).run(key, isoNow(), JSON.stringify(payload));
 }
 
+function todayKey() {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: process.env.TZ || "America/Phoenix",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+}
+
+function fetchedToday(entry) {
+  if (!entry?.fetchedAt) return false;
+  const day = new Intl.DateTimeFormat("en-CA", {
+    timeZone: process.env.TZ || "America/Phoenix",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date(entry.fetchedAt));
+  return day === todayKey();
+}
+
 async function spotifyToken() {
   const direct = process.env.SPOTIFY_ACCESS_TOKEN || "";
   const configured = process.env.SPOTIFY_API_KEY || "";
-  // spak_ keys authenticate Spotify Soloist. They are not Web API tokens.
   if (direct) return direct;
   if (configured && !configured.startsWith("spak_") && !process.env.SPOTIFY_CLIENT_ID) {
     return configured;
@@ -79,7 +131,7 @@ async function fetchTrivia() {
     try {
       data = await getJson(`https://opentdb.com/api.php?amount=8&category=${category}&type=multiple`);
     } catch {
-      await new Promise((resolve) => setTimeout(resolve, 5100));
+      await sleep(5100);
       continue;
     }
     for (const row of data.results || []) {
@@ -92,7 +144,7 @@ async function fetchTrivia() {
         source: "Open Trivia DB",
       });
     }
-    await new Promise((resolve) => setTimeout(resolve, 5100));
+    await sleep(5100);
   }
   return rows;
 }
@@ -119,7 +171,7 @@ async function fetchChess() {
 }
 
 async function fetchNasa() {
-  const data = await getJson("https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=3");
+  const data = await getJson(process.env.KEEP_NASA_URL || "https://science.nasa.gov/wp-json/wp/v2/apod-basic?per_page=3");
   const rows = Array.isArray(data) ? data : [data];
   return rows.filter((row) => row?.title).map((row) => ({
     title: row.title,
@@ -130,149 +182,197 @@ async function fetchNasa() {
   }));
 }
 
-async function fetchOpenverse(query) {
-  const data = await getJson(`https://api.openverse.org/v1/images/?q=${encodeURIComponent(query)}&page_size=3`);
-  return (data.results || []).filter((row) => row.url).map((row) => ({
-    imageUrl: row.url,
-    caption: row.title || query,
-    credit: row.creator || "Openverse",
-    license: row.license || "",
-    source: "Openverse",
-    url: row.foreign_landing_url || row.url,
-  }));
+function openverseUrl(query) {
+  const base = process.env.KEEP_OPENVERSE_URL || "https://api.openverse.org/v1/images/";
+  const join = base.includes("?") ? "&" : "?";
+  return `${base}${join}q=${encodeURIComponent(query)}&page_size=5`;
 }
 
-async function fetchWikimedia(query) {
-  const search = await getJson(
-    `https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srnamespace=6&srlimit=4&format=json`
-  );
-  const titles = (search.query?.search || []).map((row) => row.title).filter(Boolean);
-  if (!titles.length) return [];
-  const data = await getJson(
-    `https://commons.wikimedia.org/w/api.php?action=query&titles=${encodeURIComponent(titles.join("|"))}&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=1200&format=json`
-  );
-  return Object.values(data.query?.pages || {}).flatMap((page) => {
-    const info = page.imageinfo?.[0];
-    const url = info?.thumburl || info?.url;
-    if (!url || !/^image\/(jpeg|png|webp)$/i.test(info?.mime || "")) return [];
-    const meta = info.extmetadata || {};
+async function fetchOpenverse(query) {
+  if (openverseCooling) throw new Error("Openverse is cooling down");
+  let data;
+  try {
+    data = await getJson(openverseUrl(query));
+  } catch (err) {
+    if (err.retryAfter > 30) openverseCooling = true;
+    throw err;
+  }
+  return (data.results || []).flatMap((row) => {
+    const imageUrl = row.thumbnail || row.url;
+    const text = `${row.title || ""} ${(row.tags || []).map((tag) => tag.name || tag).join(" ")}`;
+    if (!imageUrl || !relevant(query, text || query)) return [];
     return [{
-      imageUrl: url,
-      caption: page.title?.replace(/^File:/, "") || query,
-      credit: stripHtml(meta.Artist?.value || "Wikimedia Commons"),
-      license: stripHtml(meta.LicenseShortName?.value || ""),
-      source: "Wikimedia Commons",
-      url: info.descriptionurl || url,
+      imageUrl,
+      caption: row.title || query,
+      credit: row.creator || "Openverse",
+      license: row.license || "",
+      source: "Openverse",
+      url: row.foreign_landing_url || row.url,
+      query,
     }];
   });
 }
 
-async function fetchNasaImages() {
-  const nasa = await getJson("https://images-api.nasa.gov/search?q=earth&media_type=image&page_size=6");
-  const images = [];
-  for (const item of nasa.collection?.items || []) {
-    const href = item.links?.find((link) => link.href)?.href;
-    if (!href) continue;
-    images.push({
-      imageUrl: href,
-      caption: item.data?.[0]?.title || "NASA image",
-      credit: "NASA",
-      license: "NASA",
-      source: "NASA",
-      url: href,
-    });
-  }
-  return images;
+async function fetchWikimedia(query) {
+  const base = process.env.KEEP_WIKIMEDIA_URL || "https://commons.wikimedia.org/w/api.php";
+  const data = await getJson(
+    `${base}?action=query&generator=search&gsrsearch=${encodeURIComponent(query)}&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=1200&format=json`
+  );
+  if (data.error) throw new Error(data.error.info || "Wikimedia search failed");
+  const ranked = Object.values(data.query?.pages || {}).flatMap((page) => {
+    const info = page.imageinfo?.[0];
+    const url = info?.thumburl || info?.url;
+    if (!url || !/^image\/(jpeg|png|webp)$/i.test(info?.mime || "")) return [];
+    const caption = page.title?.replace(/^File:/, "") || query;
+    const score = [...tokens(query)].filter((token) => tokens(caption).has(token)).length;
+    if (!score) return [];
+    const meta = info.extmetadata || {};
+    return [{
+      score,
+      imageUrl: url,
+      caption,
+      credit: stripHtml(meta.Artist?.value || "Wikimedia Commons"),
+      license: stripHtml(meta.LicenseShortName?.value || ""),
+      source: "Wikimedia Commons",
+      url: info.descriptionurl || url,
+      query,
+    }];
+  }).sort((a, b) => b.score - a.score);
+  return ranked.map(({ score, ...image }) => image);
 }
 
-async function fetchImages() {
-  const queries = ["golf course", "golf swing", "putting green", "chess board"];
-  const images = [];
-  for (const query of queries) {
-    try {
-      images.push(...await fetchOpenverse(query));
-    } catch {
-      // Openverse rate-limits anonymous clients. Keep going and fill from the other libraries.
-    }
-    await new Promise((resolve) => setTimeout(resolve, 250));
+async function imageForQuery(query) {
+  try {
+    const openverse = await fetchOpenverse(query);
+    if (openverse[0]) return openverse[0];
+  } catch {
+    // Openverse rate-limits anonymous clients. Try the same query on Wikimedia.
   }
-  if (images.length) return images;
-  for (const query of queries) {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
     try {
-      images.push(...await fetchWikimedia(query));
+      const wiki = await fetchWikimedia(query);
+      if (wiki[0]) return wiki[0];
     } catch {
-      // Wikimedia is the backup when Openverse is unavailable.
+      await sleep(600 * (attempt + 1));
     }
   }
-  if (images.length) return images;
-  return fetchNasaImages();
+  return null;
+}
+
+export async function fetchElementImages(titles) {
+  const byQuery = new Map();
+  const byElement = {};
+  for (const title of titles) {
+    const query = IMAGE_QUERIES[title] || title;
+    if (!byQuery.has(query)) {
+      byQuery.set(query, await imageForQuery(query));
+      if (!process.env.KEEP_OPENVERSE_URL) await sleep(800);
+    }
+    const image = byQuery.get(query);
+    if (image) byElement[title] = image;
+  }
+  return { day: todayKey(), byElement };
+}
+
+function spotifyUrlFromUri(uri) {
+  const match = String(uri || "").match(/^spotify:(track|album|playlist):([A-Za-z0-9]+)$/);
+  if (!match) return "";
+  return `https://open.spotify.com/${match[1]}/${match[2]}`;
+}
+
+function uriFromSpotifyUrl(url) {
+  const match = String(url || "").match(/open\.spotify\.com\/(track|album|playlist)\/([A-Za-z0-9]+)/);
+  return match ? `spotify:${match[1]}:${match[2]}` : "";
+}
+
+async function oembed(url) {
+  if (!url) return null;
+  const endpoint = process.env.KEEP_SPOTIFY_OEMBED_URL || "https://open.spotify.com/oembed";
+  const join = endpoint.includes("?") ? "&" : "?";
+  try {
+    return await getJson(`${endpoint}${join}url=${encodeURIComponent(url)}`);
+  } catch {
+    return null;
+  }
+}
+
+async function spotifyFromMusicBrainz(recordingId) {
+  if (!recordingId) return "";
+  const base = process.env.KEEP_MUSICBRAINZ_LOOKUP_URL || "https://musicbrainz.org/ws/2/recording";
+  try {
+    const data = await getJson(`${base}/${recordingId}?inc=url-rels&fmt=json`);
+    const rel = (data.relations || []).find((row) => String(row.url?.resource || "").includes("open.spotify.com/"));
+    return uriFromSpotifyUrl(rel?.url?.resource || "");
+  } catch {
+    return "";
+  }
 }
 
 async function fetchMusic() {
+  const tracks = [];
   const token = await spotifyToken();
   if (token) {
     try {
-      const data = await getJson("https://api.spotify.com/v1/search?q=focus%20instrumental&type=track,album,artist,playlist&limit=6", {
+      const data = await getJson("https://api.spotify.com/v1/search?q=focus%20instrumental&type=track&limit=6", {
         Authorization: `Bearer ${token}`,
       });
-      const tracks = (data.tracks?.items || []).map((track) => ({
-        title: track.name,
-        artist: (track.artists || []).map((artist) => artist.name).join(", "),
-        album: track.album?.name || "",
-        artwork: track.album?.images?.[0]?.url || "",
-        url: track.external_urls?.spotify || "",
-        source: "Spotify",
-      }));
-      for (const album of data.albums?.items || []) {
+      for (const track of data.tracks?.items || []) {
         tracks.push({
-          title: album.name,
-          artist: (album.artists || []).map((artist) => artist.name).join(", "),
-          album: album.name,
-          artwork: album.images?.[0]?.url || "",
-          url: album.external_urls?.spotify || "",
+          title: track.name,
+          artist: (track.artists || []).map((artist) => artist.name).join(", "),
+          album: track.album?.name || "",
+          artwork: track.album?.images?.[0]?.url || "",
+          uri: track.uri || "",
+          url: track.external_urls?.spotify || spotifyUrlFromUri(track.uri),
           source: "Spotify",
         });
       }
-      for (const playlist of data.playlists?.items || []) {
-        if (!playlist) continue;
-        tracks.push({
-          title: playlist.name,
-          artist: playlist.owner?.display_name || "Spotify",
-          album: "",
-          artwork: playlist.images?.[0]?.url || "",
-          url: playlist.external_urls?.spotify || "",
-          source: "Spotify",
-        });
-      }
-      if (tracks.length) return tracks;
     } catch {
-      // Soloist keys cannot search the catalog. Use MusicBrainz metadata and a Spotify link.
+      // Client-credentials search is optional. Curated URIs and MusicBrainz still apply.
     }
   }
+
   try {
-    const data = await getJson("https://musicbrainz.org/ws/2/recording/?query=tag:instrumental&limit=8&fmt=json");
-    const tracks = (data.recordings || []).map((row) => {
+    const data = await getJson(process.env.KEEP_MUSICBRAINZ_URL || "https://musicbrainz.org/ws/2/recording/?query=tag:instrumental&limit=6&fmt=json");
+    for (const row of data.recordings || []) {
       const artist = (row["artist-credit"] || []).map((credit) => credit.name).join(", ");
-      return {
+      const release = row.releases?.[0];
+      const uri = process.env.KEEP_MUSICBRAINZ_URL ? "" : await spotifyFromMusicBrainz(row.id);
+      if (!process.env.KEEP_MUSICBRAINZ_URL) await sleep(1100);
+      let artwork = release?.id ? `https://coverartarchive.org/release/${release.id}/front-250` : "";
+      const url = uri ? spotifyUrlFromUri(uri) : `https://open.spotify.com/search/${encodeURIComponent(`${row.title} ${artist}`)}`;
+      if (uri) {
+        const meta = await oembed(url);
+        if (meta?.thumbnail_url) artwork = meta.thumbnail_url;
+      }
+      tracks.push({
         title: row.title,
         artist,
-        artwork: "",
-        url: `https://open.spotify.com/search/${encodeURIComponent(`${row.title} ${artist}`)}`,
+        album: release?.title || "",
+        artwork,
+        uri,
+        url,
         source: "MusicBrainz",
-      };
-    }).filter((row) => row.title);
-    if (tracks.length) return tracks;
+      });
+    }
   } catch {
-    // MusicBrainz is often briefly unavailable. Use the public iTunes catalog next.
+    // MusicBrainz is often briefly unavailable.
   }
-  const itunes = await getJson("https://itunes.apple.com/search?term=focus%20instrumental&entity=song&limit=8");
-  return (itunes.results || []).map((row) => ({
-    title: row.trackName,
-    artist: row.artistName,
-    artwork: row.artworkUrl100 || "",
-    url: `https://open.spotify.com/search/${encodeURIComponent(`${row.trackName} ${row.artistName}`)}`,
-    source: "iTunes",
-  })).filter((row) => row.title);
+
+  for (const [pillar, item] of Object.entries(SPOTIFY_TRACKS)) {
+    const meta = await oembed(item.url);
+    tracks.push({
+      title: meta?.title || item.title,
+      artist: item.artist,
+      album: "",
+      artwork: meta?.thumbnail_url || "",
+      uri: item.uri,
+      url: item.url,
+      pillar,
+      source: "Spotify",
+    });
+  }
+  return tracks.filter((row) => row.title);
 }
 
 const FALLBACK = {
@@ -298,38 +398,47 @@ const FALLBACK = {
     source: "Keep",
     url: "https://apod.nasa.gov/",
   }],
-  images: [],
-  music: [{
-    title: "Practice with one steady track",
-    artist: "Choose a song you already use for focus",
-    artwork: "",
-    url: "https://open.spotify.com/search/focus%20instrumental",
-    source: "Keep",
-  }],
+  images: { day: "", byElement: {} },
+  music: Object.entries(SPOTIFY_TRACKS).map(([pillar, item]) => ({ ...item, album: "", artwork: "", pillar, source: "Spotify" })),
 };
+
+function cachedPayload(db, key, fallback) {
+  return readCache(db, key)?.payload || fallback;
+}
 
 export async function refreshContentCache(db, { offline = false } = {}) {
   if (offline || process.env.KEEP_CURATOR_OFFLINE === "1") {
     return {
-      trivia: readCache(db, "trivia") || FALLBACK.trivia,
-      chess: readCache(db, "chess") || FALLBACK.chess,
-      science: readCache(db, "science") || FALLBACK.science,
-      images: readCache(db, "images") || FALLBACK.images,
-      music: readCache(db, "music") || FALLBACK.music,
+      trivia: cachedPayload(db, "trivia", FALLBACK.trivia),
+      chess: cachedPayload(db, "chess", FALLBACK.chess),
+      science: cachedPayload(db, "science", FALLBACK.science),
+      images: cachedPayload(db, "images", FALLBACK.images),
+      music: cachedPayload(db, "music", FALLBACK.music),
     };
   }
+  const titles = db.prepare("SELECT DISTINCT title FROM elements").all().map((row) => row.title);
   const jobs = [
     ["trivia", fetchTrivia, FALLBACK.trivia],
     ["chess", fetchChess, FALLBACK.chess],
     ["science", fetchNasa, FALLBACK.science],
-    ["images", fetchImages, FALLBACK.images],
+    ["images", () => fetchElementImages(titles), FALLBACK.images],
     ["music", fetchMusic, FALLBACK.music],
   ];
   const out = {};
   for (const [key, fetcher, fallback] of jobs) {
+    const cached = readCache(db, key);
+    if (key === "images" && cached?.payload?.byElement && fetchedToday(cached) && Object.keys(cached.payload.byElement).length >= 12) {
+      out[key] = cached.payload;
+      continue;
+    }
+    if (key !== "images" && cached && fetchedToday(cached)) {
+      out[key] = cached.payload;
+      continue;
+    }
     try {
       const payload = await fetcher();
-      if (payload?.length) {
+      const usable = key === "images" ? payload?.byElement && Object.keys(payload.byElement).length : payload?.length;
+      if (usable) {
         writeCache(db, key, payload);
         out[key] = payload;
         continue;
@@ -337,7 +446,7 @@ export async function refreshContentCache(db, { offline = false } = {}) {
     } catch {
       // Keep the last good cache when a source is down or rate-limited.
     }
-    out[key] = readCache(db, key) || fallback;
+    out[key] = cached?.payload || fallback;
   }
   return out;
 }
@@ -347,6 +456,19 @@ function pick(list, index) {
   return list[index % list.length];
 }
 
+function imageFor(content, element) {
+  return content.images?.byElement?.[element.title] || null;
+}
+
+function musicFor(content, element, index) {
+  const linked = (content.music || []).filter((row) => row.uri && (!row.pillar || row.pillar === element.pillar));
+  const chosen = pick(linked, index) || pick(content.music, index) || FALLBACK.music[0];
+  const curated = SPOTIFY_TRACKS[element.pillar];
+  if (chosen?.uri) return chosen;
+  if (curated) return { ...curated, artwork: chosen?.artwork || "", album: "", source: "Spotify" };
+  return chosen;
+}
+
 export function payloadFor(kind, content, index, element) {
   if (kind === "trivia") {
     const professional = /tournament|competitive|network|coach|financial|sponsor|brand|business|equipment|career|professional/i.test(element.title);
@@ -354,16 +476,28 @@ export function payloadFor(kind, content, index, element) {
     return { kind, ...(pick(bank, index) || FALLBACK.trivia[0]) };
   }
   if (kind === "chess") return { kind, ...(pick(content.chess, index) || FALLBACK.chess[0]) };
-  if (kind === "science") return { kind, ...(pick(content.science, index) || FALLBACK.science[0]) };
-  if (kind === "image") {
-    const image = pick(content.images, index);
-    if (image) return { kind, ...image };
-    return { kind: "reflection", prompt: `What would a committed rep for ${element.title} look like today?`, source: "Keep" };
+  if (kind === "science" && isCuriosity(element.title)) {
+    return { kind, ...(pick(content.science, index) || FALLBACK.science[0]) };
   }
-  if (kind === "music") return { kind, ...(pick(content.music, index) || FALLBACK.music[0]) };
-  if (kind === "challenge") {
-    return { kind, prompt: `Complete one scored set for ${element.title}. Record the result before you leave the card.`, source: "Keep" };
+  if (kind === "science") kind = "reflection";
+  if (kind === "image" || kind === "challenge") {
+    const image = imageFor(content, element);
+    if (kind === "image" && image) return { kind, ...image };
+    if (kind === "image") {
+      return { kind: "image", layout: "type", caption: element.title, credit: "", source: "Keep", prompt: element.title };
+    }
+    return {
+      kind: "challenge",
+      prompt: `Complete one scored set for ${element.title}. Record the result before you leave the card.`,
+      seconds: 90,
+      source: image?.source || "Keep",
+      imageUrl: image?.imageUrl || "",
+      credit: image?.credit || "",
+      url: image?.url || "",
+      caption: image?.caption || element.title,
+    };
   }
+  if (kind === "music") return { kind, ...musicFor(content, element, index) };
   return { kind: "reflection", prompt: `Where did ${element.title} show up today, and what is the next honest action?`, source: "Keep" };
 }
 
@@ -388,3 +522,5 @@ export function rankElements(db) {
 export function assignKinds(elements) {
   return elements.map((element, index) => ({ ...element, kind: kindFor(element.title, index) }));
 }
+
+export { isCuriosity };

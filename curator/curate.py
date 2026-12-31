@@ -31,8 +31,8 @@ FALLBACK = {
     ],
     "chess": [{"id": "fallback", "fen": "6k1/5ppp/8/8/8/8/5PPP/4R1K1 w - - 0 1", "rating": 1200, "themes": ["mate", "backRank"], "solution": ["e1e8"], "source": "Keep", "url": "https://lichess.org/training"}],
     "science": [{"title": "Look up, then come back to the next shot", "explanation": "A short look at a real sky image is enough. Then return to the next committed action.", "imageUrl": "", "source": "Keep", "url": "https://science.nasa.gov/apod/"}],
-    "images": [],
-    "music": [{"title": "Practice with one steady track", "artist": "Choose a song you already use for focus", "artwork": "", "url": "https://open.spotify.com/search/focus%20instrumental", "source": "Keep"}],
+    "images": {"day": "", "byElement": {}},
+    "music": [],
 }
 
 
@@ -42,20 +42,29 @@ def env_url(name: str, default: str) -> str:
 
 def get_json(url: str, headers: dict | None = None, data: bytes | None = None):
     last_error = None
-    for attempt in range(3):
+    for attempt in range(5):
         req = urllib.request.Request(url, data=data, headers={"Accept": "application/json", "User-Agent": UA, **(headers or {})})
         try:
             with urllib.request.urlopen(req, timeout=8) as res:
                 return json.loads(res.read().decode("utf-8"))
         except urllib.error.HTTPError as err:
             last_error = err
-            if err.code in (429, 503) and attempt < 2:
-                time.sleep(0.9 * (attempt + 1))
-                continue
+            if err.code in (429, 503):
+                retry_after = err.headers.get("Retry-After") if err.headers else None
+                try:
+                    retry_seconds = float(retry_after) if retry_after else 0
+                except ValueError:
+                    retry_seconds = 0
+                if retry_seconds > 30:
+                    raise
+                if attempt < 4:
+                    wait = min(retry_seconds, 8) if retry_seconds else 0.6 * (attempt + 1)
+                    time.sleep(wait)
+                    continue
             raise
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as err:
             last_error = err
-            if attempt == 2:
+            if attempt == 4:
                 raise
             time.sleep(0.4 * (attempt + 1))
     raise last_error
@@ -74,9 +83,15 @@ def score_text(goal: str, text: str) -> int:
     return len(tokens(goal) & tokens(text))
 
 
+def is_curiosity(goal: str) -> bool:
+    return bool(re.search(r"environmental assessment|performance analysis", goal or "", re.I))
+
+
 def kind_for(goal: str, index: int) -> str:
     text = goal.lower()
-    if re.search(r"rule|knowledge|iq|analysis|financial|business|career|sponsor|brand", text):
+    if is_curiosity(goal):
+        return "science"
+    if re.search(r"rule|knowledge|iq|financial|business|career|sponsor|brand", text):
         return "trivia" if index % 2 else "reflection"
     if re.search(r"focus|target|strategy|selection|reading|tough|competitive|closing", text):
         return "chess"
@@ -85,8 +100,8 @@ def kind_for(goal: str, index: int) -> str:
     if re.search(r"confidence|belief|faith|gratitude|resilien|courage|commit", text):
         return "music" if index % 2 else "reflection"
     if re.search(r"professional|tournament|network|coach|equipment", text):
-        return "science" if index % 2 else "reflection"
-    cycle = ["reflection", "challenge", "music", "trivia", "image", "science", "chess"]
+        return "trivia" if index % 2 else "reflection"
+    cycle = ["reflection", "challenge", "music", "trivia", "image", "chess"]
     return cycle[index % len(cycle)]
 
 
@@ -197,147 +212,207 @@ def fetch_nasa():
     return out
 
 
+def relevant(query: str, text: str) -> bool:
+    wanted = tokens(query)
+    found = tokens(text)
+    return not wanted or bool(wanted & found)
+
+
 def fetch_openverse(query: str):
     base = env_url("KEEP_OPENVERSE_URL", "https://api.openverse.org/v1/images/")
-    data = get_json(base + ("&" if "?" in base else "?") + "q=" + urllib.parse.quote(query) + "&page_size=3")
+    data = get_json(base + ("&" if "?" in base else "?") + "q=" + urllib.parse.quote(query) + "&page_size=5")
     images = []
     for row in data.get("results") or []:
-        if row.get("url"):
+        image_url = row.get("thumbnail") or row.get("url")
+        tag_text = " ".join(
+            (tag.get("name") if isinstance(tag, dict) else str(tag)) for tag in (row.get("tags") or [])
+        )
+        text = f"{row.get('title') or ''} {tag_text}".strip() or query
+        if image_url and relevant(query, text):
             images.append({
-                "imageUrl": row.get("url"),
+                "imageUrl": image_url,
                 "caption": row.get("title") or query,
                 "credit": row.get("creator") or "Openverse",
                 "license": row.get("license") or "",
                 "source": "Openverse",
                 "url": row.get("foreign_landing_url") or row.get("url"),
+                "query": query,
             })
     return images
 
 
 def fetch_wikimedia(query: str):
-    search = get_json(
-        "https://commons.wikimedia.org/w/api.php?action=query&list=search&srsearch="
-        + urllib.parse.quote(query)
-        + "&srnamespace=6&srlimit=4&format=json"
-    )
-    titles = [row.get("title") for row in ((search.get("query") or {}).get("search") or []) if row.get("title")]
-    if not titles:
-        return []
+    base = env_url("KEEP_WIKIMEDIA_URL", "https://commons.wikimedia.org/w/api.php")
     data = get_json(
-        "https://commons.wikimedia.org/w/api.php?action=query&titles="
-        + urllib.parse.quote("|".join(titles))
-        + "&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=1200&format=json"
+        base
+        + "?action=query&generator=search&gsrsearch="
+        + urllib.parse.quote(query)
+        + "&gsrnamespace=6&gsrlimit=6&prop=imageinfo&iiprop=url|mime|extmetadata&iiurlwidth=1200&format=json"
     )
+    if data.get("error"):
+        raise urllib.error.URLError(data["error"].get("info") or "Wikimedia search failed")
     images = []
     for page in (data.get("query") or {}).get("pages", {}).values():
         info = ((page.get("imageinfo") or [{}])[0])
         image_url = info.get("thumburl") or info.get("url") or ""
         if (info.get("mime") or "") not in ("image/jpeg", "image/png", "image/webp"):
             continue
+        caption = (page.get("title") or query).replace("File:", "", 1)
+        score = len(tokens(query) & tokens(caption))
+        if not score:
+            continue
         meta = info.get("extmetadata") or {}
         images.append({
+            "score": score,
             "imageUrl": image_url,
-            "caption": (page.get("title") or query).replace("File:", "", 1),
+            "caption": caption,
             "credit": strip_html((meta.get("Artist") or {}).get("value") or "Wikimedia Commons"),
             "license": strip_html((meta.get("LicenseShortName") or {}).get("value") or ""),
             "source": "Wikimedia Commons",
             "url": info.get("descriptionurl") or image_url,
+            "query": query,
         })
+    images.sort(key=lambda row: -row["score"])
+    for row in images:
+        row.pop("score", None)
     return images
 
 
-def fetch_images():
-    images = []
-    queries = ("golf course", "golf swing", "putting green", "chess board")
-    for query in queries:
+def load_json_file(name: str):
+    path = os.path.join(os.path.dirname(__file__), name)
+    with open(path, encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+IMAGE_QUERIES = load_json_file("image-queries.json")
+SPOTIFY_TRACKS = load_json_file("spotify-tracks.json")
+
+
+def image_for_query(query: str):
+    try:
+        found = fetch_openverse(query)
+        if found:
+            return found[0]
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError):
+        pass
+    for attempt in range(3):
         try:
-            images.extend(fetch_openverse(query))
+            found = fetch_wikimedia(query)
+            if found:
+                return found[0]
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError):
-            pass
-    if images:
-        return images
-    for query in queries:
-        try:
-            images.extend(fetch_wikimedia(query))
-        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError):
-            pass
-    return images
+            time.sleep(0.6 * (attempt + 1))
+    return None
+
+
+def fetch_images(db: sqlite3.Connection):
+    titles = [row[0] for row in db.execute("SELECT DISTINCT title FROM elements")]
+    by_query = {}
+    by_element = {}
+    for title in titles:
+        query = IMAGE_QUERIES.get(title) or title
+        if query not in by_query:
+            by_query[query] = image_for_query(query)
+            if not os.environ.get("KEEP_OPENVERSE_URL"):
+                time.sleep(0.8)
+        if by_query[query]:
+            by_element[title] = by_query[query]
+    return {"day": target_date(local_now()), "byElement": by_element}
+
+
+def spotify_url_from_uri(uri: str) -> str:
+    match = re.match(r"spotify:(track|album|playlist):([A-Za-z0-9]+)$", uri or "")
+    return f"https://open.spotify.com/{match.group(1)}/{match.group(2)}" if match else ""
+
+
+def uri_from_spotify_url(url: str) -> str:
+    match = re.search(r"open\.spotify\.com/(track|album|playlist)/([A-Za-z0-9]+)", url or "")
+    return f"spotify:{match.group(1)}:{match.group(2)}" if match else ""
+
+
+def spotify_oembed(url: str):
+    if not url:
+        return None
+    endpoint = env_url("KEEP_SPOTIFY_OEMBED_URL", "https://open.spotify.com/oembed")
+    try:
+        return get_json(endpoint + ("&" if "?" in endpoint else "?") + "url=" + urllib.parse.quote(url))
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError):
+        return None
+
+
+def spotify_from_musicbrainz(recording_id: str) -> str:
+    if not recording_id or os.environ.get("KEEP_MUSICBRAINZ_URL"):
+        return ""
+    try:
+        data = get_json(f"https://musicbrainz.org/ws/2/recording/{recording_id}?inc=url-rels&fmt=json")
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError):
+        return ""
+    for rel in data.get("relations") or []:
+        uri = uri_from_spotify_url(((rel.get("url") or {}).get("resource")) or "")
+        if uri:
+            return uri
+    return ""
 
 
 def fetch_music():
+    tracks = []
     token = spotify_token()
     if token:
         try:
             search = env_url("KEEP_SPOTIFY_SEARCH_URL", "https://api.spotify.com/v1/search")
             data = get_json(
-                search + ("&" if "?" in search else "?") + "q=focus%20instrumental&type=track,album,artist,playlist&limit=6",
+                search + ("&" if "?" in search else "?") + "q=focus%20instrumental&type=track&limit=6",
                 {"Authorization": f"Bearer {token}"},
             )
-            tracks = []
             for track in ((data.get("tracks") or {}).get("items") or []):
                 tracks.append({
                     "title": track.get("name"),
                     "artist": ", ".join(artist.get("name", "") for artist in track.get("artists") or []),
                     "album": (track.get("album") or {}).get("name") or "",
                     "artwork": ((track.get("album") or {}).get("images") or [{}])[0].get("url", ""),
+                    "uri": track.get("uri") or "",
                     "url": (track.get("external_urls") or {}).get("spotify", ""),
                     "source": "Spotify",
                 })
-            for album in ((data.get("albums") or {}).get("items") or [])[:2]:
-                tracks.append({
-                    "title": album.get("name"),
-                    "artist": ", ".join(artist.get("name", "") for artist in album.get("artists") or []),
-                    "album": album.get("name") or "",
-                    "artwork": ((album.get("images") or [{}])[0]).get("url", ""),
-                    "url": (album.get("external_urls") or {}).get("spotify", ""),
-                    "source": "Spotify",
-                })
-            for playlist in ((data.get("playlists") or {}).get("items") or [])[:2]:
-                if not playlist:
-                    continue
-                tracks.append({
-                    "title": playlist.get("name"),
-                    "artist": ((playlist.get("owner") or {}).get("display_name") or "Spotify"),
-                    "album": "",
-                    "artwork": ((playlist.get("images") or [{}])[0]).get("url", ""),
-                    "url": (playlist.get("external_urls") or {}).get("spotify", ""),
-                    "source": "Spotify",
-                })
-            if tracks:
-                return tracks
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError, IndexError):
             pass
     try:
-        data = get_json(env_url("KEEP_MUSICBRAINZ_URL", "https://musicbrainz.org/ws/2/recording/?query=tag:instrumental&limit=8&fmt=json"))
-        rows = []
+        data = get_json(env_url("KEEP_MUSICBRAINZ_URL", "https://musicbrainz.org/ws/2/recording/?query=tag:instrumental&limit=6&fmt=json"))
         for row in data.get("recordings") or []:
             artist = ", ".join(credit.get("name", "") for credit in row.get("artist-credit") or [])
-            rows.append({
+            release = (row.get("releases") or [{}])[0]
+            uri = spotify_from_musicbrainz(row.get("id") or "")
+            if not os.environ.get("KEEP_MUSICBRAINZ_URL"):
+                time.sleep(1.1)
+            artwork = f"https://coverartarchive.org/release/{release.get('id')}/front-250" if release.get("id") else ""
+            url = spotify_url_from_uri(uri) if uri else "https://open.spotify.com/search/" + urllib.parse.quote(f"{row.get('title')} {artist}")
+            if uri:
+                meta = spotify_oembed(url) or {}
+                artwork = meta.get("thumbnail_url") or artwork
+            tracks.append({
                 "title": row.get("title"),
                 "artist": artist,
-                "album": ((row.get("releases") or [{}])[0]).get("title") or "",
-                "artwork": "",
-                "url": "https://open.spotify.com/search/" + urllib.parse.quote(f"{row.get('title')} {artist}"),
+                "album": release.get("title") or "",
+                "artwork": artwork,
+                "uri": uri,
+                "url": url,
                 "source": "MusicBrainz",
             })
-        if rows:
-            return rows
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
         pass
-    data = get_json(env_url("KEEP_ITUNES_URL", "https://itunes.apple.com/search?term=focus%20instrumental&entity=song&limit=8"))
-    rows = []
-    for row in data.get("results") or []:
-        title = row.get("trackName") or ""
-        artist = row.get("artistName") or ""
-        rows.append({
-            "title": title,
-            "artist": artist,
-            "album": row.get("collectionName") or "",
-            "artwork": row.get("artworkUrl100") or "",
-            "url": "https://open.spotify.com/search/" + urllib.parse.quote(f"{title} {artist}"),
-            "source": "iTunes",
+    for pillar, item in SPOTIFY_TRACKS.items():
+        meta = spotify_oembed(item.get("url") or "") or {}
+        tracks.append({
+            "title": meta.get("title") or item.get("title"),
+            "artist": item.get("artist") or "Spotify",
+            "album": "",
+            "artwork": meta.get("thumbnail_url") or "",
+            "uri": item.get("uri"),
+            "url": item.get("url"),
+            "pillar": pillar,
+            "source": "Spotify",
         })
-    return rows
+    return [row for row in tracks if row.get("title")]
 
 
 def maybe_local_model(prompt: str) -> str | None:
@@ -421,6 +496,17 @@ def target_date(now: datetime) -> str:
     return now.date().isoformat()
 
 
+def cache_fresh(db: sqlite3.Connection, key: str) -> bool:
+    row = db.execute("SELECT fetched_at FROM content_cache WHERE key = ?", (key,)).fetchone()
+    if not row:
+        return False
+    try:
+        fetched = datetime.fromisoformat(row[0].replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    return fetched.astimezone(local_now().tzinfo).date() == local_now().date()
+
+
 def load_content(db: sqlite3.Connection) -> dict:
     if os.environ.get("KEEP_CURATOR_OFFLINE") == "1":
         return {key: cache_get(db, key) or FALLBACK[key] for key in FALLBACK}
@@ -428,20 +514,30 @@ def load_content(db: sqlite3.Connection) -> dict:
         "trivia": fetch_trivia,
         "chess": fetch_chess,
         "science": fetch_nasa,
-        "images": fetch_images,
+        "images": lambda: fetch_images(db),
         "music": fetch_music,
     }
     out = {}
     for key, fetcher in jobs.items():
+        cached = cache_get(db, key)
+        if cached and cache_fresh(db, key) and not (key == "images" and len((cached or {}).get("byElement") or {}) < 12):
+            out[key] = cached
+            continue
         try:
             payload = fetcher()
-            if payload:
+            usable = bool((payload or {}).get("byElement")) if key == "images" else bool(payload)
+            if usable:
                 cache_put(db, key, payload)
                 out[key] = payload
                 continue
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError, IndexError):
             pass
-        out[key] = cache_get(db, key) or FALLBACK[key]
+        out[key] = cached or FALLBACK[key]
+    if not out.get("music"):
+        out["music"] = [
+            {**item, "album": "", "artwork": "", "pillar": pillar, "source": "Spotify"}
+            for pillar, item in SPOTIFY_TRACKS.items()
+        ]
     return out
 
 
@@ -465,7 +561,7 @@ def ranked_elements(db: sqlite3.Connection):
     return ranked
 
 
-def payload_for(kind: str, content: dict, index: int, goal: str) -> dict:
+def payload_for(kind: str, content: dict, index: int, goal: str, pillar: str = "") -> dict:
     if kind == "trivia":
         professional = bool(re.search(r"tournament|competitive|network|coach|financial|sponsor|brand|business|equipment|career|professional", goal, re.I))
         bank = content.get("trivia") if professional and content.get("trivia") else FALLBACK["trivia"]
@@ -476,19 +572,37 @@ def payload_for(kind: str, content: dict, index: int, goal: str) -> dict:
         if isinstance(chosen.get("themes"), list):
             chosen = {**chosen, "themes": chosen["themes"]}
         return {"kind": kind, **chosen}
-    if kind == "science":
+    if kind == "science" and is_curiosity(goal):
         chosen = pick_best(content.get("science") or [], goal, ("title", "explanation"), index) or FALLBACK["science"][0]
         return {"kind": kind, **chosen}
+    if kind == "science":
+        kind = "reflection"
+    image = ((content.get("images") or {}).get("byElement") or {}).get(goal)
+    if kind == "image" and image:
+        return {"kind": kind, **image}
     if kind == "image":
-        chosen = pick_best(content.get("images") or [], goal, ("caption",), index)
-        if chosen:
-            return {"kind": kind, **chosen}
-        return {"kind": "reflection", "prompt": f"What would a committed rep for {goal} look like today?", "source": "Keep"}
-    if kind == "music":
-        chosen = pick_best(content.get("music") or [], goal, ("title", "artist", "album"), index) or FALLBACK["music"][0]
-        return {"kind": kind, **chosen}
+        return {"kind": "image", "layout": "type", "caption": goal, "credit": "", "source": "Keep", "prompt": goal}
     if kind == "challenge":
-        return {"kind": kind, "prompt": f"Complete one scored set for {goal}. Record the result before you leave the card.", "source": "Keep"}
+        return {
+            "kind": kind,
+            "prompt": f"Complete one scored set for {goal}. Record the result before you leave the card.",
+            "seconds": 90,
+            "source": (image or {}).get("source") or "Keep",
+            "imageUrl": (image or {}).get("imageUrl") or "",
+            "credit": (image or {}).get("credit") or "",
+            "url": (image or {}).get("url") or "",
+            "caption": (image or {}).get("caption") or goal,
+        }
+    if kind == "music":
+        linked = [row for row in (content.get("music") or []) if row.get("uri") and (not row.get("pillar") or row.get("pillar") == pillar)]
+        chosen = (linked[index % len(linked)] if linked else None) or SPOTIFY_TRACKS.get(pillar) or {
+            "title": "Practice with one steady track",
+            "artist": "Spotify",
+            "artwork": "",
+            "url": "https://open.spotify.com",
+            "source": "Spotify",
+        }
+        return {"kind": kind, **chosen}
     return {"kind": "reflection", "prompt": f"Where did {goal} show up today, and what is the next honest action?", "source": "Keep"}
 
 
@@ -509,9 +623,9 @@ def write_feed(db: sqlite3.Connection, date: str, content: dict) -> int:
         (date, datetime.now(timezone.utc).isoformat()),
     )
     for index, item in enumerate(ranked):
-        element_id, goal = item[3], item[4]
+        element_id, goal, pillar = item[3], item[4], item[5]
         kind = kind_for(goal, index)
-        payload = payload_for(kind, content, index, goal)
+        payload = payload_for(kind, content, index, goal, pillar)
         db.execute(
             "INSERT INTO feed_cards (date, element_id, position, kind, payload, status) VALUES (?, ?, ?, ?, ?, 'active')",
             (date, element_id, index, payload["kind"], json.dumps(payload)),

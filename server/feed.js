@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { now } from "./clock.js";
 import { getSetting } from "./db.js";
 import { dateInZone } from "./time.js";
-import { assignKinds, payloadFor, rankElements, refreshContentCache } from "./curator.js";
+import { assignKinds, isCuriosity, payloadFor, rankElements, refreshContentCache } from "./curator.js";
 import { CENTRAL_GOAL, kindFor } from "./harada.js";
 import { refreshSoloistStatus, spotifyStatus } from "./soloist.js";
 
@@ -44,15 +44,18 @@ function runPythonCurator(dataDir) {
   if (process.env.KEEP_CURATOR_OFFLINE === "1") return;
   const script = path.join(ROOT, "curator", "curate.py");
   spawnSync("python3", [script, dataDir], {
-    timeout: 45000,
+    timeout: 300000,
     env: process.env,
     stdio: "ignore",
   });
 }
 
-function cardNeedsContent(card) {
+function cardNeedsContent(card, element) {
   const payload = JSON.parse(card.payload);
-  if (["science", "music", "chess", "image"].includes(card.kind) && (!payload.source || payload.source === "Keep")) return true;
+  if (payload.source === "NASA" && !isCuriosity(element?.title || "")) return true;
+  if (card.kind === "science" && !isCuriosity(element?.title || "")) return true;
+  if (card.kind === "music" && !payload.uri) return true;
+  if (["science", "music", "chess", "image"].includes(card.kind) && (!payload.source || payload.source === "Keep") && payload.layout !== "type") return true;
   return card.kind === "reflection" && /^What would a committed rep/.test(payload.prompt || "");
 }
 
@@ -60,16 +63,19 @@ async function refillFallbackCards(db) {
   if (process.env.KEEP_CURATOR_OFFLINE === "1") return;
   const date = todayDate(db);
   const cards = db.prepare("SELECT * FROM feed_cards WHERE date = ? AND status = 'active'").all(date);
-  if (!cards.some(cardNeedsContent)) return;
+  const elements = new Map(cards.map((card) => [card.id, db.prepare("SELECT id, title, pillar_id FROM elements WHERE id = ?").get(card.element_id)]));
+  if (!cards.some((card) => cardNeedsContent(card, elements.get(card.id)))) return;
   const content = await refreshContentCache(db);
   const update = db.prepare("UPDATE feed_cards SET kind = ?, payload = ? WHERE id = ?");
   cards.forEach((card, index) => {
-    if (!cardNeedsContent(card)) return;
-    const element = db.prepare("SELECT id, title FROM elements WHERE id = ?").get(card.element_id);
+    const elementRow = elements.get(card.id);
+    if (!cardNeedsContent(card, elementRow)) return;
+    const pillar = elementRow ? db.prepare("SELECT name FROM pillars WHERE id = ?").get(elementRow.pillar_id) : null;
+    const element = elementRow ? { ...elementRow, pillar: pillar?.name || "" } : null;
     if (!element) return;
     const kind = kindFor(element.title, index);
     const payload = payloadFor(kind, content, index, element);
-    if (payload.source === "Keep" && kind !== "reflection" && kind !== "challenge") return;
+    if (payload.source === "Keep" && kind !== "reflection" && kind !== "challenge" && payload.layout !== "type") return;
     update.run(payload.kind, JSON.stringify(payload), card.id);
   });
 }
@@ -121,7 +127,7 @@ export function feedView(db) {
 
 export async function bootstrap(db, dataDir) {
   await ensureTodayFeed(db, dataDir);
-  refreshSoloistStatus(dataDir);
+  await refreshSoloistStatus(dataDir);
   return {
     feed: feedView(db),
     map: mapView(db),

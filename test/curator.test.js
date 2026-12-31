@@ -42,11 +42,16 @@ test("the Python curator builds a feed from mocked APIs and does not listen on a
       return;
     }
     if (url.pathname === "/openverse") {
-      res.end(JSON.stringify({ results: [{ url: "https://example.test/golf.jpg", title: "Golf course", creator: "Mock", license: "cc0", foreign_landing_url: "https://example.test/golf" }] }));
+      const query = url.searchParams.get("q") || "golf";
+      res.end(JSON.stringify({ results: [{ url: "https://example.test/photo.jpg", thumbnail: "https://example.test/photo.jpg", title: query, creator: "Mock", license: "cc0", foreign_landing_url: "https://example.test/photo" }] }));
       return;
     }
     if (url.pathname === "/music") {
       res.end(JSON.stringify({ recordings: [{ title: "Mock étude", "artist-credit": [{ name: "Mock Artist" }], releases: [{ title: "Mock album" }] }] }));
+      return;
+    }
+    if (url.pathname === "/oembed") {
+      res.end(JSON.stringify({ title: "Deep Focus", thumbnail_url: "https://example.test/album.jpg" }));
       return;
     }
     res.statusCode = 404;
@@ -68,6 +73,7 @@ test("the Python curator builds a feed from mocked APIs and does not listen on a
     KEEP_NASA_URL: `${base}/nasa`,
     KEEP_OPENVERSE_URL: `${base}/openverse`,
     KEEP_MUSICBRAINZ_URL: `${base}/music`,
+    KEEP_SPOTIFY_OEMBED_URL: `${base}/oembed`,
     SPOTIFY_API_KEY: "",
     SPOTIFY_CLIENT_ID: "",
     SPOTIFY_CLIENT_SECRET: "",
@@ -79,10 +85,23 @@ test("the Python curator builds a feed from mocked APIs and does not listen on a
   const check = openDatabase(dir);
   const cards = check.prepare("SELECT kind, payload FROM feed_cards WHERE date = '2026-06-01'").all();
   assert.equal(cards.length, 66);
-  const sources = new Set(cards.map((card) => JSON.parse(card.payload).source));
+  const parsed = cards.map((card) => ({ kind: card.kind, payload: JSON.parse(card.payload) }));
+  const sources = new Set(parsed.map((card) => card.payload.source));
   assert.equal(sources.has("Lichess"), true);
   assert.equal(sources.has("NASA"), true);
   assert.equal(sources.has("Openverse"), true);
-  assert.equal(sources.has("MusicBrainz"), true);
+  assert.equal(sources.has("MusicBrainz") || sources.has("Spotify"), true);
+  const joined = check.prepare(`
+    SELECT e.title, c.kind, c.payload
+    FROM feed_cards c JOIN elements e ON e.id = c.element_id
+    WHERE c.date = '2026-06-01'
+  `).all();
+  for (const row of joined) {
+    const payload = JSON.parse(row.payload);
+    if (payload.source === "NASA") {
+      assert.match(row.title, /Environmental assessment|Performance analysis/);
+    }
+    if (row.title === "Nutrition") assert.notEqual(payload.source, "NASA");
+  }
   check.close();
 });

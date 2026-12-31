@@ -70,7 +70,8 @@ if [[ "$RUNTIME" == "docker" ]]; then
 else
   systemctl --user disable --now "$SERVICE_NAME" || true
   systemctl --user disable --now keep-curator.timer || true
-  rm -f "$UNIT_FILE" "$CURATOR_SERVICE_FILE" "$CURATOR_TIMER_FILE"
+  systemctl --user disable --now keep-soloist.service || true
+  rm -f "$UNIT_FILE" "$CURATOR_SERVICE_FILE" "$CURATOR_TIMER_FILE" "$SOLOIST_UNIT_FILE"
   systemctl --user daemon-reload || true
   if [[ "${1:-}" == "--purge-data" ]]; then
     rm -rf "$DATA_DIR"

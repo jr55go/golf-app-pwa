@@ -17,11 +17,13 @@ This setup is written so it does **not** take over ports, Tailscale serve, or ot
 
 Default timezone is `America/Phoenix`. Set `SPOTIFY_API_KEY` in the environment file. Do not commit that key.
 
-Catalog search uses the Spotify Web API when `SPOTIFY_API_KEY` is an access token, or when `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` are set. A key that starts with `spak_` is a Soloist player key, not a Web API token. If catalog search is unavailable, music cards use MusicBrainz and a Spotify link.
+A key that starts with `spak_` is a Spotify Soloist key. It is not a Web API token. Soloist stays off unless `KEEP_SOLOIST=1`. When that key is present, setup asks whether to enable Soloist and sets the flag only if you say yes.
 
-Spotify Soloist stays off unless `KEEP_SOLOIST=1` is set in `~/.config/keep-accountability/env`. Keep does not install or download Soloist. When that flag is on and a `spak_` key is present, Keep starts an already installed Soloist binary if one is found. The feed works without the local player.
+If you enable it, setup downloads the official Soloist build for this machine from Spotify, saves the key with `soloist setup-api-key` on stdin, and starts `keep-soloist.service`. The player is a Spotify Connect device named Keep. Its WebSocket binds to `127.0.0.1` on a free port that setup shows and asks you to confirm. After install, open the Spotify app on the same network and pick Keep. Premium is required. Builds expire after 90 days; update downloads a newer official build. Do not redistribute the Soloist binary.
 
-NASA picture-of-the-day cards use the current NASA APOD feed. Image cards use Openverse. MusicBrainz adds artist and recording metadata when Spotify search is unavailable.
+Keep proxies play, pause, and status to that local WebSocket. Music posts show album art from Spotify oEmbed or the Cover Art Archive, plus Open in Spotify. If Keep is not paired, the post still renders and shows Connect Keep in Spotify. Track URIs come from MusicBrainz links to open.spotify.com when those exist, and from the curated playlist URIs in `curator/spotify-tracks.json`. If you later add `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET`, Keep also uses Web API client-credentials search.
+
+NASA picture-of-the-day images are used only on science and curiosity cards. Other photo cards use openly licensed Openverse images searched with the element's own terms, then Wikimedia Commons if needed. The curator stores those URLs and credits and reuses them for the day. If no relevant image exists, the card is a large-type gradient post.
 
 The chart seeded here follows the supplied Harada map. Professional development lists 10 goals, so the map has 66 elements. The screens count the goals that are actually stored.
 
@@ -123,7 +125,7 @@ systemctl --user status keep-accountability
 
 The app needs the host reachable on Tailscale. Brief offline periods show the last loaded day; saving waits until the connection returns.
 
-The home screen is today's feed. Tap Actions to choose a rep, then Complete to remove that card for the day.
+The home screen is today's feed. Swipe vertically, double-tap or use the check to complete a post, and open Actions from the right-hand rail.
 
 ## Backups
 

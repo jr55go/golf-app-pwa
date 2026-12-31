@@ -3,7 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import express from "express";
 import { openDatabase } from "./db.js";
-import { startSoloist } from "./soloist.js";
+import { refreshSoloistStatus, soloistPause, soloistPlay, spotifyStatus, startSoloist } from "./soloist.js";
 import { supabaseConfigured, syncSupabase } from "./supabase.js";
 import {
   bootstrap,
@@ -79,6 +79,12 @@ app.post("/api/elements/:id/developed", wrap(async (req) => {
   return map;
 }));
 app.get("/api/history", wrap(() => historyView(db)));
+app.get("/api/spotify/status", wrap(async () => {
+  await refreshSoloistStatus(dataDir);
+  return spotifyStatus();
+}));
+app.post("/api/spotify/play", wrap(async (req) => soloistPlay(req.body?.uri || "")));
+app.post("/api/spotify/pause", wrap(async () => soloistPause()));
 
 app.use(express.static(publicDir, { extensions: ["html"], maxAge: "0" }));
 app.get("*", (req, res, next) => {

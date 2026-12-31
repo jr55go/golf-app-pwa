@@ -101,13 +101,18 @@ export function actionsFor(goal) {
   return ACTIONS[goal] || [`Spend focused time on ${goal}.`, `Write one note about ${goal}.`, `Choose one concrete rep for ${goal}.`];
 }
 
+export function isCuriosity(goal) {
+  return /environmental assessment|performance analysis/i.test(goal || "");
+}
+
 export function kindFor(goal, index) {
   const text = goal.toLowerCase();
-  if (/rule|knowledge|iq|analysis|financial|business|career|sponsor|brand/.test(text)) return index % 2 ? "trivia" : "reflection";
+  if (isCuriosity(goal)) return "science";
+  if (/rule|knowledge|iq|financial|business|career|sponsor|brand/.test(text)) return index % 2 ? "trivia" : "reflection";
   if (/focus|target|strategy|selection|reading|tough|competitive|closing/.test(text)) return "chess";
   if (/nutrition|sleep|recovery|mobility|hydration|body|course|green|swing|wedge|putt|driv|iron|short/.test(text)) return index % 3 === 0 ? "image" : "challenge";
   if (/confidence|belief|faith|gratitude|resilien|courage|commit/.test(text)) return index % 2 ? "music" : "reflection";
-  if (/professional|tournament|network|coach|equipment/.test(text)) return index % 2 ? "science" : "reflection";
-  const cycle = ["reflection", "challenge", "music", "trivia", "image", "science", "chess"];
+  if (/professional|tournament|network|coach|equipment/.test(text)) return index % 2 ? "trivia" : "reflection";
+  const cycle = ["reflection", "challenge", "music", "trivia", "image", "chess"];
   return cycle[index % cycle.length];
 }
