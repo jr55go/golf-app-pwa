@@ -321,6 +321,8 @@ function migrateCoachSchema(db) {
   addColumn(db, "goal_completions", "values_json", "TEXT");
   addColumn(db, "goal_completions", "timezone", "TEXT");
   addColumn(db, "feed_days", "plan_version", "INTEGER NOT NULL DEFAULT 0");
+  db.prepare("UPDATE pillars SET name = ? WHERE name = ?").run("Practice and competition", "Focus and present moment awareness");
+  db.prepare("UPDATE pillars SET name = ? WHERE name = ?").run("Ball striking", "Course strategy mapping");
 }
 
 function seedHarada(db) {

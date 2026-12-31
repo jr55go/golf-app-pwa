@@ -27,14 +27,14 @@ html[data-theme="light"] {
 }
 
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100dvh; background: var(--bg); color: var(--text); overscroll-behavior: none; }
+html, body { margin: 0; height: 100svh; height: var(--app-height, 100dvh); background: var(--bg); color: var(--text); overscroll-behavior: none; }
 body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.015em; }
 button, input, textarea { font: inherit; color: inherit; }
 button { border: 0; background: none; cursor: pointer; }
 img { max-width: 100%; display: block; }
 .hidden { display: none !important; }
 
-#app { height: 100dvh; overflow: hidden; }
+#app { height: var(--app-height, 100dvh); overflow: hidden; }
 .topbar {
   position: fixed;
   top: 0; left: 0; right: 0;
@@ -140,7 +140,7 @@ html[data-theme="light"] .panel .icon-btn, html[data-theme="light"] .topbar .ico
 .pull.show { opacity: 1; }
 
 .feed {
-  height: 100dvh;
+  height: var(--app-height, 100dvh);
   overflow-y: auto;
   scroll-snap-type: y mandatory;
   scroll-behavior: smooth;
@@ -148,7 +148,7 @@ html[data-theme="light"] .panel .icon-btn, html[data-theme="light"] .topbar .ico
 }
 .post {
   position: relative;
-  height: 100dvh;
+  height: var(--app-height, 100dvh);
   scroll-snap-align: start;
   scroll-snap-stop: always;
   overflow: hidden;
@@ -628,7 +628,7 @@ html[data-theme="light"] .panel .icon-btn, html[data-theme="light"] .topbar .ico
 .skel-line.short { bottom: 26px; right: 140px; }
 @keyframes shine { to { background-position: -200% 0; } }
 
-.empty { height: 100dvh; display: grid; place-content: center; padding: 24px; text-align: center; gap: 12px; }
+.empty { height: var(--app-height, 100dvh); display: grid; place-content: center; padding: 24px; text-align: center; gap: 12px; }
 @media (max-height: 700px) {
   .action-title, .prompt { font-size: 26px; }
   .widget-ring { width: 128px; height: 128px; }
@@ -715,6 +715,7 @@ html[data-theme="light"] .panel .icon-btn, html[data-theme="light"] .topbar .ico
   text-shadow: none;
 }
 .todo-post .prompt { font-size: 28px; }
+.todo-post .action-title { display: block; -webkit-line-clamp: unset; overflow: visible; }
 .todo-why {
   margin: 0;
   color: rgba(244,246,248,0.78);
@@ -746,6 +747,128 @@ html[data-theme="light"] .panel .icon-btn, html[data-theme="light"] .topbar .ico
   box-shadow: none;
 }
 .empty button { margin-top: 8px; padding: 10px 18px; border-radius: 999px; background: var(--chip); }
+.todo-post {
+  display: flex;
+  flex-direction: column;
+  height: var(--app-height, 100dvh);
+  min-height: 100svh;
+  overflow: hidden;
+}
+.todo-post .todo-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  padding: calc(var(--header-h, 88px) + 8px) calc(16px + var(--safe-right)) calc(12px + var(--safe-bottom)) calc(16px + var(--safe-left));
+  box-sizing: border-box;
+}
+.todo-post .post-head {
+  position: static;
+  top: auto;
+  left: auto;
+  right: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  z-index: auto;
+}
+.todo-meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.todo-post .type-pill {
+  max-width: calc(100% - 92px);
+  white-space: normal;
+  line-height: 1.25;
+}
+.todo-post .post-head small {
+  flex: none;
+  display: block;
+  -webkit-line-clamp: unset;
+  overflow: visible;
+}
+.todo-post .todo-progress {
+  margin-left: 0;
+  flex: none;
+  padding-top: 4px;
+}
+.todo-post .skip-banner {
+  position: static;
+  top: auto;
+  left: auto;
+  right: auto;
+  margin-top: 8px;
+  z-index: auto;
+}
+.todo-post .todo-body {
+  position: static;
+  inset: auto;
+  flex: 1;
+  min-height: 0;
+  top: auto;
+  bottom: auto;
+  left: auto;
+  right: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow: auto;
+  padding-top: 12px;
+}
+.todo-post .todo-card { margin-block: auto; }
+.day-complete-card { align-items: stretch; }
+.day-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+  border: 2px solid rgba(255,255,255,0.7);
+  font-size: 28px;
+  animation: day-in 420ms ease;
+}
+.day-complete-card h2 { text-align: center; }
+.day-level { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.16); overflow: hidden; }
+.day-level i { display: block; height: 100%; background: #f4f6f8; }
+.day-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 180px; overflow: auto; }
+.day-list li { display: grid; grid-template-columns: 64px 1fr auto; gap: 8px; align-items: center; font-size: 13px; }
+.day-list strong { font-weight: 600; }
+.day-list button, .day-complete-actions button {
+  min-height: 36px;
+  border-radius: 12px;
+  padding: 0 10px;
+  background: rgba(255,255,255,0.1);
+  color: #f4f6f8;
+}
+.day-complete-actions { display: flex; gap: 10px; justify-content: center; }
+@keyframes day-in { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .day-ring { animation: none; }
+}
+.todo-scenario {
+  margin: 0;
+  color: rgba(244,246,248,0.9);
+  font-size: 15px;
+  line-height: 1.4;
+  text-align: left;
+}
+.todo-post.lock-screen {
+  display: flex;
+  justify-content: flex-start;
+  padding: 0;
+}
+.todo-post .lock-quick-btn {
+  min-height: 44px;
+  border-radius: 14px;
+}
+@media (max-height: 700px) {
+  .todo-post .prompt { font-size: 22px; }
+  .todo-post .todo-card { gap: 10px; padding: 14px 12px; }
+}
 @media (prefers-reduced-motion: reduce) {
   .feed { scroll-behavior: auto; }
   .post.leaving, .burst, .rail .glyph.done { animation: none; }

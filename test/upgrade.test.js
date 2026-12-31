@@ -31,7 +31,7 @@ test("an upgrade rebuilds today's unfinished cards once and then keeps skips and
   const upgraded = await bootstrap(db, dir);
   const active = db.prepare("SELECT id, payload, swapped FROM feed_cards WHERE date = '2026-06-01' AND status = 'active' ORDER BY id").all();
   assert.equal(active.length >= 5, true);
-  assert.equal(active.every((row) => JSON.parse(row.payload).planVersion === 13), true);
+  assert.equal(active.every((row) => JSON.parse(row.payload).planVersion === 14), true);
   const doneRow = db.prepare("SELECT status, payload FROM feed_cards WHERE id = ?").get(done.id);
   assert.equal(doneRow.status, "done");
   assert.equal(JSON.parse(doneRow.payload).planVersion, 8);

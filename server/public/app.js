@@ -14,8 +14,10 @@ const COLORS = {
   Body: "#e85d4c",
   "Self-belief": "#f0a202",
   "Emotional regulation": "#3d8bfd",
+  "Practice and competition": "#7c5cfc",
   "Focus and present moment awareness": "#7c5cfc",
   "Risk and reward assessment": "#1f9d8a",
+  "Ball striking": "#2f9e44",
   "Course strategy mapping": "#2f9e44",
   "Miss management and recovery": "#d9480f",
   "Professional development": "#c2255c",
@@ -62,6 +64,8 @@ const state = {
   nextCursor: 0,
   blocked: false,
   locked: false,
+  browseFacts: false,
+  dayComplete: false,
   passed: {},
   activeIndex: 0,
   loadingPage: false,
@@ -409,10 +413,18 @@ async function loadPage(reset = false) {
   state.loadingPage = true;
   try {
     const cursor = reset ? 0 : state.nextCursor;
-    const page = await api(`/api/feed/page?cursor=${cursor}&limit=20`);
-    state.stream = reset ? page.cards : state.stream.concat(page.cards);
+    const browse = state.browseFacts ? "&browse=1" : "";
+    const page = await api(`/api/feed/page?cursor=${cursor}&limit=20${browse}`);
+    state.dayComplete = Boolean(page.dayComplete);
+    if (page.dayComplete && !state.browseFacts) {
+      state.stream = page.cards;
+    } else if (state.browseFacts && reset) {
+      state.stream = page.cards;
+    } else {
+      state.stream = reset ? page.cards : state.stream.concat(page.cards);
+    }
     state.nextCursor = page.nextCursor;
-    state.blocked = Boolean(page.blocked);
+    state.blocked = Boolean(page.blocked) && !state.browseFacts;
     state.locked = Boolean(page.locked);
     if (state.data?.feed) {
       state.data.feed.game = page.game;
@@ -508,60 +520,112 @@ function renderFeed() {
   }
   const keepTop = feedEl.scrollTop;
   feedEl.innerHTML = cards.map((card) => {
-    if (card.kind === "filler") {
+    if (card.kind === "complete") {
+      const done = card.payload || {};
       return `
-        <article class="post todo-post pillar-course-strategy-mapping" data-slot="${escapeHtml(card.slotId)}" data-filler="1" style="--pillar:#2f9e44">
-          <header class="post-head">
-            <span class="type-pill">DID YOU KNOW · GOLF</span>
-            <small>Filler</small>
-          </header>
-          <div class="todo-body">
-            ${fillerStage(card)}
-            <p class="todo-why">${escapeHtml((card.fillerKind === "trivia" || card.fillerKind === "poll" || card.fillerKind === "rules") && !state.revealed[card.slotId] ? "Choose an answer." : (card.payload?.explain || card.payload?.body || ""))}</p>
+        <article class="post todo-post day-complete" data-complete-day="1" style="--pillar:#2f9e44">
+          <div class="todo-shell">
+            <header class="post-head">
+              <div class="todo-meta">
+                <span class="type-pill">TODAY</span>
+                <span class="todo-progress">${Number(done.done || 0)} of ${Number(done.total || 0)}</span>
+              </div>
+              <small>${escapeHtml(formatDay(done.date))}</small>
+            </header>
+            <div class="todo-body">
+              <div class="todo-card day-complete-card">
+                <div class="day-ring" aria-hidden="true">✓</div>
+                <h2 class="prompt">You're done for the day</h2>
+                <p class="todo-why">${Number(done.done || 0)} of ${Number(done.total || 0)} to-dos finished. ${Number(done.xpToday || 0)} XP today. Streak ${Number(done.streak || 0)} ${Number(done.streak || 0) === 1 ? "day" : "days"}. Level ${Number(done.level || 1)}, ${Number(done.combo || 1).toFixed(1)}× combo.</p>
+                <p class="note">${Number(done.covered || 0)} of ${Number(done.elementTotal || 66)} elements covered today. ${escapeHtml(done.resetLabel || "Tomorrow's list arrives at midnight.")}</p>
+                <div class="day-level" aria-hidden="true"><i style="width:${Math.round(((done.levelProgress || 0) / (done.levelXp || 120)) * 100)}%"></i></div>
+                <ul class="day-list">
+                  ${(done.items || []).map((item) => `<li><span>${escapeHtml(formatStamp(item.completedAt))}</span><strong>${escapeHtml(item.headline || item.goal)}</strong><button type="button" data-undo="${item.cardId}">Undo</button></li>`).join("")}
+                </ul>
+                <div class="day-complete-actions">
+                  <button type="button" data-browse-facts>Browse golf facts</button>
+                  <button type="button" data-view-history>View history</button>
+                </div>
+              </div>
+            </div>
           </div>
         </article>`;
     }
-    const pillarClass = `pillar-${String(card.element.pillar || "").toLowerCase().replace(/[^a-z]+/g, "-")}`;
+    if (card.kind === "filler") {
+      return `
+        <article class="post todo-post" data-slot="${escapeHtml(card.slotId)}" data-filler="1" style="--pillar:#2f9e44">
+          <div class="todo-shell">
+            <header class="post-head">
+              <div class="todo-meta">
+                <span class="type-pill">DID YOU KNOW · GOLF</span>
+              </div>
+              <small>Golf filler</small>
+            </header>
+            <div class="todo-body">
+              <div class="todo-card">
+                ${fillerStage(card)}
+                <p class="todo-why">${escapeHtml((card.fillerKind === "trivia" || card.fillerKind === "poll" || card.fillerKind === "rules") && !state.revealed[card.slotId] ? "Choose an answer." : (card.payload?.explain && card.payload.explain !== card.payload.body ? card.payload.explain : ""))}</p>
+              </div>
+            </div>
+          </div>
+        </article>`;
+    }
+    const area = card.element.pillar || card.payload?.pillar || "";
+    const pillarClass = `pillar-${String(area).toLowerCase().replace(/[^a-z]+/g, "-")}`;
     const caption = captionFor(card);
     if (card.locked) {
       return `
-        <article class="post lock-screen ${pillarClass}" data-card="${card.id}" data-slot="${escapeHtml(card.slotId)}" style="--pillar:${COLORS[card.payload?.pillar || card.element.pillar] || "#444"}">
-          <div class="scrim"></div>
-          <div class="lock-icon" aria-hidden="true">🔒</div>
-          <p class="lock-kicker">${escapeHtml(card.payload?.label || card.element.title)}</p>
-          <h2>You have to do this now.</h2>
-          <p class="lock-action">${escapeHtml(cardHeadline(card))}</p>
-          <p class="lock-why">${escapeHtml(card.payload?.why || "")}</p>
-          <p class="lock-how">${escapeHtml(card.payload?.how || "")}</p>
-          <p class="lock-quick">Quick version: ${escapeHtml(card.payload?.quick || "")}</p>
-          <button class="lock-done" data-complete="${card.id}" type="button">Done</button>
-          <button class="lock-quick-btn" data-quick="${card.id}" type="button">Quick</button>
+        <article class="post todo-post lock-screen ${pillarClass}" data-card="${card.id}" data-slot="${escapeHtml(card.slotId)}" style="--pillar:${COLORS[area] || "#444"}">
+          <div class="todo-shell">
+            <header class="post-head">
+              <div class="todo-meta">
+                <span class="type-pill">${escapeHtml(card.payload?.label || card.element.title)}</span>
+              </div>
+              <small>${escapeHtml(area)}</small>
+            </header>
+            <div class="todo-body">
+              <div class="todo-card">
+                <p class="lock-kicker">You have to do this now.</p>
+                <p class="prompt">${escapeHtml(cardHeadline(card))}</p>
+                <p class="todo-why">${escapeHtml(card.payload?.why || "")}</p>
+                <p class="note">${escapeHtml(card.payload?.how || "")}</p>
+                <p class="note">Quick version: ${escapeHtml(card.payload?.quick || "")}</p>
+                <button class="todo-done" data-complete="${card.id}" type="button">Done</button>
+                <button class="lock-quick-btn" data-quick="${card.id}" type="button">Quick</button>
+              </div>
+            </div>
+          </div>
         </article>`;
     }
     const banner = card.banner ? `<div class="skip-banner${card.skips >= 2 ? " strong" : ""}">${escapeHtml(card.banner)}</div>` : "";
     return `
-      <article class="post todo-post ${pillarClass}" data-card="${card.id}" data-slot="${escapeHtml(card.slotId)}" style="--pillar:${COLORS[card.payload?.pillar || card.element.pillar] || "#444"}">
-        ${banner}
-        <header class="post-head">
-          <span class="type-pill" style="color:${(card.payload?.pillar || card.element.pillar) === "Self-belief" ? "#000" : "#fff"}">${escapeHtml(card.payload?.label || card.element.title)}</span>
-          <small>${escapeHtml(card.payload?.pillar || card.element.pillar)}${(card.payload?.elements || []).length > 1 ? ` · +${card.payload.elements.length - 1} more` : ""}</small>
-          <span class="todo-progress">today ${Number(state.data?.feed?.doneToday || 0)} of ${Number(state.data?.feed?.total || 0)}</span>
-        </header>
-        <div class="todo-body">
-          <div class="todo-card">
-          ${stageFor(card)}
-          <p class="todo-why">${escapeHtml(caption)}</p>
-          <button class="todo-done" data-complete="${card.id}" type="button">Done</button>
-          <div class="todo-links">
-            <button data-open="${card.id}" type="button">Plan</button>
-            <button data-reflect="${card.id}" type="button">Reflect</button>
-            ${card.payload?.url ? `<a href="${escapeHtml(card.payload.url)}" target="_blank" rel="noreferrer">Source</a>` : `<span>Source</span>`}
-          </div>
+      <article class="post todo-post ${pillarClass}" data-card="${card.id}" data-slot="${escapeHtml(card.slotId)}" style="--pillar:${COLORS[area] || "#444"}">
+        <div class="todo-shell">
+          <header class="post-head">
+            <div class="todo-meta">
+              <span class="type-pill" style="color:${area === "Self-belief" ? "#000" : "#fff"}">${escapeHtml(card.payload?.label || card.element.title)}</span>
+              <span class="todo-progress">today ${Number(state.data?.feed?.doneToday || 0)} of ${Number(state.data?.feed?.total || 0)}</span>
+            </div>
+            <small>${escapeHtml(area)}</small>
+          </header>
+          ${banner}
+          <div class="todo-body">
+            <div class="todo-card">
+              ${stageFor(card)}
+              <p class="todo-why">${escapeHtml(caption)}</p>
+              <button class="todo-done" data-complete="${card.id}" type="button">Done</button>
+              <div class="todo-links">
+                <button data-open="${card.id}" type="button">Plan</button>
+                <button data-reflect="${card.id}" type="button">Reflect</button>
+                ${card.payload?.url ? `<a href="${escapeHtml(card.payload.url)}" target="_blank" rel="noreferrer">Source</a>` : `<span>Source</span>`}
+              </div>
+            </div>
           </div>
         </div>
       </article>`;
   }).join("");
   feedEl.scrollTop = keepTop;
+  syncChrome();
   if (state.locked) focusLock();
   renderingFeed = false;
   ignoreScrollUntil = Date.now() + 120;
@@ -635,6 +699,13 @@ function elementLine(card) {
   const elements = card.payload?.elements || [];
   if (elements.length > 1) return elements.map((item) => item.title).join(" · ");
   return card.element?.pillar || "";
+}
+
+function formatDay(value) {
+  if (!value) return "";
+  const date = new Date(`${value}T12:00:00-07:00`);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("en-US", { timeZone: "America/Phoenix", weekday: "long", month: "long", day: "numeric" }).format(date);
 }
 
 function formatStamp(value) {
@@ -819,9 +890,10 @@ async function complete(cardId) {
     feedEl.classList.remove("locked");
     state.stream = [];
     state.nextCursor = 0;
+    state.browseFacts = false;
     await loadPage(true);
     renderFeed();
-    showConfetti();
+    if (!state.dayComplete) showConfetti();
     if (navigator.vibrate) navigator.vibrate(12);
   } finally {
     state.completing = false;
@@ -885,9 +957,43 @@ function tickTimers() {
   }
 }
 
-feedEl.addEventListener("click", (event) => {
+feedEl.addEventListener("click", async (event) => {
   const open = event.target.closest("[data-open]");
   const reflect = event.target.closest("[data-reflect]");
+  const browseFacts = event.target.closest("[data-browse-facts]");
+  if (browseFacts) {
+    state.browseFacts = true;
+    state.blocked = false;
+    state.nextCursor = 0;
+    await loadPage(true);
+    let guard = 0;
+    while (!state.stream.some((card) => card.kind === "filler") && guard < 8) {
+      const before = state.stream.length;
+      await loadPage(false);
+      guard += 1;
+      if (state.stream.length === before) break;
+    }
+    renderFeed();
+    const filler = feedEl.querySelector("article[data-filler]");
+    if (filler) feedEl.scrollTop = filler.offsetTop;
+    return;
+  }
+  const historyBtn = event.target.closest("[data-view-history]");
+  if (historyBtn) {
+    showHistory();
+    return;
+  }
+  const undo = event.target.closest("[data-undo]");
+  if (undo) {
+    await api(`/api/cards/${undo.dataset.undo}/undo`, { method: "POST", body: {} });
+    state.browseFacts = false;
+    state.data = await api("/api/bootstrap");
+    state.stream = [];
+    state.nextCursor = 0;
+    await loadPage(true);
+    renderFeed();
+    return;
+  }
   const done = event.target.closest("[data-complete]");
   const more = event.target.closest("[data-more]");
   const choice = event.target.closest("[data-choice]");
@@ -1166,6 +1272,24 @@ document.addEventListener("visibilitychange", () => {
 setInterval(() => { reloadIfNewDay().catch(() => {}); }, 60000);
 setInterval(tickTimers, 1000);
 
+function syncChrome() {
+  const bar = document.querySelector(".topbar");
+  if (bar) document.documentElement.style.setProperty("--header-h", `${Math.ceil(bar.getBoundingClientRect().height)}px`);
+  const height = Math.round(window.visualViewport?.height || window.innerHeight);
+  document.documentElement.style.setProperty("--app-height", `${height}px`);
+  if (window.scrollY) window.scrollTo(0, 0);
+}
+
+window.visualViewport?.addEventListener("resize", syncChrome);
+window.visualViewport?.addEventListener("scroll", syncChrome);
+window.addEventListener("resize", syncChrome);
+document.addEventListener("focusin", (event) => {
+  if (!event.target.matches("textarea, input")) return;
+  syncChrome();
+  event.target.scrollIntoView({ block: "center", inline: "nearest" });
+});
+
 applyTheme();
+syncChrome();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
 loadApp();

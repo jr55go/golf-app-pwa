@@ -9,6 +9,7 @@ import { refreshContentCache } from "./curator.js";
 import { CENTRAL_GOAL } from "./harada.js";
 import { applyDailyPlan, dayPlanIsCurrent, swapCard, weekSettings } from "./plan.js";
 import { awardCompletion, gameView, weeklySummary } from "./game.js";
+
 import { clearLock, lockState, resetStream } from "./stream.js";
 import { spotifyStatus } from "./soloist.js";
 import { zonedParts } from "./time.js";
@@ -221,9 +222,68 @@ export function completeCard(db, cardId, body = {}) {
   const element = db.prepare(`
     SELECT p.name AS pillar FROM elements e JOIN pillars p ON p.id = e.pillar_id WHERE e.id = ?
   `).get(card.element_id);
-  awardCompletion(db, { payload, pillar: element?.pillar, quick: Boolean(body.quick) });
+  const award = awardCompletion(db, { payload, pillar: element?.pillar, quick: Boolean(body.quick) });
+  values.xp = award.gained;
+  db.prepare("UPDATE goal_completions SET values_json = ? WHERE card_id = ? AND date = ?").run(JSON.stringify(values), cardId, date);
   clearLock(db, cardId);
   return feedView(db);
+}
+
+export function undoCard(db, cardId) {
+  const date = todayDate(db);
+  const card = db.prepare("SELECT * FROM feed_cards WHERE id = ?").get(cardId);
+  if (!card || card.date !== date) throw httpError(404, "That card is not in today's feed.");
+  if (card.status !== "done") return feedView(db);
+  db.prepare("UPDATE feed_cards SET status = 'active', completed_at = NULL WHERE id = ?").run(cardId);
+  db.prepare("DELETE FROM goal_completions WHERE card_id = ? AND date = ?").run(cardId, date);
+  return feedView(db);
+}
+
+export function dayCompleteView(db, date = todayDate(db)) {
+  const assigned = db.prepare("SELECT COUNT(*) AS n FROM feed_cards WHERE date = ?").get(date).n;
+  const active = db.prepare("SELECT COUNT(*) AS n FROM feed_cards WHERE date = ? AND status = 'active'").get(date).n;
+  const locked = db.prepare("SELECT COUNT(*) AS n FROM card_skips WHERE date = ? AND locked = 1").get(date).n;
+  if (!assigned || active || locked) return null;
+  const rows = db.prepare(`
+    SELECT c.card_id AS cardId, c.completed_at AS completedAt, c.action_title AS actionTitle, c.values_json AS valuesJson, e.title AS goal
+    FROM goal_completions c
+    JOIN elements e ON e.id = c.element_id
+    WHERE c.date = ?
+    ORDER BY c.completed_at ASC, c.id ASC
+  `).all(date);
+  const items = [];
+  const seen = new Set();
+  let xpToday = 0;
+  for (const row of rows) {
+    const key = row.cardId || `${row.completedAt}:${row.actionTitle}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    let values = {};
+    try { values = JSON.parse(row.valuesJson || "{}"); } catch { values = {}; }
+    xpToday += Number(values.xp) || 0;
+    const card = row.cardId ? db.prepare("SELECT payload FROM feed_cards WHERE id = ?").get(row.cardId) : null;
+    let headline = row.actionTitle || row.goal;
+    try { headline = JSON.parse(card?.payload || "{}").headline || headline; } catch { /* keep title */ }
+    items.push({ cardId: row.cardId, goal: row.goal, headline, completedAt: row.completedAt });
+  }
+  const fillerXp = db.prepare("SELECT COUNT(*) AS n FROM filler_xp WHERE date = ?").get(date).n * 5;
+  const covered = db.prepare("SELECT COUNT(DISTINCT element_id) AS n FROM goal_completions WHERE date = ?").get(date).n;
+  const game = gameView(db);
+  return {
+    date,
+    done: assigned,
+    total: assigned,
+    xpToday: xpToday + fillerXp,
+    streak: game.streak,
+    combo: game.combo,
+    level: game.level,
+    levelProgress: game.levelProgress,
+    levelXp: game.levelXp,
+    covered,
+    elementTotal: db.prepare("SELECT COUNT(*) AS n FROM elements").get().n,
+    resetLabel: "Tomorrow's list arrives at midnight.",
+    items,
+  };
 }
 
 export function swapTodayCard(db, cardId) {

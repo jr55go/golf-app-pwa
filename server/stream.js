@@ -5,6 +5,7 @@ import { now } from "./clock.js";
 import { getSetting } from "./db.js";
 import { dateInZone, zonedParts } from "./time.js";
 import { awardFiller, breakCombo, gameView, skipThreshold } from "./game.js";
+import { dayCompleteView } from "./feed.js";
 
 function httpError(status, message) {
   const err = new Error(message);
@@ -295,10 +296,33 @@ function slotView(db, date, row) {
   };
 }
 
-export function feedPage(db, cursor = 0, limit = 20) {
+export function feedPage(db, cursor = 0, limit = 20, browse = false) {
   const date = todayDate(db);
   const start = Math.max(0, Number(cursor) || 0);
   const size = Math.max(1, Math.min(40, Number(limit) || 20));
+  const complete = dayCompleteView(db, date);
+  if (complete && !browse) {
+    return {
+      date,
+      cursor: 0,
+      nextCursor: 0,
+      blocked: true,
+      locked: false,
+      dayComplete: true,
+      cards: [{
+        id: 0,
+        slotId: `${date}:complete`,
+        index: 0,
+        kind: "complete",
+        status: "done",
+        banner: "",
+        locked: false,
+        payload: complete,
+        element: { id: 0, title: "Today", pillar: "Body" },
+      }],
+      game: gameView(db),
+    };
+  }
   const lockAt = lockIndex(db, date);
   if (lockAt != null && start > lockAt) {
     return {

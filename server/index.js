@@ -8,6 +8,7 @@ import { supabaseConfigured, syncSupabase } from "./supabase.js";
 import {
   bootstrap,
   completeCard,
+  undoCard,
   feedView,
   historyView,
   httpError,
@@ -68,7 +69,7 @@ app.get("/api/feed", wrap(async () => {
 }));
 app.get("/api/feed/page", wrap(async (req) => {
   await ensureTodayFeed(db, dataDir);
-  return feedPage(db, req.query.cursor, req.query.limit);
+  return feedPage(db, req.query.cursor, req.query.limit, req.query.browse === "1");
 }));
 app.post("/api/feed/pass", wrap(async (req) => {
   await ensureTodayFeed(db, dataDir);
@@ -86,6 +87,12 @@ app.post("/api/feed/refresh", wrap(async () => {
 }));
 app.post("/api/cards/:id/complete", wrap(async (req) => {
   const feed = completeCard(db, Number(req.params.id), req.body || {});
+  if (supabaseConfigured()) await syncSupabase(db, "push").catch((err) => console.error("Supabase push failed", err.message));
+  return feed;
+}));
+app.post("/api/cards/:id/undo", wrap(async (req) => {
+  const feed = undoCard(db, Number(req.params.id));
+  resetStream(db, todayDate(db));
   if (supabaseConfigured()) await syncSupabase(db, "push").catch((err) => console.error("Supabase push failed", err.message));
   return feed;
 }));

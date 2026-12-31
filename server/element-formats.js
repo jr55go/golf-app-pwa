@@ -85,7 +85,7 @@ const FORMATS = {
   ],
   Sleep: [
     check("lights", "Put the phone away and get to lights out", ["Phone away", "Tomorrow's first session written", "Lights low", "5 minutes of breathing"], "Finish the wind-down list."),
-    note("sleep-note", "Write tomorrow's first session", "One line: the first thing you will do tomorrow."),
+    note("sleep-note", "Write tomorrow's first session before lights out", "One line: the first thing you will do tomorrow."),
     listen("sleep-listen", "Listen to a short sleep episode", "sleep"),
     check("wind", "Dim the lights and breathe for 5 minutes", ["Lights low", "5 minutes of breathing"], "Check both before bed."),
   ],
@@ -115,7 +115,7 @@ const FORMATS = {
   ],
   "Self-validation": [
     note("credit", "Write one thing you did well today", "One line, specific to today's work."),
-    task("reframe-self", "Rewrite one harsh thought about yourself", "Type the thought, then the fair version.", { widget: "reframe", mode: "inapp", kind: "reflection" }),
+    task("reframe-self", "Rewrite one harsh thought about yourself", "Type the thought, then the fair version.", { widget: "reframe", mode: "inapp", kind: "reflection", thoughtLabel: "Harsh thought", cueLabel: "Fair version" }),
     check("no-poll", "Make one decision and do not ask for a second opinion", ["Decision made", "No second opinion sought"], "Check both."),
     note("progress", "Note one improvement that needs no applause", "One line."),
   ],
@@ -127,7 +127,7 @@ const FORMATS = {
   ],
   "Courage and acceptance": [
     task("avoided", "Do the one task you have been avoiding", "Name it, then do the first step today."),
-    task("accept", "Name the miss you will accept, then take the next action", "Write the target and the miss you will accept.", { widget: "reframe", mode: "inapp", kind: "reflection" }),
+    task("accept", "Name the miss you will accept, then take the next action", "Write the miss, then the next action.", { widget: "reframe", mode: "inapp", kind: "reflection", thoughtLabel: "Miss you will accept", cueLabel: "Next action" }),
     listen("courage-listen", "Listen to a courage episode", "courage"),
     check("speak", "Say one honest thing you usually hold back", ["Thing named", "Said out loud or written to the person"], "Check both."),
   ],
@@ -138,7 +138,7 @@ const FORMATS = {
     listen("gratitude-listen", "Listen to a gratitude practice", "gratitude"),
   ],
   "Self-reflection": [
-    note("journal", "Journal keep, miss, and next", "One thing you owned, one miss, one next action."),
+    note("journal", "Write one keep, one miss, and one next action", "One thing you owned, one miss, one next action."),
     check("reflect-list", "Name one keep, one miss, and one next action", ["Keep named", "Miss named", "Next action named"], "Check each line after you write it."),
     note("learned", "Write what you learned in the last session", "Two honest lines."),
     note("five", "Write the day in five honest lines", "Five lines, no score required."),
@@ -150,19 +150,19 @@ const FORMATS = {
     check("finish", "Finish the block even if the start was messy", ["Block started", "Block finished"], "Check both."),
   ],
   "Mental toughness": [
-    task("breathe-tough", "Do box breathing, 4 rounds", "In 4, hold 4, out 4, hold 4.", { widget: "breathe", mode: "inapp", seconds: 64 }),
+    task("breathe-tough", "Do 4 rounds of box breathing before a pressure set", "In 4, hold 4, out 4, hold 4.", { widget: "breathe", mode: "inapp", seconds: 64 }),
     check("stay", "Stay with today's plan for the full practice window", ["Plan named", "Window finished"], "Check both."),
     listen("tough-listen", "Listen to a mental toughness episode", "toughness"),
     note("pressure", "Write the cue you will use when it gets tight", "One cue."),
   ],
   "Focus and present moment awareness": [
-    task("breathe-focus", "Do box breathing, 4 rounds", "Follow the pacer: in 4, hold 4, out 4, hold 4.", { widget: "breathe", mode: "inapp", seconds: 64 }),
+    task("breathe-focus", "Do 4 rounds of box breathing before practice", "Follow the pacer: in 4, hold 4, out 4, hold 4.", { widget: "breathe", mode: "inapp", seconds: 64 }),
     task("reset-focus", "Name 3 things you see, 2 you feel, and 1 next action", "Do the reset on this card.", { widget: "reset", mode: "inapp", steps: ["Name 3 things you see", "Name 2 things you feel", "Name the next action"] }),
     check("phone-away", "Put the phone away for one practice block", ["Phone away", "Block finished"], "Check both."),
     listen("focus-listen", "Listen to a focus episode", "focus"),
   ],
   "Self-belief": [
-    task("cue", "Write one committed cue you trust", "Turn the doubt into the cue.", { widget: "reframe", mode: "inapp", kind: "reflection" }),
+    task("cue", "Write one committed cue you trust", "Turn the doubt into the cue.", { widget: "reframe", mode: "inapp", kind: "reflection", thoughtLabel: "The doubt", cueLabel: "The cue you trust" }),
     task("picture", "Picture the shot you trust", "See the target, feel the swing, then commit.", { widget: "visualize", mode: "inapp", kind: "reflection", steps: ["See the target", "Feel the rehearsal", "Commit"] }),
     listen("belief-listen", "Listen to a self-belief episode", "self-belief"),
     note("proof", "Write one piece of proof that you can do this", "One specific past action."),
@@ -175,7 +175,7 @@ const FORMATS = {
   ],
   "Time management": [
     check("start", "Start the first block on time", ["First block started", "Tomorrow's first session written"], "Check both."),
-    note("tomorrow", "Write tomorrow's first session", "One line: what starts the day."),
+    note("tomorrow", "Write what starts tomorrow", "One line: the first block, and when it starts."),
     check("cut", "Cut one low-value task from today", ["Task named", "Task cut"], "Check both."),
     note("blocks", "Write today's practice and recovery blocks", "Two lines: practice, then recovery."),
   ],
@@ -205,7 +205,7 @@ const FORMATS = {
   ],
   "Professional development": [
     check("network-msg", "Send one networking message to a club pro or coach", ["Person named", "Message sent"], "Check both."),
-    note("career-skill", "Spend 20 minutes on one career skill", "Write the skill and what you finished."),
+    check("career-skill", "Spend 20 minutes on one career skill", ["Skill named", "20 minutes done", "What you finished written"], "Check each step after the 20 minutes."),
     check("standard", "Review one professional standard you want to meet", ["Standard named", "One gap named"], "Check both."),
     note("next-step", "Write the next professional step", "One line you will do this week."),
   ],
@@ -231,13 +231,13 @@ const FORMATS = {
     task("choose-club", "Pick the club after the target is clear", "Pick the shot, then read why.", { widget: "scenario", mode: "inapp", kind: "scenario" }),
     check("stock", "Hit the stock shot you would actually play", ["Shot named", "Stock shot hit"], "Check both."),
     note("shape-first", "Name the shot shape before choosing the club", "Shape, then club."),
-    check("three-holes", "For three holes, pick the club after the target", ["Hole 1", "Hole 2", "Hole 3"], "Check each hole after the choice."),
+    check("three-holes", "On paper, pick the club for three holes after the target", ["Hole 1", "Hole 2", "Hole 3"], "Check each hole after the choice."),
   ],
   "Course management and golf IQ": [
     task("choose-shot", "Choose the shot that leaves the easiest next shot", "Pick the shot, then read why the safe miss is the scoring miss.", { widget: "scenario", mode: "inapp", kind: "scenario" }),
     note("smart-play", "Write the smart play for a tight driving hole", "One line: the shot, and why it scores."),
     check("backward", "Play one hole backward from the green on paper", ["Green target named", "Approach yardage named", "Tee shot named"], "Check each line."),
-    note("miss-choice", "Choose the miss that leaves the easiest next shot", "One line."),
+    note("miss-choice", "Write the miss that leaves the easiest next shot", "One line."),
   ],
   "Environmental assessment": [
     check("conditions", "Check wind, lie, and temperature before practice", ["Wind checked", "Lie checked", "Temperature checked"], "Check each read."),
@@ -258,9 +258,9 @@ const FORMATS = {
     note("club-spread", "Write one club's usual miss", "Club and miss."),
   ],
   "Miss management and recovery": [
-    check("recovery-shot", "Practice the shot you hit when the drive misses", ["Miss named", "Recovery shot practiced"], "Check both."),
+    check("recovery-shot", "Practice a recovery shot for a missed drive", ["Miss named", "Recovery shot practiced"], "Check both on the range or practice hole."),
     note("hero", "Write the recovery shot you will choose instead of a hero shot", "One line."),
-    check("leave", "Leave yourself an easier next shot on purpose", ["Easier leave chosen", "Shot practiced"], "Check both."),
+    check("leave", "Practice the shot that leaves an easier next shot", ["Easier leave chosen", "Shot practiced"], "Check both on the range."),
     note("poor-lie", "Write the plan for a poor lie", "One line: the safe shot."),
   ],
   "Golf rules and knowledge": [
@@ -278,14 +278,14 @@ const FORMATS = {
   "Fairway wood accuracy and distance": [
     check("wood-grip", "Hit 15 fairway woods with one grip-pressure cue", ["Cue named", "15 balls hit"], "Check both."),
     note("landing", "Write the landing area for the fairway wood", "One line."),
-    check("lie-ok", "Only hit the wood when the lie supports it", ["Lie checked", "Decision made"], "Check both."),
+    check("lie-ok", "Decide the fairway-wood lie rule before practice", ["Lie rule written", "Rule used on the range"], "Check both. This is a practice rule, not a hole-by-hole log."),
     note("start", "Write the start line you want with the wood", "One line."),
   ],
   "Iron accuracy and distance": [
     check("iron-window", "Hit 10 irons to one yardage window", ["Window named", "10 balls hit"], "Check both."),
     note("carry", "Write the stock carry for one iron", "Club and carry."),
     check("change-target", "Change iron targets every two balls", ["Targets named", "Set finished"], "Check both."),
-    note("miss-iron", "Write today's iron miss", "One line."),
+    note("miss-iron", "Write the iron miss you are training to avoid", "One line."),
   ],
   "Full swing and ball striking": [
     check("grip", "Practice your grip mechanics: 10 slow grip set-ups in a mirror", ["Mirror set", "10 set-ups done"], "Check both."),
@@ -301,7 +301,7 @@ const FORMATS = {
   ],
   "Shot shaping": [
     check("shape", "Hit five draws or fades to a start line", ["Shape named", "Five balls hit"], "Check both."),
-    note("call-shape", "Call the shape before the swing", "Write the shape you will call."),
+    note("call-shape", "Write the shape you will call before the swing", "Draw or fade, and the start line."),
     check("stock-back", "Return to the stock shot after the shape set", ["Shape set done", "Stock shot hit"], "Check both."),
     note("start-shape", "Write the start line for the shape", "One line."),
   ],
@@ -321,7 +321,7 @@ const FORMATS = {
     check("six-spots", "Get the ball up and down from 6 different spots", ["6 spots chosen", "Shots played"], "Check both. No save counter."),
     note("high-pct", "Write the high-percentage recovery shot", "One line."),
     check("choose", "Choose the high-percentage shot before each recovery", ["Shot chosen", "Shot played"], "Check both."),
-    note("save-note", "Write what got the ball close", "One line."),
+    note("save-note", "Write what should get the ball close", "One line."),
   ],
   "Short game": [
     check("towel", "Hit 12 chips to a towel or circle", ["Target set", "12 chips hit"], "Check both."),
@@ -330,26 +330,26 @@ const FORMATS = {
     note("below", "Write the leave you want below the hole", "One line."),
   ],
   "Putting strategy and lie control": [
-    check("speed-first", "Read three putts for speed first, then line", ["Three putts read", "Speed named first"], "Check both."),
+    check("speed-first", "On the practice green, read three putts for speed first", ["Three putts read", "Speed named first"], "Check both."),
     note("side", "Write the side that leaves the easier second putt", "One line."),
     check("lag-circle", "Lag 8 putts to a three-foot circle", ["Circle set", "8 putts lagged"], "Check both."),
     note("read", "Write the read for one putt", "High side and speed."),
   ],
   "Putting speed control": [
     check("lag", "Lag 10 putts from 30 to 40 feet", ["Distance chosen", "10 putts lagged"], "Check both."),
-    note("short-long", "Write whether lags finished short or long", "One line."),
+    note("short-long", "After lag practice, write whether misses finished short or long", "One line."),
     check("tap-in", "Finish every lag inside tap-in range", ["10 lags hit", "Leaves checked"], "Check both."),
     note("speed-cue", "Write the speed cue for long putts", "One cue."),
   ],
   "Green reading": [
-    check("both-sides", "Read three putts from both sides", ["Three putts chosen", "Both sides read"], "Check both."),
+    check("both-sides", "On the practice green, read three putts from both sides", ["Three putts chosen", "Both sides read"], "Check both."),
     note("fall", "Mark the high side and the fall line", "Write both."),
-    check("commit-read", "Commit to the read before stepping in", ["Read named", "Committed"], "Check both."),
+    check("commit-read", "On the practice green, commit to the read before stepping in", ["Read named", "Committed"], "Check both."),
     note("start-line", "Write where the ball should start", "One line."),
   ],
   "Scoring ability": [
     note("play-focus", "Write the first-tee target, the safe miss, and the closing routine", "Three lines."),
-    check("play-nine", "Play 9 holes with one written target", ["Target written", "9 holes played"], "Check both. No GIR or putt counters."),
+    check("play-nine", "Write one target before a 9-hole practice round", ["Target written", "Target used for the round"], "Check both. No GIR or putt counters."),
     note("cost", "Write the decision that helped or hurt the score", "One line."),
     check("focus-named", "Name today's scoring focus before you play", ["Focus named", "Focus written"], "Check both."),
   ],
@@ -379,7 +379,7 @@ const FORMATS = {
   ],
   Networking: [
     check("send-note", "Send one useful note to a coach, player, or contact", ["Person named", "Note sent"], "Check both."),
-    note("question", "Ask one specific question of someone ahead of you", "Write the question, then send it."),
+    note("question", "Write one specific question for someone ahead of you", "Write the question, then send it."),
     check("follow-up", "Follow up on a conversation you left open", ["Conversation named", "Follow-up sent"], "Check both."),
     note("new-person", "Write the name of one person to meet this week", "Name and why."),
   ],

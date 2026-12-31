@@ -38,6 +38,7 @@ export function stageMarkup(card, view = {}) {
     const checked = view.checks?.[id] || {};
     return `<div class="stage" data-widget="${escapeHtml(widget)}">
       <p class="prompt">${escapeHtml(headline)}</p>
+      ${payload.scenario ? `<p class="todo-scenario">${escapeHtml(payload.scenario)}</p>` : ""}
       ${(payload.checklist || []).map((item, index) => `<label class="check-row"><input data-check="${id}" data-item="${index}" type="checkbox" ${checked[index] ? "checked" : ""}/> ${escapeHtml(item)}</label>`).join("")}
     </div>`;
   }
@@ -54,7 +55,7 @@ export function stageMarkup(card, view = {}) {
     const picked = view.trivia?.[id];
     return `<div class="stage" data-widget="${escapeHtml(widget)}">
       <p class="prompt">${escapeHtml(headline)}</p>
-      <p class="question">${escapeHtml(payload.question || payload.hole || payload.how || "")}</p>
+      <p class="todo-scenario">${escapeHtml(payload.scenario || payload.question || payload.hole || payload.how || "")}</p>
       <div class="chips">${(payload.choices || []).map((choice) => {
         const mark = picked ? (choice === payload.answer ? " correct" : choice === picked ? " wrong" : "") : "";
         return `<button class="chip choice${mark}" data-choice="${id}" data-answer="${escapeHtml(choice)}" type="button">${escapeHtml(choice)}</button>`;
@@ -87,7 +88,7 @@ export function stageMarkup(card, view = {}) {
   if (widget === "visualize" || widget === "reset") {
     const step = view.viz?.[id] || 0;
     const steps = payload.steps || [];
-    return `<div class="stage" data-widget="${escapeHtml(widget)}"><p class="prompt">${escapeHtml(headline)}</p><p class="question">${escapeHtml(steps[step] || "Done")}</p><div class="timer-actions"><button data-viz="${id}" type="button">Next</button></div></div>`;
+    return `<div class="stage" data-widget="${escapeHtml(widget)}"><p class="prompt">${escapeHtml(headline)}</p>${payload.scenario ? `<p class="todo-scenario">${escapeHtml(payload.scenario)}</p>` : ""}<p class="question">${escapeHtml(steps[step] || "Done")}</p><div class="timer-actions"><button data-viz="${id}" type="button">Next</button></div></div>`;
   }
   if (widget === "gratitude") {
     const lines = view.gratitude?.[id] || ["", "", ""];
@@ -95,13 +96,13 @@ export function stageMarkup(card, view = {}) {
   }
   if (widget === "reframe") {
     const row = view.reframe?.[id] || { thought: "", cue: "" };
-    return `<div class="stage" data-widget="reframe"><p class="prompt">${escapeHtml(headline)}</p><input class="gratitude" data-reframe="${id}" data-field="thought" value="${escapeHtml(row.thought)}" placeholder="Negative thought" /><input class="gratitude" data-reframe="${id}" data-field="cue" value="${escapeHtml(row.cue)}" placeholder="Committed cue" /></div>`;
+    return `<div class="stage" data-widget="reframe"><p class="prompt">${escapeHtml(headline)}</p>${payload.scenario ? `<p class="todo-scenario">${escapeHtml(payload.scenario)}</p>` : ""}<input class="gratitude" data-reframe="${id}" data-field="thought" value="${escapeHtml(row.thought)}" placeholder="${escapeHtml(payload.thoughtLabel || "The thought")}" /><input class="gratitude" data-reframe="${id}" data-field="cue" value="${escapeHtml(row.cue)}" placeholder="${escapeHtml(payload.cueLabel || "The fair rewrite")}" /></div>`;
   }
   if (widget === "journal") {
-    return `<div class="stage" data-widget="journal"><p class="prompt">${escapeHtml(headline)}</p><textarea data-note="${id}" placeholder="Write a line">${escapeHtml(view.notes?.[id] || "")}</textarea></div>`;
+    return `<div class="stage" data-widget="journal"><p class="prompt">${escapeHtml(headline)}</p>${payload.scenario ? `<p class="todo-scenario">${escapeHtml(payload.scenario)}</p>` : ""}<textarea data-note="${id}" placeholder="Write your answer">${escapeHtml(view.notes?.[id] || "")}</textarea></div>`;
   }
   if (widget === "habit") {
-    return `<div class="stage" data-widget="habit"><p class="prompt">${escapeHtml(headline)}</p><p class="note">${escapeHtml(payload.how || "")}</p></div>`;
+    return `<div class="stage" data-widget="habit"><p class="prompt">${escapeHtml(headline)}</p>${payload.scenario ? `<p class="todo-scenario">${escapeHtml(payload.scenario)}</p>` : ""}<p class="note">${escapeHtml(payload.how || "")}</p></div>`;
   }
   return `<div class="stage" data-widget="missing"><p class="prompt">${escapeHtml(headline)}</p></div>`;
 }
