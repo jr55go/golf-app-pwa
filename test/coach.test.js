@@ -186,6 +186,24 @@ test("every element has two fitting formats and no card renders an empty widget"
     for (const card of plan.cards) {
       const html = stageMarkup({ id: card.elementId, payload: card.prescription, element: { title: card.title } }, {});
       assert.equal(surfaceIsFilled(html), true, `${card.prescription.label} ${card.prescription.widget}`);
+      if (card.prescription.widget === "plate" || card.prescription.widget === "recipe") {
+        assert.equal(html.includes("recipe-photo"), false, card.prescription.label);
+        assert.equal(html.includes("meal-plate.jpg"), false, card.prescription.label);
+      }
+      if (card.prescription.widget === "fact") {
+        assert.match(html, /fact-toggle/);
+        assert.match(html, /chevron/);
+        const opened = stageMarkup({ id: card.elementId, payload: card.prescription, element: { title: card.title } }, { revealed: { [`fact:${card.elementId}`]: true } });
+        assert.match(opened, /class="reveal"/);
+        assert.equal(opened.includes(card.prescription.explain), true);
+      }
+      if (card.prescription.widget === "scenario") {
+        assert.match(html, /chip choice/);
+        assert.equal(Boolean(card.prescription.explain), true);
+        const picked = stageMarkup({ id: card.elementId, payload: card.prescription, element: { title: card.title } }, { trivia: { [card.elementId]: card.prescription.choices[0] } });
+        assert.equal(picked.includes(card.prescription.answer), true);
+        assert.equal(picked.includes(card.prescription.explain), true);
+      }
       const formats = seen.get(card.elements[0].title) || new Set();
       formats.add(card.prescription.formatId);
       seen.set(card.elements[0].title, formats);

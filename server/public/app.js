@@ -21,6 +21,19 @@ const COLORS = {
   "Professional development": "#c2255c",
 };
 
+function pillInk(hex) {
+  const raw = String(hex || "#444444").replace("#", "");
+  const value = Number.parseInt(raw.length === 3 ? raw.split("").map((part) => part + part).join("") : raw, 16);
+  const channels = [(value >> 16) & 255, (value >> 8) & 255, value & 255].map((channel) => {
+    const scaled = channel / 255;
+    return scaled <= 0.03928 ? scaled / 12.92 : ((scaled + 0.055) / 1.055) ** 2.4;
+  });
+  const background = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+  const white = 1.05 / (background + 0.05);
+  const black = (background + 0.05) / 0.05;
+  return white >= black ? "#fff" : "#000";
+}
+
 const state = {
   data: null,
   selected: {},
@@ -538,7 +551,7 @@ function renderFeed() {
         ${banner}
         <div class="scrim"></div>
         <header class="post-head">
-          <span class="type-pill" style="background:${COLORS[card.payload?.pillar || card.element.pillar] || "#444"}">${escapeHtml(card.payload?.label || card.element.title)}</span>
+          <span class="type-pill" style="background:${COLORS[card.payload?.pillar || card.element.pillar] || "#444"};color:${pillInk(COLORS[card.payload?.pillar || card.element.pillar] || "#444")}">${escapeHtml(card.payload?.label || card.element.title)}</span>
           <small>${escapeHtml(card.payload?.pillar || card.element.pillar)}${(card.payload?.elements || []).length > 1 ? ` · +${card.payload.elements.length - 1} more` : ""}</small>
         </header>
         ${stageFor(card)}

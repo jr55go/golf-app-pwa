@@ -517,9 +517,9 @@ const CATALOG = [
     minutes: 8,
     build(ctx) {
       const scenarios = [
-        { hole: "Par 4, water right, pin tucked right.", choices: ["Fat left-center of the green", "Go at the pin", "Driver at the water"], answer: "Fat left-center of the green" },
-        { hole: "Par 3, 155 yards, wind into, bunker short.", choices: ["Take one more club and swing smooth", "Punch a hard 8-iron", "Aim at the flag over the bunker"], answer: "Take one more club and swing smooth" },
-        { hole: "Par 5, layup leaves 90 yards, green slopes back to front.", choices: ["Lay up to a full wedge", "Go for the green from 230", "Chip from the fairway rough"], answer: "Lay up to a full wedge" },
+        { hole: "Par 4, water right, pin tucked right.", choices: ["Fat left-center of the green", "Go at the pin", "Driver at the water"], answer: "Fat left-center of the green", explain: "The fat side leaves the easiest next shot." },
+        { hole: "Par 3, 155 yards, wind into, bunker short.", choices: ["Take one more club and swing smooth", "Punch a hard 8-iron", "Aim at the flag over the bunker"], answer: "Take one more club and swing smooth", explain: "Into the wind, extra club and a smooth swing hold the green." },
+        { hole: "Par 5, layup leaves 90 yards, green slopes back to front.", choices: ["Lay up to a full wedge", "Go for the green from 230", "Chip from the fairway rough"], answer: "Lay up to a full wedge", explain: "A full wedge from a known yardage beats a forced long shot." },
       ];
       const scenario = scenarios[dayIndex(ctx.date) % scenarios.length];
       return base({
@@ -532,6 +532,7 @@ const CATALOG = [
         hole: scenario.hole,
         choices: scenario.choices,
         answer: scenario.answer,
+        explain: scenario.explain,
         quick: "Pick the safe answer.",
       });
     },
@@ -1244,7 +1245,7 @@ export function buildAssignedPlan(db, date) {
     card.prescription.when = card.when;
     card.prescription.startMin = card.startMin;
     card.prescription.durationMin = card.durationMin;
-    card.prescription.planVersion = 6;
+    card.prescription.planVersion = 7;
     applyElementFormat(card, date);
     card.prescription.label = String(card.elements[0].title || "").toUpperCase();
     card.prescription.pillar = card.elements[0].pillar;
@@ -1330,11 +1331,20 @@ function applyElementFormat(card, date) {
     rx.headline = "Quick rules quiz";
     rx.what = quiz.question;
   }
-  if (format.widget === "scenario" && !rx.choices) {
-    rx.hole = "Par 4, water right, pin tucked right.";
-    rx.choices = ["Fat left-center of the green", "Go at the pin", "Driver at the water"];
-    rx.answer = "Fat left-center of the green";
-    rx.explain = "The fat side leaves the easiest next shot.";
+  if (format.widget === "scenario") {
+    if (!rx.choices) {
+      rx.hole = "Par 4, water right, pin tucked right.";
+      rx.choices = ["Fat left-center of the green", "Go at the pin", "Driver at the water"];
+      rx.answer = "Fat left-center of the green";
+    }
+    if (!rx.explain) {
+      const explains = {
+        "Fat left-center of the green": "The fat side leaves the easiest next shot.",
+        "Take one more club and swing smooth": "Into the wind, extra club and a smooth swing hold the green.",
+        "Lay up to a full wedge": "A full wedge from a known yardage beats a forced long shot.",
+      };
+      rx.explain = explains[rx.answer] || "The safe miss is the scoring miss.";
+    }
   }
   if (format.widget === "plate") {
     rx.plate = ["Protein", "Carbohydrate", "Produce", "Fat"];

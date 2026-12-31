@@ -30,7 +30,6 @@ export function stageMarkup(card, view = {}) {
     const marked = view.plate?.[id] || {};
     return `<div class="stage" data-widget="plate">
       <p class="prompt">${escapeHtml(headline)}</p>
-      ${payload.imageUrl ? `<img class="recipe-photo" src="${escapeHtml(payload.imageUrl)}" alt="" />` : ""}
       <div class="plate-grid">${(payload.plate || ["Protein", "Carbohydrate", "Produce", "Fat"]).map((part) => `<button class="chip${marked[part] ? " correct" : ""}" data-plate="${id}" data-part="${escapeHtml(part)}" type="button">${escapeHtml(part)}</button>`).join("")}</div>
     </div>`;
   }
@@ -38,7 +37,7 @@ export function stageMarkup(card, view = {}) {
     const checked = view.checks?.[id] || {};
     return `<div class="stage" data-widget="${escapeHtml(widget)}">
       <p class="prompt">${escapeHtml(headline)}</p>
-      ${payload.imageUrl ? `<img class="recipe-photo" src="${escapeHtml(payload.imageUrl)}" alt="" />` : ""}
+      ${payload.imageUrl && widget !== "recipe" ? `<img class="recipe-photo" src="${escapeHtml(payload.imageUrl)}" alt="" />` : ""}
       ${(payload.checklist || []).map((item, index) => `<label class="check-row"><input data-check="${id}" data-item="${index}" type="checkbox" ${checked[index] ? "checked" : ""}/> ${escapeHtml(item)}</label>`).join("")}
     </div>`;
   }
@@ -47,7 +46,7 @@ export function stageMarkup(card, view = {}) {
     return `<div class="stage" data-widget="fact">
       <p class="filler-kicker">Did you know?</p>
       <p class="question">${escapeHtml(payload.fact || payload.what || "")}</p>
-      <button class="chip" data-fact="${id}" type="button">${open ? "Hide" : "Why it matters"}</button>
+      <button class="fact-toggle" data-fact="${id}" type="button" aria-expanded="${open ? "true" : "false"}"><span>${open ? "Hide explanation" : "Why it matters"}</span><span class="chevron" aria-hidden="true">›</span></button>
       ${open ? `<p class="reveal">${escapeHtml(payload.explain || "")}</p>` : ""}
     </div>`;
   }
@@ -58,9 +57,9 @@ export function stageMarkup(card, view = {}) {
       <p class="question">${escapeHtml(payload.question || payload.hole || payload.how || "")}</p>
       <div class="chips">${(payload.choices || []).map((choice) => {
         const mark = picked ? (choice === payload.answer ? " correct" : choice === picked ? " wrong" : "") : "";
-        return `<button class="chip${mark}" data-choice="${id}" data-answer="${escapeHtml(choice)}" type="button">${escapeHtml(choice)}</button>`;
+        return `<button class="chip choice${mark}" data-choice="${id}" data-answer="${escapeHtml(choice)}" type="button">${escapeHtml(choice)}</button>`;
       }).join("")}</div>
-      ${picked ? `<p class="note">${escapeHtml(payload.explain || "")}</p>` : ""}
+      ${picked ? `<p class="reveal"><strong>${escapeHtml(payload.answer || "")}</strong>${escapeHtml(payload.explain || "")}</p>` : ""}
     </div>`;
   }
   if (widget === "ounces") {
