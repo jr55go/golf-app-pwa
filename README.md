@@ -4,20 +4,30 @@
 git clone https://github.com/jr55go/golf-app-pwa.git && cd golf-app-pwa && ./scripts/setup.sh
 ```
 
-Personal accountability PWA for one golfer. Tick daily items, run a practice timer, take moderate penalties when a day is missed, and keep a reward-fund ledger. Data stays on the machine in SQLite.
+Private Harada Method PWA. The home screen is one full-screen vertical feed of development goals. Data stays on the machine in SQLite.
 
 This setup is written so it does **not** take over ports, Tailscale serve, or other services already on the machine.
 
 ## What you get
 
-- Today checklist with weekday schedules, optional times, and deadlines
-- Golf practice: timer that survives closing the app, areas, drills, optional scores, minute or count targets
-- Penalties when a day closes, including days the app was not opened, with a daily cap and rest/sick days
-- Reward fund ledger: earn, transfer, spend, optional weekly cap and savings goal
-- History: streaks, recent days, practice minutes, time by area, drill scores
-- First-run setup so example items can be confirmed or replaced before penalties start
+- A continuous full-screen feed of outstanding Open Window goals
+- Actions for each goal, daily completion, pull to refresh, and a next-day reset
+- Map and history kept off the home screen
+- A daily curator that matches existing Spotify, Lichess, Open Trivia, NASA, Openverse, and MusicBrainz content to the day's goals
 
-Default timezone is `America/Phoenix`. Everything seeded is editable.
+Default timezone is `America/Phoenix`. Set `SPOTIFY_API_KEY` in the environment file. Do not commit that key.
+
+Catalog search uses the Spotify Web API when `SPOTIFY_API_KEY` is an access token, or when `SPOTIFY_CLIENT_ID` and `SPOTIFY_CLIENT_SECRET` are set. A key that starts with `spak_` is a Soloist player key, not a Web API token. If catalog search is unavailable, music cards use MusicBrainz and a Spotify link.
+
+Spotify Soloist stays off unless `KEEP_SOLOIST=1` is set in `~/.config/keep-accountability/env`. Keep does not install or download Soloist. When that flag is on and a `spak_` key is present, Keep starts an already installed Soloist binary if one is found. The feed works without the local player.
+
+NASA picture-of-the-day cards use the current NASA APOD feed. Image cards use Openverse. MusicBrainz adds artist and recording metadata when Spotify search is unavailable.
+
+The chart seeded here follows the supplied Harada map. Professional development lists 10 goals, so the map has 66 elements. The screens count the goals that are actually stored.
+
+SQLite in `~/.local/share/keep-accountability` is the default store. Supabase is optional. Apply `deploy/supabase.sql` in the Supabase SQL editor, then set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` in the environment file. The service role key stays on the server.
+
+On a systemd install, `keep-curator.timer` runs `curator/curate.py` once a day at 23:50 local time. The curator does not listen on a port. It reads the shared SQLite store, fetches API content, and writes the next day's feed. If it has not run, the app builds the feed itself. Set `KEEP_MODEL_URL` only when an existing local OpenAI-compatible or Ollama endpoint should help with ranking. Keep does not start, stop, or download models.
 
 ## Setup
 
@@ -51,6 +61,7 @@ Useful commands:
 
 ```bash
 systemctl --user status keep-accountability
+systemctl --user status keep-curator.timer
 journalctl --user -u keep-accountability -f
 ```
 
@@ -112,7 +123,7 @@ systemctl --user status keep-accountability
 
 The app needs the host reachable on Tailscale. Brief offline periods show the last loaded day; saving waits until the connection returns.
 
-On first open, confirm or edit the example items, then tap **Start tracking**. Penalties do not accrue before that.
+The home screen is today's feed. Tap Actions to choose a rep, then Complete to remove that card for the day.
 
 ## Backups
 
@@ -157,6 +168,5 @@ DATA_DIR=./data PORT=18787 HOST=127.0.0.1 npm start
 ## Notes
 
 - No login: the app is meant to stay on the tailnet only.
-- No bank connection: the reward fund is a ledger you update yourself.
-- Penalties stay moderate and are capped per day so they cannot pile up without limit.
-- Do not commit `~/.config/keep-accountability/env` or any tailnet hostname.
+- SQLite is the default store. Supabase is used only when both server-side credentials are set.
+- Do not commit `~/.config/keep-accountability/env`, the Spotify key, the Supabase service role key, or any tailnet hostname.

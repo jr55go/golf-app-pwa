@@ -192,6 +192,7 @@ print_plan() {
   echo "  Tailscale HTTPS:     https://${DNS_NAME}:${HTTPS_PORT}/"
   if [[ "$RUNTIME" == "systemd" ]]; then
     echo "  Start command:       systemctl --user enable --now ${SERVICE_NAME}"
+    echo "  Curator timer:       keep-curator.timer at 23:50 local, no listening port"
   else
     echo "  Docker command:      ${DOCKER[*]} compose -p ${PROJECT} up -d --build"
   fi

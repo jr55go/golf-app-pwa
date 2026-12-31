@@ -6,6 +6,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev
 
 COPY server ./server
+COPY curator ./curator
 COPY scripts/keep-backup.js ./scripts/keep-backup.js
 
 ENV NODE_ENV=production

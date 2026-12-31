@@ -440,6 +440,12 @@ if OUT="$(cd "$DIR" && PATH="$DIR/bin:$PATH" MOCK_STATE="$DIR/state" KEEP_CONFIG
   else
     fail "apply did not start keep-accountability"
   fi
+  if grep -q "enable --now keep-curator.timer" "$DIR/state/systemctl.log" && [[ -f "$DIR/systemd/keep-curator.timer" ]]; then
+    pass "apply enables the daily curator timer"
+  else
+    fail "apply did not enable keep-curator.timer"
+  fi
+  assert_not_contains "$(cat "$DIR/systemd/keep-curator.service")" "Listen" "curator service does not listen on a port"
 else
   fail "apply should succeed for free reviewed ports"
   echo "$OUT" >&2
@@ -483,6 +489,8 @@ cat > "$DIR/config/env" <<'EOF'
 KEEP_HOST_PORT=18790
 KEEP_HTTPS_PORT=17450
 KEEP_RUNTIME=systemd
+SPOTIFY_API_KEY=keep-this-key
+SUPABASE_URL=https://example.supabase.co
 EOF
 touch "$DIR/state/service.active"
 cat > "$DIR/state/ss.txt" <<'EOF'
@@ -494,6 +502,13 @@ EOF
 if OUT="$(cd "$DIR" && PATH="$DIR/bin:$PATH" MOCK_STATE="$DIR/state" KEEP_CONFIG_DIR="$DIR/config" KEEP_DATA_DIR="$DIR/data" KEEP_SYSTEMD_DIR="$DIR/systemd" KEEP_SKIP_HEALTH=1 HOME="$DIR" ./scripts/setup.sh --update 2>&1)"; then
   assert_contains "$OUT" "KEEP_HOST_PORT=18790" "update keeps the saved localhost port"
   assert_contains "$OUT" "KEEP_HTTPS_PORT=17450" "update keeps the saved HTTPS port"
+  assert_contains "$(cat "$DIR/config/env")" "SPOTIFY_API_KEY=keep-this-key" "update keeps the Spotify key"
+  assert_contains "$(cat "$DIR/config/env")" "SUPABASE_URL=https://example.supabase.co" "update keeps the Supabase URL"
+  if grep -q "enable --now keep-curator.timer" "$DIR/state/systemctl.log"; then
+    pass "update enables the daily curator timer"
+  else
+    fail "update did not enable keep-curator.timer"
+  fi
   assert_contains "$(cat "$DIR/state/git.log")" "pull --ff-only" "update git pulls the checkout"
   if grep -q "restart keep-accountability" "$DIR/state/systemctl.log"; then
     pass "update restarts only keep-accountability"

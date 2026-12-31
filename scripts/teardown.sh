@@ -36,6 +36,7 @@ if [[ "$RUNTIME" == "docker" ]]; then
   echo "  ${DOCKER[*]:-docker} compose -p ${PROJECT} down"
 else
   echo "  systemctl --user disable --now ${SERVICE_NAME}"
+  echo "  systemctl --user disable --now keep-curator.timer"
 fi
 echo "Keep data is kept unless you pass --purge-data."
 echo "opencode and spark-remote are left alone."
@@ -68,7 +69,8 @@ if [[ "$RUNTIME" == "docker" ]]; then
   fi
 else
   systemctl --user disable --now "$SERVICE_NAME" || true
-  rm -f "$UNIT_FILE"
+  systemctl --user disable --now keep-curator.timer || true
+  rm -f "$UNIT_FILE" "$CURATOR_SERVICE_FILE" "$CURATOR_TIMER_FILE"
   systemctl --user daemon-reload || true
   if [[ "${1:-}" == "--purge-data" ]]; then
     rm -rf "$DATA_DIR"
