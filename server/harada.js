@@ -1,3 +1,5 @@
+import { kindForPlan, planFor } from "./relevance.js";
+
 export const CENTRAL_GOAL = "Win multiple LPGA tournaments";
 
 export const PILLARS = [
@@ -106,13 +108,5 @@ export function isCuriosity(goal) {
 }
 
 export function kindFor(goal, index) {
-  const text = goal.toLowerCase();
-  if (isCuriosity(goal)) return "science";
-  if (/rule|knowledge|iq|financial|business|career|sponsor|brand/.test(text)) return index % 2 ? "trivia" : "reflection";
-  if (/focus|target|strategy|selection|reading|tough|competitive|closing/.test(text)) return "chess";
-  if (/nutrition|sleep|recovery|mobility|hydration|body|course|green|swing|wedge|putt|driv|iron|short/.test(text)) return index % 3 === 0 ? "image" : "challenge";
-  if (/confidence|belief|faith|gratitude|resilien|courage|commit/.test(text)) return index % 2 ? "music" : "reflection";
-  if (/professional|tournament|network|coach|equipment/.test(text)) return index % 2 ? "trivia" : "reflection";
-  const cycle = ["reflection", "challenge", "music", "trivia", "image", "chess"];
-  return cycle[index % cycle.length];
+  return kindForPlan(planFor(goal), index);
 }

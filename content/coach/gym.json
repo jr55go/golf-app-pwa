@@ -1,0 +1,99 @@
+{
+  "warmup": {
+    "title": "Gym warm-up",
+    "steps": [
+      "5 min easy bike",
+      "World's greatest stretch 4/side",
+      "Glute bridge 2x8",
+      "Band pull-apart 2x12",
+      "Practice swings with a light club 8"
+    ]
+  },
+  "sessions": {
+    "lower": {
+      "name": "Lower strength",
+      "variants": [
+        {
+          "what": "Gym: trap-bar deadlift 4x5 @ RPE 7, split squat 3x8/side, Pallof press 3x10, med-ball rotational throws 4x5/side",
+          "how": "Warm up 8 min. Deadlift: 3s lower, drive the floor away, rest 2 min. Split squat: front heel down, rest 90s. Pallof: ribs down, rest 45s. Throws: rotate through the lead hip, rest 60s. Stop a set if bar speed collapses.",
+          "why": "Rotational power adds clubhead speed; anti-rotation protects the low back over a 4-round week."
+        },
+        {
+          "what": "Gym: trap-bar deadlift 4x4 @ RPE 8, reverse lunge 3x6/side, side plank 3x25s, cable chop 3x8/side",
+          "how": "Same warm-up. Deadlift rest 2.5 min. Lunge: tall torso. Side plank: hips stacked. Chop: finish facing the target. Record loads.",
+          "why": "Heavier lower-body strength supports stable pressure shift and late-round balance."
+        },
+        {
+          "what": "Gym: Romanian deadlift 3x6, step-up 3x8/side, suitcase carry 3x30m/side, med-ball slam 3x6",
+          "how": "RDL: soft knees, hips back. Step-up: control the lowering. Carry: do not lean. Slam: full hip extension.",
+          "why": "Posterior-chain strength keeps posture through the swing when fatigue rises on the back nine."
+        }
+      ]
+    },
+    "upper": {
+      "name": "Upper strength",
+      "variants": [
+        {
+          "what": "Gym: single-arm row 4x6/side, push-up 3x8, half-kneeling landmine press 3x6/side, farmer carry 3x30m",
+          "how": "Row: pause at the ribs. Push-up: body in one line. Press: glute squeezed, rest 90s. Carry: tall walk.",
+          "why": "Upper-back and grip strength stabilize the clubface without gripping tighter under pressure."
+        },
+        {
+          "what": "Gym: chest-supported row 3x8, incline push-up 3x10, band external rotation 2x12, dead bug 3x6/side",
+          "how": "Keep neck long. External rotation: elbow pinned. Dead bug: low back stays heavy.",
+          "why": "Scapular control and trunk stiffness keep the swing plane repeatable late in a tournament."
+        }
+      ]
+    },
+    "power": {
+      "name": "Speed and power",
+      "variants": [
+        {
+          "what": "Gym: countermovement jump 4x3, med-ball rotational throw 5x3/side, lateral bound 3x4/side, contrast swing 6 balls",
+          "how": "Full recovery between jumps, about 90s. Throws at max intent. Stop when speed drops. Then hit 6 balls at 90% with the driver.",
+          "why": "Speed is trained fresh. A few quality jumps and throws raise clubhead speed without junk volume."
+        },
+        {
+          "what": "Gym: squat jump 4x3, scoop toss 4x4/side, pogos 3x10, step-change drill 3x4",
+          "how": "Land quietly. Toss through the target line. Pogos: short contacts. Rest fully.",
+          "why": "Elastic lower-body power helps create speed from the ground up."
+        }
+      ]
+    },
+    "mobility": {
+      "name": "Mobility",
+      "variants": [
+        {
+          "what": "Mobility: 90/90 hip switches 2x6/side, open-book T-spine 2x6/side, ankle rocks 2x8/side, shoulder dislocates 2x8, world's greatest stretch 2x4/side",
+          "how": "Move slowly, breathe out at end range, no bouncing and no jumps. Finish with 8 easy rehearsal swings.",
+          "why": "Hip, T-spine, ankle, and shoulder range lets you turn without dumping posture, which protects strike quality."
+        },
+        {
+          "what": "Mobility: couch stretch 2x30s/side, thread-the-needle 2x6/side, knee-to-wall ankle rocks 2x8/side, band shoulder circles 2x8",
+          "how": "Hold the stretch, do not bounce. Keep the ribs down on the couch stretch. Stop if a joint pinches.",
+          "why": "Daily range work keeps the turn available on the range and late in a round."
+        }
+      ]
+    },
+    "conditioning": {
+      "name": "Conditioning",
+      "variants": [
+        {
+          "what": "Conditioning: 6 rounds of 40s bike hard / 80s easy, then 8 min nasal-breath walk",
+          "how": "Hard means you can speak only a few words. Keep cadence smooth. Stop if form breaks.",
+          "why": "Aerobic base helps decision quality hold up across 18 holes and a long practice day."
+        }
+      ]
+    },
+    "recovery": {
+      "name": "Recovery session",
+      "variants": [
+        {
+          "what": "Recovery: 20 min easy walk, 8 min hips and T-spine, 5 min downshift breathing",
+          "how": "Walk conversationally. Stretch easy. Breathe in 4, out 6. No loaded lifts today.",
+          "why": "Recovery days let strength and speed work show up as clubhead speed and stable contact."
+        }
+      ]
+    }
+  }
+}

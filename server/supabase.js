@@ -1,4 +1,4 @@
-const TABLES = ["pillars", "elements", "actions", "feed_days", "feed_cards", "goal_completions", "content_cache"];
+const TABLES = ["pillars", "elements", "actions", "feed_days", "feed_cards", "goal_completions", "content_cache", "daily_plans", "plan_swaps", "feed_stream", "card_skips", "skip_appearances", "filler_seen", "filler_xp", "player_state", "daily_quests"];
 
 export function supabaseConfigured() {
   return Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
@@ -80,6 +80,15 @@ const CONFLICT = {
   feed_cards: "id",
   goal_completions: "id",
   content_cache: "key",
+  daily_plans: "date",
+  plan_swaps: "id",
+  feed_stream: "date,idx",
+  card_skips: "date,card_id",
+  skip_appearances: "date,slot_id",
+  filler_seen: "filler_id,date",
+  filler_xp: "date,slot_id",
+  player_state: "id",
+  daily_quests: "date,quest_id",
 };
 
 export async function pushSupabase(db) {

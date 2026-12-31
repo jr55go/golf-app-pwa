@@ -1,0 +1,45 @@
+{
+  "prepDay": "sun",
+  "recipes": [
+    {
+      "name": "Sheet-pan chicken, rice, and vegetables",
+      "portions": "4 lunches",
+      "why": "Repeatable protein and carbohydrate for practice days."
+    },
+    {
+      "name": "Overnight oats with berries and yogurt",
+      "portions": "4 breakfasts",
+      "why": "Easy morning fuel before gym or the range."
+    },
+    {
+      "name": "Salmon, potatoes, and greens",
+      "portions": "3 dinners",
+      "why": "Recovery dinner after heavier training."
+    }
+  ],
+  "grocery": [
+    "chicken thighs",
+    "salmon",
+    "rice",
+    "potatoes",
+    "oats",
+    "Greek yogurt",
+    "berries",
+    "spinach",
+    "frozen vegetables",
+    "eggs",
+    "olive oil",
+    "fruit",
+    "electrolyte packets"
+  ],
+  "fueling": {
+    "gym": "Eat a carb + protein snack 60-90 min before the gym. Drink 16 oz water on arrival.",
+    "practice": "Eat a normal meal 2 hours before practice. Pack fruit and a bottle.",
+    "play": "Breakfast 2.5 hours before the tee time. Snack every 4-5 holes."
+  },
+  "hydrationOz": {
+    "short": 20,
+    "medium": 32,
+    "long": 48
+  }
+}

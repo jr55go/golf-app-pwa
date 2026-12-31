@@ -1,0 +1,3124 @@
+{
+  "questions": [
+    {
+      "question": "How many clubs may a player have in the bag during a stipulated round?",
+      "choices": [
+        "14",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "14",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "If a ball is lost, the usual stroke-and-distance relief costs how many penalty strokes?",
+      "choices": [
+        "1",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "1",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A ball is out of bounds when...",
+      "choices": [
+        "All of it lies outside the course boundary",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "All of it lies outside the course boundary",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "On the putting green, which club is most often used?",
+      "choices": [
+        "Putter",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "Putter",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "If you play a wrong ball in stroke play, the usual penalty is...",
+      "choices": [
+        "Two strokes",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "Two strokes",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A player may repair which of these on the putting green?",
+      "choices": [
+        "Ball marks and spike marks",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "Ball marks and spike marks",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "The maximum time to search for a ball before it is lost is...",
+      "choices": [
+        "Three minutes",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "Three minutes",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "If a ball is in a penalty area and is not played as it lies, relief is usually...",
+      "choices": [
+        "One penalty stroke",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "One penalty stroke",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A provisional ball is played when...",
+      "choices": [
+        "The original ball may be lost or out of bounds",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "The original ball may be lost or out of bounds",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "In stroke play, the player who holes out in the fewest strokes...",
+      "choices": [
+        "Wins the hole or round as scored",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "Wins the hole or round as scored",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A ball at rest may be lifted on the putting green to...",
+      "choices": [
+        "Identify or clean it, after marking",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "Identify or clean it, after marking",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "If a player accidentally moves their ball at rest, the usual result is...",
+      "choices": [
+        "One penalty stroke and replace the ball",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "One penalty stroke and replace the ball",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "The tee shot must be played from...",
+      "choices": [
+        "Inside the teeing area",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "Inside the teeing area",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A flagstick may be left in the hole while putting...",
+      "choices": [
+        "Yes, under current Rules",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "Yes, under current Rules",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "If two balls are played and the original is found in bounds, the player...",
+      "choices": [
+        "Must continue with the original ball",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "Must continue with the original ball",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A drop for free relief is usually taken...",
+      "choices": [
+        "From knee height",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "From knee height",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Loose impediments may be moved...",
+      "choices": [
+        "Anywhere on the course, with limits near a ball",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "Anywhere on the course, with limits near a ball",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A bunker is a specially prepared area of...",
+      "choices": [
+        "Sand",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "Sand",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Grounding the club in a bunker before the stroke is...",
+      "choices": [
+        "Not allowed",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "Not allowed",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "If a ball is unplayable, one option is...",
+      "choices": [
+        "Stroke-and-distance relief",
+        "No penalty",
+        "Disqualification only",
+        "Ask a spectator"
+      ],
+      "answer": "Stroke-and-distance relief",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules",
+        "knowledge"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A player must not touch sand in a bunker with a practice swing when...",
+      "choices": [
+        "The ball is in that bunker",
+        "Always two strokes",
+        "No Rules apply",
+        "The opponent decides"
+      ],
+      "answer": "The ball is in that bunker",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "The hole is a circle with a diameter of...",
+      "choices": [
+        "4.25 inches",
+        "Always two strokes",
+        "No Rules apply",
+        "The opponent decides"
+      ],
+      "answer": "4.25 inches",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A marker for a ball on the green is usually placed...",
+      "choices": [
+        "Just behind the ball",
+        "Always two strokes",
+        "No Rules apply",
+        "The opponent decides"
+      ],
+      "answer": "Just behind the ball",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "If a ball overhangs the hole and does not fall, the player may wait...",
+      "choices": [
+        "A short reasonable time",
+        "Always two strokes",
+        "No Rules apply",
+        "The opponent decides"
+      ],
+      "answer": "A short reasonable time",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Wrong putting green relief is...",
+      "choices": [
+        "Free relief",
+        "Always two strokes",
+        "No Rules apply",
+        "The opponent decides"
+      ],
+      "answer": "Free relief",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A ball in bounds that cannot be found is...",
+      "choices": [
+        "Lost",
+        "Always two strokes",
+        "No Rules apply",
+        "The opponent decides"
+      ],
+      "answer": "Lost",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "The player is responsible for...",
+      "choices": [
+        "Knowing the Rules",
+        "Always two strokes",
+        "No Rules apply",
+        "The opponent decides"
+      ],
+      "answer": "Knowing the Rules",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A caddie may give advice...",
+      "choices": [
+        "Yes, during the round",
+        "Always two strokes",
+        "No Rules apply",
+        "The opponent decides"
+      ],
+      "answer": "Yes, during the round",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Practice strokes during a round are generally...",
+      "choices": [
+        "Not allowed",
+        "Always two strokes",
+        "No Rules apply",
+        "The opponent decides"
+      ],
+      "answer": "Not allowed",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "If a player starts a hole with more than 14 clubs...",
+      "choices": [
+        "Penalty strokes apply",
+        "Always two strokes",
+        "No Rules apply",
+        "The opponent decides"
+      ],
+      "answer": "Penalty strokes apply",
+      "category": "Golf rules",
+      "topics": [
+        "golf",
+        "rules"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "The LPGA was founded in...",
+      "choices": [
+        "1950",
+        "A junior club championship",
+        "A caddie exam",
+        "A rules seminar only"
+      ],
+      "answer": "1950",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "tournament",
+        "professional"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "An LPGA major championship is...",
+      "choices": [
+        "One of the tour's highest-value titles",
+        "A junior club championship",
+        "A caddie exam",
+        "A rules seminar only"
+      ],
+      "answer": "One of the tour's highest-value titles",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "tournament",
+        "professional"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Winning multiple LPGA tournaments requires...",
+      "choices": [
+        "Consistent scoring over many events",
+        "A junior club championship",
+        "A caddie exam",
+        "A rules seminar only"
+      ],
+      "answer": "Consistent scoring over many events",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "tournament",
+        "professional"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "The LPGA Tour is a professional tour for...",
+      "choices": [
+        "Women golfers",
+        "A junior club championship",
+        "A caddie exam",
+        "A rules seminar only"
+      ],
+      "answer": "Women golfers",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "tournament",
+        "professional"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A 72-hole LPGA event is usually played over...",
+      "choices": [
+        "Four rounds",
+        "A junior club championship",
+        "A caddie exam",
+        "A rules seminar only"
+      ],
+      "answer": "Four rounds",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "tournament",
+        "professional"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "The player leading after 54 holes at an LPGA event...",
+      "choices": [
+        "Plays in the final group",
+        "A junior club championship",
+        "A caddie exam",
+        "A rules seminar only"
+      ],
+      "answer": "Plays in the final group",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "tournament",
+        "professional"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "An LPGA card typically means...",
+      "choices": [
+        "Exempt status to play tour events",
+        "A junior club championship",
+        "A caddie exam",
+        "A rules seminar only"
+      ],
+      "answer": "Exempt status to play tour events",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "tournament",
+        "professional"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Q-School or Q-Series is used to...",
+      "choices": [
+        "Earn LPGA playing privileges",
+        "A junior club championship",
+        "A caddie exam",
+        "A rules seminar only"
+      ],
+      "answer": "Earn LPGA playing privileges",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "tournament",
+        "professional"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A cut in many LPGA events happens after...",
+      "choices": [
+        "36 holes",
+        "A junior club championship",
+        "A caddie exam",
+        "A rules seminar only"
+      ],
+      "answer": "36 holes",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "tournament",
+        "professional"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "The Rolex Player of the Year award recognizes...",
+      "choices": [
+        "Season-long LPGA performance",
+        "A junior club championship",
+        "A caddie exam",
+        "A rules seminar only"
+      ],
+      "answer": "Season-long LPGA performance",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "tournament",
+        "professional"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "LPGA events are often decided by...",
+      "choices": [
+        "Total strokes over the tournament",
+        "Caddie shoe size",
+        "Hotel ratings",
+        "Gallery size only"
+      ],
+      "answer": "Total strokes over the tournament",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "scoring",
+        "tournament"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A playoff on the LPGA Tour is used when...",
+      "choices": [
+        "Players tie after the final round",
+        "Caddie shoe size",
+        "Hotel ratings",
+        "Gallery size only"
+      ],
+      "answer": "Players tie after the final round",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "scoring",
+        "tournament"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Practice rounds before an LPGA event help a player...",
+      "choices": [
+        "Learn the course setup",
+        "Caddie shoe size",
+        "Hotel ratings",
+        "Gallery size only"
+      ],
+      "answer": "Learn the course setup",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "scoring",
+        "tournament"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "An LPGA pro-am is...",
+      "choices": [
+        "A round with amateurs before competition",
+        "Caddie shoe size",
+        "Hotel ratings",
+        "Gallery size only"
+      ],
+      "answer": "A round with amateurs before competition",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "scoring",
+        "tournament"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Tour statistics such as greens in regulation measure...",
+      "choices": [
+        "Approach play",
+        "Caddie shoe size",
+        "Hotel ratings",
+        "Gallery size only"
+      ],
+      "answer": "Approach play",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "scoring",
+        "tournament"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Putts per round is a statistic about...",
+      "choices": [
+        "Putting performance",
+        "Caddie shoe size",
+        "Hotel ratings",
+        "Gallery size only"
+      ],
+      "answer": "Putting performance",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "scoring",
+        "tournament"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Driving accuracy measures...",
+      "choices": [
+        "How often tee shots find the fairway",
+        "Caddie shoe size",
+        "Hotel ratings",
+        "Gallery size only"
+      ],
+      "answer": "How often tee shots find the fairway",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "scoring",
+        "tournament"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Scrambling percentage measures...",
+      "choices": [
+        "Up-and-downs after missing a green",
+        "Caddie shoe size",
+        "Hotel ratings",
+        "Gallery size only"
+      ],
+      "answer": "Up-and-downs after missing a green",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "scoring",
+        "tournament"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A low round on tour is...",
+      "choices": [
+        "A score well under par",
+        "Caddie shoe size",
+        "Hotel ratings",
+        "Gallery size only"
+      ],
+      "answer": "A score well under par",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "scoring",
+        "tournament"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Winning multiple events in a season is a sign of...",
+      "choices": [
+        "Sustained competitive form",
+        "Caddie shoe size",
+        "Hotel ratings",
+        "Gallery size only"
+      ],
+      "answer": "Sustained competitive form",
+      "category": "LPGA history",
+      "topics": [
+        "lpga",
+        "scoring",
+        "tournament"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "When a pin is tucked behind a bunker, the safer target is often...",
+      "choices": [
+        "The fat side of the green",
+        "Always hit driver",
+        "Ignore the lie",
+        "Change the plan after every miss"
+      ],
+      "answer": "The fat side of the green",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "iq",
+        "course"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Course management starts with...",
+      "choices": [
+        "Choosing a target before the club",
+        "Always hit driver",
+        "Ignore the lie",
+        "Change the plan after every miss"
+      ],
+      "answer": "Choosing a target before the club",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "iq",
+        "course"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "If the miss should stay short of trouble, the player should...",
+      "choices": [
+        "Take enough club and swing within control",
+        "Always hit driver",
+        "Ignore the lie",
+        "Change the plan after every miss"
+      ],
+      "answer": "Take enough club and swing within control",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "iq",
+        "course"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Playing a hole backward means...",
+      "choices": [
+        "Planning from the green back to the tee",
+        "Always hit driver",
+        "Ignore the lie",
+        "Change the plan after every miss"
+      ],
+      "answer": "Planning from the green back to the tee",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "iq",
+        "course"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A smart miss is one that...",
+      "choices": [
+        "Leaves the easiest next shot",
+        "Always hit driver",
+        "Ignore the lie",
+        "Change the plan after every miss"
+      ],
+      "answer": "Leaves the easiest next shot",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "iq",
+        "course"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Into the wind, a player often needs...",
+      "choices": [
+        "More club",
+        "Always hit driver",
+        "Ignore the lie",
+        "Change the plan after every miss"
+      ],
+      "answer": "More club",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "iq",
+        "course"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Downwind, distance control is harder because...",
+      "choices": [
+        "The ball can fly and roll farther",
+        "Always hit driver",
+        "Ignore the lie",
+        "Change the plan after every miss"
+      ],
+      "answer": "The ball can fly and roll farther",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "iq",
+        "course"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "From a poor lie, the high-percentage play is usually...",
+      "choices": [
+        "Advance the ball safely",
+        "Always hit driver",
+        "Ignore the lie",
+        "Change the plan after every miss"
+      ],
+      "answer": "Advance the ball safely",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "iq",
+        "course"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Dispersion awareness means...",
+      "choices": [
+        "Knowing the real spread of your shots",
+        "Always hit driver",
+        "Ignore the lie",
+        "Change the plan after every miss"
+      ],
+      "answer": "Knowing the real spread of your shots",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "iq",
+        "course"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Aiming at the center of your pattern helps...",
+      "choices": [
+        "Keep more shots in play",
+        "Always hit driver",
+        "Ignore the lie",
+        "Change the plan after every miss"
+      ],
+      "answer": "Keep more shots in play",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "iq",
+        "course"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A layup is used to...",
+      "choices": [
+        "Leave a preferred yardage or angle",
+        "Skip the routine",
+        "Always attack every pin",
+        "Guess the yardage"
+      ],
+      "answer": "Leave a preferred yardage or angle",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "putting",
+        "closing"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "The fat side of a green is...",
+      "choices": [
+        "The larger, safer landing area",
+        "Skip the routine",
+        "Always attack every pin",
+        "Guess the yardage"
+      ],
+      "answer": "The larger, safer landing area",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "putting",
+        "closing"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "If water guards the right side, a common plan is...",
+      "choices": [
+        "Aim away from the water",
+        "Skip the routine",
+        "Always attack every pin",
+        "Guess the yardage"
+      ],
+      "answer": "Aim away from the water",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "putting",
+        "closing"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Club selection should follow...",
+      "choices": [
+        "Target, lie, and conditions",
+        "Skip the routine",
+        "Always attack every pin",
+        "Guess the yardage"
+      ],
+      "answer": "Target, lie, and conditions",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "putting",
+        "closing"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A stock shot is...",
+      "choices": [
+        "The player's most reliable shape and flight",
+        "Skip the routine",
+        "Always attack every pin",
+        "Guess the yardage"
+      ],
+      "answer": "The player's most reliable shape and flight",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "putting",
+        "closing"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "When between clubs, a committed swing usually beats...",
+      "choices": [
+        "A steered half-swing",
+        "Skip the routine",
+        "Always attack every pin",
+        "Guess the yardage"
+      ],
+      "answer": "A steered half-swing",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "putting",
+        "closing"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Reading a green starts with...",
+      "choices": [
+        "Speed and slope",
+        "Skip the routine",
+        "Always attack every pin",
+        "Guess the yardage"
+      ],
+      "answer": "Speed and slope",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "putting",
+        "closing"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Lag putting prioritizes...",
+      "choices": [
+        "Leaving a short next putt",
+        "Skip the routine",
+        "Always attack every pin",
+        "Guess the yardage"
+      ],
+      "answer": "Leaving a short next putt",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "putting",
+        "closing"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "An uphill putt is often preferred because...",
+      "choices": [
+        "It is easier to control speed",
+        "Skip the routine",
+        "Always attack every pin",
+        "Guess the yardage"
+      ],
+      "answer": "It is easier to control speed",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "putting",
+        "closing"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Closing holes well requires...",
+      "choices": [
+        "The same routine under pressure",
+        "Skip the routine",
+        "Always attack every pin",
+        "Guess the yardage"
+      ],
+      "answer": "The same routine under pressure",
+      "category": "Golf strategy",
+      "topics": [
+        "golf",
+        "strategy",
+        "putting",
+        "closing"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "After training, a useful meal usually includes...",
+      "choices": [
+        "Protein and carbohydrate",
+        "Only candy",
+        "No food all day",
+        "Skip recovery meals"
+      ],
+      "answer": "Protein and carbohydrate",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "meal",
+        "food",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Eating within about an hour after practice helps...",
+      "choices": [
+        "Recovery",
+        "Only candy",
+        "No food all day",
+        "Skip recovery meals"
+      ],
+      "answer": "Recovery",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "meal",
+        "food",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A balanced practice-day plate includes...",
+      "choices": [
+        "Protein, carbohydrate, and produce",
+        "Only candy",
+        "No food all day",
+        "Skip recovery meals"
+      ],
+      "answer": "Protein, carbohydrate, and produce",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "meal",
+        "food",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Skipping meals before a long session can...",
+      "choices": [
+        "Reduce energy and focus",
+        "Only candy",
+        "No food all day",
+        "Skip recovery meals"
+      ],
+      "answer": "Reduce energy and focus",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "meal",
+        "food",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Packing food the night before supports...",
+      "choices": [
+        "Consistent fueling",
+        "Only candy",
+        "No food all day",
+        "Skip recovery meals"
+      ],
+      "answer": "Consistent fueling",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "meal",
+        "food",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Protein after training helps...",
+      "choices": [
+        "Repair muscle",
+        "Only candy",
+        "No food all day",
+        "Skip recovery meals"
+      ],
+      "answer": "Repair muscle",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "meal",
+        "food",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Carbohydrate is useful around practice because it...",
+      "choices": [
+        "Restores energy",
+        "Only candy",
+        "No food all day",
+        "Skip recovery meals"
+      ],
+      "answer": "Restores energy",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "meal",
+        "food",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Fruits and vegetables support...",
+      "choices": [
+        "Micronutrients and recovery",
+        "Only candy",
+        "No food all day",
+        "Skip recovery meals"
+      ],
+      "answer": "Micronutrients and recovery",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "meal",
+        "food",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A heavy meal immediately before a round may...",
+      "choices": [
+        "Feel sluggish",
+        "Only candy",
+        "No food all day",
+        "Skip recovery meals"
+      ],
+      "answer": "Feel sluggish",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "meal",
+        "food",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Consistent meal timing helps...",
+      "choices": [
+        "Energy across a tournament day",
+        "Only candy",
+        "No food all day",
+        "Skip recovery meals"
+      ],
+      "answer": "Energy across a tournament day",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "meal",
+        "food",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Hydration and nutrition work together because...",
+      "choices": [
+        "Fluid and fuel both support performance",
+        "Replace sleep",
+        "Ignore recovery",
+        "Eat only after midnight"
+      ],
+      "answer": "Fluid and fuel both support performance",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A tournament morning meal should be...",
+      "choices": [
+        "Familiar and easy to digest",
+        "Replace sleep",
+        "Ignore recovery",
+        "Eat only after midnight"
+      ],
+      "answer": "Familiar and easy to digest",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Snacks during a long practice help...",
+      "choices": [
+        "Maintain energy",
+        "Replace sleep",
+        "Ignore recovery",
+        "Eat only after midnight"
+      ],
+      "answer": "Maintain energy",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Iron-rich foods can support...",
+      "choices": [
+        "Oxygen transport",
+        "Replace sleep",
+        "Ignore recovery",
+        "Eat only after midnight"
+      ],
+      "answer": "Oxygen transport",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Calcium-rich foods support...",
+      "choices": [
+        "Bone health",
+        "Replace sleep",
+        "Ignore recovery",
+        "Eat only after midnight"
+      ],
+      "answer": "Bone health",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Whole grains can provide...",
+      "choices": [
+        "Sustained carbohydrate",
+        "Replace sleep",
+        "Ignore recovery",
+        "Eat only after midnight"
+      ],
+      "answer": "Sustained carbohydrate",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Nuts and seeds can provide...",
+      "choices": [
+        "Healthy fats and protein",
+        "Replace sleep",
+        "Ignore recovery",
+        "Eat only after midnight"
+      ],
+      "answer": "Healthy fats and protein",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A recovery snack is most useful...",
+      "choices": [
+        "Soon after training",
+        "Replace sleep",
+        "Ignore recovery",
+        "Eat only after midnight"
+      ],
+      "answer": "Soon after training",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Planning meals around practice is part of...",
+      "choices": [
+        "Professional preparation",
+        "Replace sleep",
+        "Ignore recovery",
+        "Eat only after midnight"
+      ],
+      "answer": "Professional preparation",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Under-fueling over many days can...",
+      "choices": [
+        "Hurt recovery and mood",
+        "Replace sleep",
+        "Ignore recovery",
+        "Eat only after midnight"
+      ],
+      "answer": "Hurt recovery and mood",
+      "category": "Nutrition",
+      "topics": [
+        "nutrition",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A practical pre-range habit is to drink...",
+      "choices": [
+        "About 20 oz of water before practice",
+        "Avoid all fluids",
+        "Drink only soda",
+        "Wait until after the round only"
+      ],
+      "answer": "About 20 oz of water before practice",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "fluid",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Dark urine often means...",
+      "choices": [
+        "You need more fluid",
+        "Avoid all fluids",
+        "Drink only soda",
+        "Wait until after the round only"
+      ],
+      "answer": "You need more fluid",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "fluid",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "During a long session, a player should...",
+      "choices": [
+        "Drink regularly, not only when very thirsty",
+        "Avoid all fluids",
+        "Drink only soda",
+        "Wait until after the round only"
+      ],
+      "answer": "Drink regularly, not only when very thirsty",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "fluid",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Carrying a bottle supports...",
+      "choices": [
+        "Steady hydration",
+        "Avoid all fluids",
+        "Drink only soda",
+        "Wait until after the round only"
+      ],
+      "answer": "Steady hydration",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "fluid",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Heat and humidity increase...",
+      "choices": [
+        "Fluid needs",
+        "Avoid all fluids",
+        "Drink only soda",
+        "Wait until after the round only"
+      ],
+      "answer": "Fluid needs",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "fluid",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Waiting until you are very thirsty can mean...",
+      "choices": [
+        "You are already behind on fluid",
+        "Avoid all fluids",
+        "Drink only soda",
+        "Wait until after the round only"
+      ],
+      "answer": "You are already behind on fluid",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "fluid",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Water is the default drink for...",
+      "choices": [
+        "Everyday training hydration",
+        "Avoid all fluids",
+        "Drink only soda",
+        "Wait until after the round only"
+      ],
+      "answer": "Everyday training hydration",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "fluid",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Electrolytes may help when...",
+      "choices": [
+        "Sweat losses are high",
+        "Avoid all fluids",
+        "Drink only soda",
+        "Wait until after the round only"
+      ],
+      "answer": "Sweat losses are high",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "fluid",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Checking hydration once a day is part of...",
+      "choices": [
+        "Body accountability",
+        "Avoid all fluids",
+        "Drink only soda",
+        "Wait until after the round only"
+      ],
+      "answer": "Body accountability",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "fluid",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Starting the day with water helps...",
+      "choices": [
+        "Begin practice already fueled with fluid",
+        "Avoid all fluids",
+        "Drink only soda",
+        "Wait until after the round only"
+      ],
+      "answer": "Begin practice already fueled with fluid",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "fluid",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "An 80 oz daily target is a way to...",
+      "choices": [
+        "Track water intake",
+        "It does not matter",
+        "Only caddies hydrate",
+        "Skip water on cool days"
+      ],
+      "answer": "Track water intake",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Sipping through a session is better than...",
+      "choices": [
+        "One large drink at the end",
+        "It does not matter",
+        "Only caddies hydrate",
+        "Skip water on cool days"
+      ],
+      "answer": "One large drink at the end",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Dehydration can reduce...",
+      "choices": [
+        "Focus and endurance",
+        "It does not matter",
+        "Only caddies hydrate",
+        "Skip water on cool days"
+      ],
+      "answer": "Focus and endurance",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A bottle on the bag is a cue to...",
+      "choices": [
+        "Drink between shots or sets",
+        "It does not matter",
+        "Only caddies hydrate",
+        "Skip water on cool days"
+      ],
+      "answer": "Drink between shots or sets",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Morning hydration matters because...",
+      "choices": [
+        "Overnight fluid is lost",
+        "It does not matter",
+        "Only caddies hydrate",
+        "Skip water on cool days"
+      ],
+      "answer": "Overnight fluid is lost",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Logging ounces makes hydration...",
+      "choices": [
+        "Measurable",
+        "It does not matter",
+        "Only caddies hydrate",
+        "Skip water on cool days"
+      ],
+      "answer": "Measurable",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Pale yellow urine usually suggests...",
+      "choices": [
+        "Adequate hydration",
+        "It does not matter",
+        "Only caddies hydrate",
+        "Skip water on cool days"
+      ],
+      "answer": "Adequate hydration",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Alcohol the night before can...",
+      "choices": [
+        "Worsen hydration",
+        "It does not matter",
+        "Only caddies hydrate",
+        "Skip water on cool days"
+      ],
+      "answer": "Worsen hydration",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Practice in Phoenix heat requires...",
+      "choices": [
+        "More deliberate fluid intake",
+        "It does not matter",
+        "Only caddies hydrate",
+        "Skip water on cool days"
+      ],
+      "answer": "More deliberate fluid intake",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Hydration is part of winning golf because...",
+      "choices": [
+        "Focus and energy depend on it",
+        "It does not matter",
+        "Only caddies hydrate",
+        "Skip water on cool days"
+      ],
+      "answer": "Focus and energy depend on it",
+      "category": "Hydration",
+      "topics": [
+        "hydration",
+        "water",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A fixed lights-out time supports...",
+      "choices": [
+        "Consistent sleep",
+        "Stay up all night",
+        "Skip sleep before rounds",
+        "Use only energy drinks"
+      ],
+      "answer": "Consistent sleep",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Putting the phone away before bed helps...",
+      "choices": [
+        "Wind down",
+        "Stay up all night",
+        "Skip sleep before rounds",
+        "Use only energy drinks"
+      ],
+      "answer": "Wind down",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Most athletes benefit from...",
+      "choices": [
+        "Regular sleep and wake times",
+        "Stay up all night",
+        "Skip sleep before rounds",
+        "Use only energy drinks"
+      ],
+      "answer": "Regular sleep and wake times",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Poor sleep can reduce...",
+      "choices": [
+        "Focus and recovery",
+        "Stay up all night",
+        "Skip sleep before rounds",
+        "Use only energy drinks"
+      ],
+      "answer": "Focus and recovery",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A wind-down routine should be...",
+      "choices": [
+        "Calm and repeatable",
+        "Stay up all night",
+        "Skip sleep before rounds",
+        "Use only energy drinks"
+      ],
+      "answer": "Calm and repeatable",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Caffeine late in the day can...",
+      "choices": [
+        "Delay sleep",
+        "Stay up all night",
+        "Skip sleep before rounds",
+        "Use only energy drinks"
+      ],
+      "answer": "Delay sleep",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Writing tomorrow's first task can...",
+      "choices": [
+        "Clear the mind for sleep",
+        "Stay up all night",
+        "Skip sleep before rounds",
+        "Use only energy drinks"
+      ],
+      "answer": "Clear the mind for sleep",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Tournament travel makes sleep harder, so...",
+      "choices": [
+        "Protect a simple bedtime routine",
+        "Stay up all night",
+        "Skip sleep before rounds",
+        "Use only energy drinks"
+      ],
+      "answer": "Protect a simple bedtime routine",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Naps can help if they...",
+      "choices": [
+        "Do not ruin night sleep",
+        "Stay up all night",
+        "Skip sleep before rounds",
+        "Use only energy drinks"
+      ],
+      "answer": "Do not ruin night sleep",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Sleep is part of golf performance because...",
+      "choices": [
+        "Learning and recovery happen overnight",
+        "Stay up all night",
+        "Skip sleep before rounds",
+        "Use only energy drinks"
+      ],
+      "answer": "Learning and recovery happen overnight",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "recovery",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A dark, quiet room supports...",
+      "choices": [
+        "Better sleep",
+        "Ignore bedtime",
+        "Train instead of sleeping",
+        "Sleep only on weekends"
+      ],
+      "answer": "Better sleep",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "body",
+        "recovery"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Screens close to bedtime can...",
+      "choices": [
+        "Make it harder to fall asleep",
+        "Ignore bedtime",
+        "Train instead of sleeping",
+        "Sleep only on weekends"
+      ],
+      "answer": "Make it harder to fall asleep",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "body",
+        "recovery"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Consistent wake time helps...",
+      "choices": [
+        "The body clock",
+        "Ignore bedtime",
+        "Train instead of sleeping",
+        "Sleep only on weekends"
+      ],
+      "answer": "The body clock",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "body",
+        "recovery"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "After a late finish, the next priority is...",
+      "choices": [
+        "Protect the next night of sleep",
+        "Ignore bedtime",
+        "Train instead of sleeping",
+        "Sleep only on weekends"
+      ],
+      "answer": "Protect the next night of sleep",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "body",
+        "recovery"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Sleep debt over a tournament week can...",
+      "choices": [
+        "Hurt decision making",
+        "Ignore bedtime",
+        "Train instead of sleeping",
+        "Sleep only on weekends"
+      ],
+      "answer": "Hurt decision making",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "body",
+        "recovery"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A short pre-sleep stretch can...",
+      "choices": [
+        "Help the body settle",
+        "Ignore bedtime",
+        "Train instead of sleeping",
+        "Sleep only on weekends"
+      ],
+      "answer": "Help the body settle",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "body",
+        "recovery"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Checking scores in bed often...",
+      "choices": [
+        "Delays sleep",
+        "Ignore bedtime",
+        "Train instead of sleeping",
+        "Sleep only on weekends"
+      ],
+      "answer": "Delays sleep",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "body",
+        "recovery"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Recovery sleep after competition helps...",
+      "choices": [
+        "The next practice day",
+        "Ignore bedtime",
+        "Train instead of sleeping",
+        "Sleep only on weekends"
+      ],
+      "answer": "The next practice day",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "body",
+        "recovery"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A 30-minute phone curfew is a...",
+      "choices": [
+        "Sleep habit",
+        "Ignore bedtime",
+        "Train instead of sleeping",
+        "Sleep only on weekends"
+      ],
+      "answer": "Sleep habit",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "body",
+        "recovery"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Winning golf over a season requires...",
+      "choices": [
+        "Protecting sleep as training",
+        "Ignore bedtime",
+        "Train instead of sleeping",
+        "Sleep only on weekends"
+      ],
+      "answer": "Protecting sleep as training",
+      "category": "Sleep",
+      "topics": [
+        "sleep",
+        "body",
+        "recovery"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A short recovery block after practice helps...",
+      "choices": [
+        "The body settle and adapt",
+        "Train harder immediately",
+        "Skip food",
+        "Ignore pain"
+      ],
+      "answer": "The body settle and adapt",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "body",
+        "stretch"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Foam rolling is used to...",
+      "choices": [
+        "Reduce muscle tightness",
+        "Train harder immediately",
+        "Skip food",
+        "Ignore pain"
+      ],
+      "answer": "Reduce muscle tightness",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "body",
+        "stretch"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Logging how the body feels helps...",
+      "choices": [
+        "Adjust the next session",
+        "Train harder immediately",
+        "Skip food",
+        "Ignore pain"
+      ],
+      "answer": "Adjust the next session",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "body",
+        "stretch"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Easy walking after hard work can...",
+      "choices": [
+        "Aid recovery",
+        "Train harder immediately",
+        "Skip food",
+        "Ignore pain"
+      ],
+      "answer": "Aid recovery",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "body",
+        "stretch"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Ignoring soreness for many days can...",
+      "choices": [
+        "Lead to overload",
+        "Train harder immediately",
+        "Skip food",
+        "Ignore pain"
+      ],
+      "answer": "Lead to overload",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "body",
+        "stretch"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Recovery includes...",
+      "choices": [
+        "Sleep, food, fluid, and easy movement",
+        "Train harder immediately",
+        "Skip food",
+        "Ignore pain"
+      ],
+      "answer": "Sleep, food, fluid, and easy movement",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "body",
+        "stretch"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A rest day is useful when...",
+      "choices": [
+        "Fatigue is high",
+        "Train harder immediately",
+        "Skip food",
+        "Ignore pain"
+      ],
+      "answer": "Fatigue is high",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "body",
+        "stretch"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Breathing slowly after practice can...",
+      "choices": [
+        "Shift the body toward recovery",
+        "Train harder immediately",
+        "Skip food",
+        "Ignore pain"
+      ],
+      "answer": "Shift the body toward recovery",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "body",
+        "stretch"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Stretching after training is most useful when...",
+      "choices": [
+        "It is gentle and consistent",
+        "Train harder immediately",
+        "Skip food",
+        "Ignore pain"
+      ],
+      "answer": "It is gentle and consistent",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "body",
+        "stretch"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Recovery is part of LPGA preparation because...",
+      "choices": [
+        "The next session depends on it",
+        "Train harder immediately",
+        "Skip food",
+        "Ignore pain"
+      ],
+      "answer": "The next session depends on it",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "body",
+        "stretch"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Mobility work before golf helps...",
+      "choices": [
+        "Prepare hips and spine to rotate",
+        "Skip warmups",
+        "Only stretch once a year",
+        "Ignore mobility"
+      ],
+      "answer": "Prepare hips and spine to rotate",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "mobility",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A 12-minute mobility circuit is...",
+      "choices": [
+        "A short pre-practice routine",
+        "Skip warmups",
+        "Only stretch once a year",
+        "Ignore mobility"
+      ],
+      "answer": "A short pre-practice routine",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "mobility",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Thoracic rotation matters in golf because...",
+      "choices": [
+        "The swing needs upper-back turn",
+        "Skip warmups",
+        "Only stretch once a year",
+        "Ignore mobility"
+      ],
+      "answer": "The swing needs upper-back turn",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "mobility",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Hip mobility supports...",
+      "choices": [
+        "A stable, rotating swing",
+        "Skip warmups",
+        "Only stretch once a year",
+        "Ignore mobility"
+      ],
+      "answer": "A stable, rotating swing",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "mobility",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "End-range stretches should be...",
+      "choices": [
+        "Controlled, not bounced",
+        "Skip warmups",
+        "Only stretch once a year",
+        "Ignore mobility"
+      ],
+      "answer": "Controlled, not bounced",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "mobility",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Warming up before full swings reduces...",
+      "choices": [
+        "Cold, forced motion",
+        "Skip warmups",
+        "Only stretch once a year",
+        "Ignore mobility"
+      ],
+      "answer": "Cold, forced motion",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "mobility",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Recovery walks can be...",
+      "choices": [
+        "Easy and conversational",
+        "Skip warmups",
+        "Only stretch once a year",
+        "Ignore mobility"
+      ],
+      "answer": "Easy and conversational",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "mobility",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Soreness that changes the swing is a cue to...",
+      "choices": [
+        "Adjust the session",
+        "Skip warmups",
+        "Only stretch once a year",
+        "Ignore mobility"
+      ],
+      "answer": "Adjust the session",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "mobility",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Consistency in recovery habits beats...",
+      "choices": [
+        "Occasional extreme sessions",
+        "Skip warmups",
+        "Only stretch once a year",
+        "Ignore mobility"
+      ],
+      "answer": "Occasional extreme sessions",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "mobility",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Body maintenance supports...",
+      "choices": [
+        "Repeatable ball striking",
+        "Skip warmups",
+        "Only stretch once a year",
+        "Ignore mobility"
+      ],
+      "answer": "Repeatable ball striking",
+      "category": "Recovery",
+      "topics": [
+        "recovery",
+        "mobility",
+        "body"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A pre-shot routine helps because it...",
+      "choices": [
+        "Makes the start of the swing repeatable",
+        "Rush every shot",
+        "Change the routine after every miss",
+        "Ignore the target"
+      ],
+      "answer": "Makes the start of the swing repeatable",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "confidence",
+        "mental",
+        "psychology"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "After a miss, a useful reset is...",
+      "choices": [
+        "One breath, then the next shot",
+        "Rush every shot",
+        "Change the routine after every miss",
+        "Ignore the target"
+      ],
+      "answer": "One breath, then the next shot",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "confidence",
+        "mental",
+        "psychology"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Focusing only on the next shot supports...",
+      "choices": [
+        "Present-moment attention",
+        "Rush every shot",
+        "Change the routine after every miss",
+        "Ignore the target"
+      ],
+      "answer": "Present-moment attention",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "confidence",
+        "mental",
+        "psychology"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Confidence grows most from...",
+      "choices": [
+        "Committed practice and evidence",
+        "Rush every shot",
+        "Change the routine after every miss",
+        "Ignore the target"
+      ],
+      "answer": "Committed practice and evidence",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "confidence",
+        "mental",
+        "psychology"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Accepting a miss means...",
+      "choices": [
+        "Not rewriting the plan mid-round",
+        "Rush every shot",
+        "Change the routine after every miss",
+        "Ignore the target"
+      ],
+      "answer": "Not rewriting the plan mid-round",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "confidence",
+        "mental",
+        "psychology"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A process goal is about...",
+      "choices": [
+        "The actions you control",
+        "Rush every shot",
+        "Change the routine after every miss",
+        "Ignore the target"
+      ],
+      "answer": "The actions you control",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "confidence",
+        "mental",
+        "psychology"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Pressure sets in practice prepare...",
+      "choices": [
+        "Tournament decisions",
+        "Rush every shot",
+        "Change the routine after every miss",
+        "Ignore the target"
+      ],
+      "answer": "Tournament decisions",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "confidence",
+        "mental",
+        "psychology"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Self-talk is most useful when it is...",
+      "choices": [
+        "Specific and honest",
+        "Rush every shot",
+        "Change the routine after every miss",
+        "Ignore the target"
+      ],
+      "answer": "Specific and honest",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "confidence",
+        "mental",
+        "psychology"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Gratitude practice can...",
+      "choices": [
+        "Steady attention before work",
+        "Rush every shot",
+        "Change the routine after every miss",
+        "Ignore the target"
+      ],
+      "answer": "Steady attention before work",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "confidence",
+        "mental",
+        "psychology"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Mental toughness in golf is often...",
+      "choices": [
+        "Staying with the plan after a miss",
+        "Rush every shot",
+        "Change the routine after every miss",
+        "Ignore the target"
+      ],
+      "answer": "Staying with the plan after a miss",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "confidence",
+        "mental",
+        "psychology"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Decision training is useful in golf because...",
+      "choices": [
+        "Every shot is a choice",
+        "Hope alone",
+        "Skip practice",
+        "Blame the weather only"
+      ],
+      "answer": "Every shot is a choice",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "resilience",
+        "accountability",
+        "winning"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A journal after practice helps...",
+      "choices": [
+        "Capture what to keep and change",
+        "Hope alone",
+        "Skip practice",
+        "Blame the weather only"
+      ],
+      "answer": "Capture what to keep and change",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "resilience",
+        "accountability",
+        "winning"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Courage on course can mean...",
+      "choices": [
+        "Hitting the committed shot",
+        "Hope alone",
+        "Skip practice",
+        "Blame the weather only"
+      ],
+      "answer": "Hitting the committed shot",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "resilience",
+        "accountability",
+        "winning"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Resilience shows up as...",
+      "choices": [
+        "The next rep after a miss",
+        "Hope alone",
+        "Skip practice",
+        "Blame the weather only"
+      ],
+      "answer": "The next rep after a miss",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "resilience",
+        "accountability",
+        "winning"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Humility after a good shot means...",
+      "choices": [
+        "Still asking what needs work",
+        "Hope alone",
+        "Skip practice",
+        "Blame the weather only"
+      ],
+      "answer": "Still asking what needs work",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "resilience",
+        "accountability",
+        "winning"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Accountability is...",
+      "choices": [
+        "Doing the planned work and owning it",
+        "Hope alone",
+        "Skip practice",
+        "Blame the weather only"
+      ],
+      "answer": "Doing the planned work and owning it",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "resilience",
+        "accountability",
+        "winning"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Adaptability is...",
+      "choices": [
+        "Adjusting the plan when conditions change",
+        "Hope alone",
+        "Skip practice",
+        "Blame the weather only"
+      ],
+      "answer": "Adjusting the plan when conditions change",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "resilience",
+        "accountability",
+        "winning"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Closing well requires...",
+      "choices": [
+        "The same routine on the last holes",
+        "Hope alone",
+        "Skip practice",
+        "Blame the weather only"
+      ],
+      "answer": "The same routine on the last holes",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "resilience",
+        "accountability",
+        "winning"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Present-moment focus means...",
+      "choices": [
+        "Attention on this shot only",
+        "Hope alone",
+        "Skip practice",
+        "Blame the weather only"
+      ],
+      "answer": "Attention on this shot only",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "resilience",
+        "accountability",
+        "winning"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Winning multiple events requires...",
+      "choices": [
+        "Repeatable process, not one lucky round",
+        "Hope alone",
+        "Skip practice",
+        "Blame the weather only"
+      ],
+      "answer": "Repeatable process, not one lucky round",
+      "category": "Sports psychology",
+      "topics": [
+        "focus",
+        "resilience",
+        "accountability",
+        "winning"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A ball played from outside the teeing area in stroke play is...",
+      "choices": [
+        "A rules issue that must be corrected",
+        "A random swing",
+        "A spectator ruling",
+        "No score kept"
+      ],
+      "answer": "A rules issue that must be corrected",
+      "category": "Golf knowledge",
+      "topics": [
+        "golf",
+        "rules",
+        "putting",
+        "routine"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "If unsure about a Rule, a player should...",
+      "choices": [
+        "Protect the field and follow the Rules",
+        "A random swing",
+        "A spectator ruling",
+        "No score kept"
+      ],
+      "answer": "Protect the field and follow the Rules",
+      "category": "Golf knowledge",
+      "topics": [
+        "golf",
+        "rules",
+        "putting",
+        "routine"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "The fairway is...",
+      "choices": [
+        "The closely mown area between tee and green",
+        "A random swing",
+        "A spectator ruling",
+        "No score kept"
+      ],
+      "answer": "The closely mown area between tee and green",
+      "category": "Golf knowledge",
+      "topics": [
+        "golf",
+        "rules",
+        "putting",
+        "routine"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "The rough is...",
+      "choices": [
+        "Longer grass off the fairway",
+        "A random swing",
+        "A spectator ruling",
+        "No score kept"
+      ],
+      "answer": "Longer grass off the fairway",
+      "category": "Golf knowledge",
+      "topics": [
+        "golf",
+        "rules",
+        "putting",
+        "routine"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A green in regulation means...",
+      "choices": [
+        "Reaching the green in the expected strokes",
+        "A random swing",
+        "A spectator ruling",
+        "No score kept"
+      ],
+      "answer": "Reaching the green in the expected strokes",
+      "category": "Golf knowledge",
+      "topics": [
+        "golf",
+        "rules",
+        "putting",
+        "routine"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A three-putt is...",
+      "choices": [
+        "Three putts on one green",
+        "A random swing",
+        "A spectator ruling",
+        "No score kept"
+      ],
+      "answer": "Three putts on one green",
+      "category": "Golf knowledge",
+      "topics": [
+        "golf",
+        "rules",
+        "putting",
+        "routine"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "An up-and-down is...",
+      "choices": [
+        "Holing out in two shots from off the green",
+        "A random swing",
+        "A spectator ruling",
+        "No score kept"
+      ],
+      "answer": "Holing out in two shots from off the green",
+      "category": "Golf knowledge",
+      "topics": [
+        "golf",
+        "rules",
+        "putting",
+        "routine"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A tap-in is...",
+      "choices": [
+        "A very short remaining putt",
+        "A random swing",
+        "A spectator ruling",
+        "No score kept"
+      ],
+      "answer": "A very short remaining putt",
+      "category": "Golf knowledge",
+      "topics": [
+        "golf",
+        "rules",
+        "putting",
+        "routine"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "Lag putting is used to...",
+      "choices": [
+        "Leave a short next putt from long range",
+        "A random swing",
+        "A spectator ruling",
+        "No score kept"
+      ],
+      "answer": "Leave a short next putt from long range",
+      "category": "Golf knowledge",
+      "topics": [
+        "golf",
+        "rules",
+        "putting",
+        "routine"
+      ],
+      "source": "Keep"
+    },
+    {
+      "question": "A pre-shot routine should be...",
+      "choices": [
+        "The same length and order each time",
+        "A random swing",
+        "A spectator ruling",
+        "No score kept"
+      ],
+      "answer": "The same length and order each time",
+      "category": "Golf knowledge",
+      "topics": [
+        "golf",
+        "rules",
+        "putting",
+        "routine"
+      ],
+      "source": "Keep"
+    }
+  ]
+}

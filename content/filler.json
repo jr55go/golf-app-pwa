@@ -1,0 +1,3183 @@
+{
+  "items": [
+    {
+      "id": "f001",
+      "kind": "trivia",
+      "title": "Under the Rules, how long is the search window before a ball is lost?",
+      "body": "Rule 18.2: a ball is lost if not found within three minutes of starting the search.",
+      "explain": "Rule 18.2: a ball is lost if not found within three minutes of starting the search.",
+      "choices": [
+        "3 minutes",
+        "5 minutes",
+        "1 minute",
+        "Until the group behind arrives"
+      ],
+      "answer": "3 minutes",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f002",
+      "kind": "trivia",
+      "title": "A ball played from the teeing area comes to rest on the wrong green. What is required?",
+      "body": "Rule 13.1f: interference by a wrong green requires free relief; the ball must not be played as it lies.",
+      "explain": "Rule 13.1f: interference by a wrong green requires free relief; the ball must not be played as it lies.",
+      "choices": [
+        "Play it as it lies",
+        "Free relief from the wrong green",
+        "One-stroke penalty and replay",
+        "Drop within one club of the fringe"
+      ],
+      "answer": "Free relief from the wrong green",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f003",
+      "kind": "trivia",
+      "title": "You start a stroke-play round with 15 clubs. What is the maximum penalty?",
+      "body": "Rule 4.1b: the penalty is two strokes for each hole where the breach occurred, capped at four strokes in the round.",
+      "explain": "Rule 4.1b: the penalty is two strokes for each hole where the breach occurred, capped at four strokes in the round.",
+      "choices": [
+        "One stroke",
+        "Two strokes",
+        "Four strokes",
+        "Disqualification only if discovered after the round"
+      ],
+      "answer": "Four strokes",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f004",
+      "kind": "trivia",
+      "title": "A ball at rest on the putting green is moved by wind after you have addressed it. You have not lifted it. What do you do?",
+      "body": "Rule 13.1d: if wind moves a ball on the putting green and the ball was not already lifted and replaced, it is played from the new spot. Address alone does not require replacement.",
+      "explain": "Rule 13.1d: if wind moves a ball on the putting green and the ball was not already lifted and replaced, it is played from the new spot. Address alone does not require replacement.",
+      "choices": [
+        "Play it from the new spot",
+        "Replace it on the original spot",
+        "Add a penalty stroke",
+        "Drop in the relief area"
+      ],
+      "answer": "Play it from the new spot",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f005",
+      "kind": "trivia",
+      "title": "At which LPGA event did Annika Sorenstam shoot 59 in 2001?",
+      "body": "The 59 came in the second round of the 2001 Standard Register Ping at Moon Valley. It was the first 59 on the LPGA Tour. That event was not a major.",
+      "explain": "The 59 came in the second round of the 2001 Standard Register Ping at Moon Valley. It was the first 59 on the LPGA Tour. That event was not a major.",
+      "choices": [
+        "U.S. Women's Open",
+        "Standard Register Ping",
+        "Kraft Nabisco",
+        "Women's British Open"
+      ],
+      "answer": "Standard Register Ping",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f006",
+      "kind": "trivia",
+      "title": "How many majors did Mickey Wright win?",
+      "body": "Wright won 13 majors, a mark that stood as the LPGA standard for decades.",
+      "explain": "Wright won 13 majors, a mark that stood as the LPGA standard for decades.",
+      "choices": [
+        "7",
+        "10",
+        "13",
+        "15"
+      ],
+      "answer": "13",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f007",
+      "kind": "trivia",
+      "title": "How many LPGA Tour wins did Kathy Whitworth finish with?",
+      "body": "Whitworth finished with 88 LPGA wins. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Whitworth finished with 88 LPGA wins. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "72",
+        "82",
+        "88",
+        "96"
+      ],
+      "answer": "88",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f008",
+      "kind": "trivia",
+      "title": "Nancy Lopez's 1978 season included how many wins?",
+      "body": "Lopez won nine times in 1978, including five straight starts. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Lopez won nine times in 1978, including five straight starts. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "3",
+        "5",
+        "7",
+        "9"
+      ],
+      "answer": "9",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f009",
+      "kind": "trivia",
+      "title": "Which pair completes the five LPGA majors with the Chevron, the KPMG Women's PGA, and the U.S. Women's Open?",
+      "body": "The LPGA recognizes five majors: Chevron, KPMG Women's PGA, U.S. Women's Open, Women's British Open, and Evian. The KPMG event is the Women's PGA, so those are not two separate majors.",
+      "explain": "The LPGA recognizes five majors: Chevron, KPMG Women's PGA, U.S. Women's Open, Women's British Open, and Evian. The KPMG event is the Women's PGA, so those are not two separate majors.",
+      "choices": [
+        "Women's British Open and Evian",
+        "Solheim Cup and Evian",
+        "Women's British Open only",
+        "ANA Inspiration only"
+      ],
+      "answer": "Women's British Open and Evian",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f010",
+      "kind": "trivia",
+      "title": "What does strokes gained: putting isolate putting from?",
+      "body": "Strokes gained compares the result of a shot or putt with the field baseline from that distance and lie.",
+      "explain": "Strokes gained compares the result of a shot or putt with the field baseline from that distance and lie.",
+      "choices": [
+        "Driving distance only",
+        "The rest of the game, relative to the field",
+        "Greens in regulation only",
+        "Sand saves only"
+      ],
+      "answer": "The rest of the game, relative to the field",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f011",
+      "kind": "trivia",
+      "title": "Why does the strokes-gained approach leader usually win?",
+      "body": "Approach play gains strokes by leaving shorter putts and avoiding short-sided misses.",
+      "explain": "Approach play gains strokes by leaving shorter putts and avoiding short-sided misses.",
+      "choices": [
+        "Longer drives alone",
+        "Proximity and fewer big misses into greens",
+        "More sand saves only",
+        "Fewer putts from 3 feet"
+      ],
+      "answer": "Proximity and fewer big misses into greens",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f012",
+      "kind": "trivia",
+      "title": "What does scrambling percentage measure?",
+      "body": "Scrambling is the share of missed greens converted into par or better.",
+      "explain": "Scrambling is the share of missed greens converted into par or better.",
+      "choices": [
+        "Fairways hit",
+        "Up-and-downs after missing a green",
+        "Putts per GIR",
+        "Driving accuracy"
+      ],
+      "answer": "Up-and-downs after missing a green",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f013",
+      "kind": "trivia",
+      "title": "On a firm downwind par 4, what is often the scoring miss off the tee?",
+      "body": "Downwind, the approach can release through a firm green. Leaving a fuller shot with control is often safer than a flyer.",
+      "explain": "Downwind, the approach can release through a firm green. Leaving a fuller shot with control is often safer than a flyer.",
+      "choices": [
+        "A short iron into a firm green with no spin",
+        "A fairway wood that stays short of trouble",
+        "A layup to a full wedge",
+        "A punch under the wind"
+      ],
+      "answer": "A short iron into a firm green with no spin",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f014",
+      "kind": "trivia",
+      "title": "How is smash factor calculated on a launch monitor?",
+      "body": "Smash factor measures energy transfer. A center strike produces a higher smash factor than a toe or heel strike.",
+      "explain": "Smash factor measures energy transfer. A center strike produces a higher smash factor than a toe or heel strike.",
+      "choices": [
+        "Club speed divided by ball speed",
+        "Ball speed divided by clubhead speed",
+        "Launch angle times spin",
+        "Carry divided by club loft"
+      ],
+      "answer": "Ball speed divided by clubhead speed",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f015",
+      "kind": "trivia",
+      "title": "What does a flyer lie from light rough usually produce?",
+      "body": "Grass between face and ball reduces friction, so spin drops and the ball flies hotter.",
+      "explain": "Grass between face and ball reduces friction, so spin drops and the ball flies hotter.",
+      "choices": [
+        "More spin and a shorter carry",
+        "Less spin and a hotter, longer flight",
+        "No change in launch",
+        "A lower launch and more rollout only"
+      ],
+      "answer": "Less spin and a hotter, longer flight",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f016",
+      "kind": "trivia",
+      "title": "Into a two-club wind, what is usually the higher-percentage play?",
+      "body": "Extra club and a committed stock swing hold launch and spin better than an overswing.",
+      "explain": "Extra club and a committed stock swing hold launch and spin better than an overswing.",
+      "choices": [
+        "The same club, swung harder",
+        "More club, stock swing",
+        "A low punch with a driver",
+        "Aim farther offline"
+      ],
+      "answer": "More club, stock swing",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f017",
+      "kind": "trivia",
+      "title": "On a tucked pin, what does the fat side of the green mean?",
+      "body": "Aiming at the fat side accepts a longer putt to avoid the short-sided miss.",
+      "explain": "Aiming at the fat side accepts a longer putt to avoid the short-sided miss.",
+      "choices": [
+        "The side closest to the pin",
+        "The larger area that leaves the easier next shot",
+        "The high side only",
+        "The side away from the fairway"
+      ],
+      "answer": "The larger area that leaves the easier next shot",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f018",
+      "kind": "trivia",
+      "title": "When do preferred lies apply?",
+      "body": "Preferred lies are a local rule. Without a posted notice, the ball is played as it lies.",
+      "explain": "Preferred lies are a local rule. Without a posted notice, the ball is played as it lies.",
+      "choices": [
+        "The fairway is wet",
+        "The Committee has posted that local rule",
+        "The player requests them",
+        "The round is match play"
+      ],
+      "answer": "The Committee has posted that local rule",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f019",
+      "kind": "trivia",
+      "title": "What relief do red penalty-area stakes allow?",
+      "body": "A red penalty area adds lateral relief. Yellow stakes do not. Use it when you plan the next shot, not as a slogan.",
+      "explain": "A red penalty area adds lateral relief. Yellow stakes do not. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "Only stroke-and-distance",
+        "Lateral relief and back-on-the-line options",
+        "A free drop anywhere in the fairway",
+        "No relief"
+      ],
+      "answer": "Lateral relief and back-on-the-line options",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f020",
+      "kind": "trivia",
+      "title": "If you accidentally move your ball on the putting green, what do you do?",
+      "body": "Rule 13.1d: a ball moved on the putting green is replaced. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Rule 13.1d: a ball moved on the putting green is replaced. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "Play it from the new spot",
+        "Replace it, with no penalty",
+        "Add one stroke",
+        "Drop within one club"
+      ],
+      "answer": "Replace it, with no penalty",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f021",
+      "kind": "rules",
+      "title": "Your ball is embedded in its own pitch-mark in the general area. When is free relief available?",
+      "body": "Rule 16.3 gives free relief for an embedded ball in the general area when the ball is in its own pitch-mark and the exceptions do not apply.",
+      "explain": "Rule 16.3 gives free relief for an embedded ball in the general area when the ball is in its own pitch-mark and the exceptions do not apply.",
+      "choices": [
+        "The ball is anywhere in the rough",
+        "The ball is embedded and the Rules conditions for embedded-ball relief are met",
+        "You cannot see the ball",
+        "The lie is muddy"
+      ],
+      "answer": "The ball is embedded and the Rules conditions for embedded-ball relief are met",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f022",
+      "kind": "rules",
+      "title": "A cart path interferes with your stance. Where is the nearest point of complete relief?",
+      "body": "Rule 16.1: free relief from an abnormal course condition uses the nearest point of complete relief, and the ball is dropped in the relief area.",
+      "explain": "Rule 16.1: free relief from an abnormal course condition uses the nearest point of complete relief, and the ball is dropped in the relief area.",
+      "choices": [
+        "The nearest spot where the path no longer interferes, not nearer the hole",
+        "Any spot one club from the path",
+        "The fairway center",
+        "The previous spot"
+      ],
+      "answer": "The nearest spot where the path no longer interferes, not nearer the hole",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f023",
+      "kind": "rules",
+      "title": "You play a wrong ball in stroke play. What must you do?",
+      "body": "Rule 6.3c: stroke play requires correcting a wrong ball before the next stroke from the next tee, or the player is disqualified.",
+      "explain": "Rule 6.3c: stroke play requires correcting a wrong ball before the next stroke from the next tee, or the player is disqualified.",
+      "choices": [
+        "Continue with that ball",
+        "Correct the mistake by playing the original ball, and take the penalty",
+        "Take a free drop",
+        "Hole out and add one stroke only"
+      ],
+      "answer": "Correct the mistake by playing the original ball, and take the penalty",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f024",
+      "kind": "rules",
+      "title": "When must a provisional ball be abandoned?",
+      "body": "Rule 18.3: if the original ball is found in bounds before it is lost, the provisional must be abandoned.",
+      "explain": "Rule 18.3: if the original ball is found in bounds before it is lost, the provisional must be abandoned.",
+      "choices": [
+        "It travels farther than the original",
+        "The original ball is found in bounds within the search time",
+        "The group behind arrives",
+        "It lands in a bunker"
+      ],
+      "answer": "The original ball is found in bounds within the search time",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f025",
+      "kind": "rules",
+      "title": "May you lightly ground the club in a bunker before the stroke?",
+      "body": "Rule 12.2b restricts touching sand in a bunker with the club or hand before the stroke.",
+      "explain": "Rule 12.2b restricts touching sand in a bunker with the club or hand before the stroke.",
+      "choices": [
+        "Always allowed",
+        "Not allowed when the ball is in the bunker, with limited exceptions",
+        "Allowed on a practice swing only",
+        "Allowed if the ball is plugged"
+      ],
+      "answer": "Not allowed when the ball is in the bunker, with limited exceptions",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f026",
+      "kind": "rules",
+      "title": "The flagstick is left in and your putt hits it. What is the ruling in current stroke play?",
+      "body": "Rule 13.2a: there is no penalty if a ball played from the putting green hits the unattended flagstick.",
+      "explain": "Rule 13.2a: there is no penalty if a ball played from the putting green hits the unattended flagstick.",
+      "choices": [
+        "Two-stroke penalty",
+        "No penalty",
+        "One-stroke penalty",
+        "Replay the putt"
+      ],
+      "answer": "No penalty",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f027",
+      "kind": "rules",
+      "title": "You mark, lift, and replace your ball on the green, then wind moves it before you stroke. What do you do?",
+      "body": "A replaced ball that is at rest and then moves is generally replaced again.",
+      "explain": "A replaced ball that is at rest and then moves is generally replaced again.",
+      "choices": [
+        "Play it from the new spot in every case",
+        "Replace it if it was at rest and then moved",
+        "Add a penalty",
+        "Drop it"
+      ],
+      "answer": "Replace it if it was at rest and then moved",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f028",
+      "kind": "rules",
+      "title": "An animal hole interferes with your swing in the fairway. What relief do you get?",
+      "body": "Rule 16.1 treats a hole made by a burrowing animal as an abnormal course condition.",
+      "explain": "Rule 16.1 treats a hole made by a burrowing animal as an abnormal course condition.",
+      "choices": [
+        "Penalty relief only",
+        "Free relief under abnormal course conditions",
+        "No relief",
+        "Stroke and distance"
+      ],
+      "answer": "Free relief under abnormal course conditions",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f029",
+      "kind": "rules",
+      "title": "You drop correctly, but the ball rolls more than one relief-area length. What is the usual procedure?",
+      "body": "Rule 14.3: if the second drop also fails to stay in the relief area, the ball is placed.",
+      "explain": "Rule 14.3: if the second drop also fails to stay in the relief area, the ball is placed.",
+      "choices": [
+        "Play it",
+        "Drop again, and if it fails again place it",
+        "Add a penalty and drop again",
+        "Tee it"
+      ],
+      "answer": "Drop again, and if it fails again place it",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f030",
+      "kind": "rules",
+      "title": "In stroke play, what does starting a hole from outside the teeing area require?",
+      "body": "Rule 6.1b: a stroke from outside the teeing area must be corrected, and the strokes already made count with penalty strokes.",
+      "explain": "Rule 6.1b: a stroke from outside the teeing area must be corrected, and the strokes already made count with penalty strokes.",
+      "choices": [
+        "No correction",
+        "Correcting the mistake, with a penalty",
+        "A free re-tee",
+        "Disqualification immediately"
+      ],
+      "answer": "Correcting the mistake, with a penalty",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f031",
+      "kind": "rules",
+      "title": "How long may a ball overhanging the hole be given to fall in?",
+      "body": "Rule 13.3 allows a reasonable time, generally up to 10 seconds, to see whether the ball falls in.",
+      "explain": "Rule 13.3 allows a reasonable time, generally up to 10 seconds, to see whether the ball falls in.",
+      "choices": [
+        "No waiting time",
+        "A short time to see if it falls in",
+        "One minute",
+        "Until the next player putts"
+      ],
+      "answer": "A short time to see if it falls in",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f032",
+      "kind": "rules",
+      "title": "May loose impediments be moved in a bunker?",
+      "body": "Rule 15.1 allows loose impediments to be moved, including in a bunker, without improving the lie beyond that.",
+      "explain": "Rule 15.1 allows loose impediments to be moved, including in a bunker, without improving the lie beyond that.",
+      "choices": [
+        "May not be touched",
+        "May be moved",
+        "May be moved only with a club",
+        "Cost one stroke to remove"
+      ],
+      "answer": "May be moved",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f033",
+      "kind": "rules",
+      "title": "Your approach is in the air and accidentally hits your golf bag. What is the ruling?",
+      "body": "Rule 11.1a: if a ball in motion accidentally hits the player or the player's equipment, there is no penalty. The ball is played as it lies.",
+      "explain": "Rule 11.1a: if a ball in motion accidentally hits the player or the player's equipment, there is no penalty. The ball is played as it lies.",
+      "choices": [
+        "No penalty; play the ball as it lies",
+        "One-stroke penalty",
+        "Two-stroke penalty",
+        "Replay from the previous spot"
+      ],
+      "answer": "No penalty; play the ball as it lies",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f034",
+      "kind": "rules",
+      "title": "Which relief options does an unplayable ball include?",
+      "body": "Rule 19 gives those three penalty-relief options for an unplayable ball.",
+      "explain": "Rule 19 gives those three penalty-relief options for an unplayable ball.",
+      "choices": [
+        "A free drop at the nearest fairway",
+        "Stroke and distance, back-on-the-line, and lateral relief",
+        "A drop anywhere within two clubs",
+        "Playing from the previous green"
+      ],
+      "answer": "Stroke and distance, back-on-the-line, and lateral relief",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f035",
+      "kind": "rules",
+      "title": "In match play, how is a conceded putt treated?",
+      "body": "Rule 3.2: a concession in match play settles the stroke or hole. Know the procedure before you are standing over the ball.",
+      "explain": "Rule 3.2: a concession in match play settles the stroke or hole. Know the procedure before you are standing over the ball.",
+      "choices": [
+        "Must still be holed",
+        "Is treated as holed",
+        "Counts as a penalty",
+        "Can be declined after the next hole"
+      ],
+      "answer": "Is treated as holed",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f036",
+      "kind": "rules",
+      "title": "May a ball in a penalty area be played as it lies?",
+      "body": "Rule 17.1: the player may play a ball in a penalty area as it lies. Know the procedure before you are standing over the ball.",
+      "explain": "Rule 17.1: the player may play a ball in a penalty area as it lies. Know the procedure before you are standing over the ball.",
+      "choices": [
+        "Never",
+        "Yes, with no penalty",
+        "Only with a one-stroke penalty",
+        "Only if the ball is visible"
+      ],
+      "answer": "Yes, with no penalty",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f037",
+      "kind": "rules",
+      "title": "What does identifying your ball require before you lift it?",
+      "body": "Rule 7.3: the player may lift to identify a ball after announcing that intent.",
+      "explain": "Rule 7.3: the player may lift to identify a ball after announcing that intent.",
+      "choices": [
+        "No announcement",
+        "Announcing the intent before lifting, then replacing it",
+        "A penalty stroke",
+        "The opponent's permission in stroke play"
+      ],
+      "answer": "Announcing the intent before lifting, then replacing it",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f038",
+      "kind": "rules",
+      "title": "The limit is 14 clubs. What happens if a club is added during the round?",
+      "body": "Rule 4.1b: a player must not start with more than 14 clubs or add a club beyond that limit, with a narrow replacement rule for a damaged club.",
+      "explain": "Rule 4.1b: a player must not start with more than 14 clubs or add a club beyond that limit, with a narrow replacement rule for a damaged club.",
+      "choices": [
+        "Is allowed if a club broke",
+        "Is not allowed; the 14-club limit still applies",
+        "Is allowed after nine holes",
+        "Is allowed in match play only"
+      ],
+      "answer": "Is not allowed; the 14-club limit still applies",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f039",
+      "kind": "rules",
+      "title": "What do white stakes or a white line mark?",
+      "body": "White stakes or lines mark the boundary. A ball out of bounds is played under stroke and distance.",
+      "explain": "White stakes or lines mark the boundary. A ball out of bounds is played under stroke and distance.",
+      "choices": [
+        "A penalty area",
+        "Out of bounds",
+        "Ground under repair",
+        "A drop zone"
+      ],
+      "answer": "Out of bounds",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f040",
+      "kind": "rules",
+      "title": "If you cannot identify the original ball and a provisional is in play, what happens?",
+      "body": "Rule 18.3c covers what happens when the original ball cannot be identified.",
+      "explain": "Rule 18.3c covers what happens when the original ball cannot be identified.",
+      "choices": [
+        "Play either ball",
+        "The provisional becomes the ball in play under the lost-ball process",
+        "Both are lost",
+        "Replay the hole"
+      ],
+      "answer": "The provisional becomes the ball in play under the lost-ball process",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f041",
+      "kind": "legend",
+      "title": "Who won the 1998 U.S. Women's Open in a playoff and accelerated the LPGA's international growth?",
+      "body": "Pak's 1998 season, including the U.S. Women's Open playoff, opened a new era of LPGA winners.",
+      "explain": "Pak's 1998 season, including the U.S. Women's Open playoff, opened a new era of LPGA winners.",
+      "choices": [
+        "Nancy Lopez",
+        "Se Ri Pak",
+        "Juli Inkster",
+        "Beth Daniel"
+      ],
+      "answer": "Se Ri Pak",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f042",
+      "kind": "legend",
+      "title": "Juli Inkster won majors across how many decades?",
+      "body": "Inkster won majors in the 1980s, 1990s, and 2000s. The LPGA record matters because repeat winning is the standard.",
+      "explain": "Inkster won majors in the 1980s, 1990s, and 2000s. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "One",
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "answer": "Three",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f043",
+      "kind": "legend",
+      "title": "In which year did Pat Bradley complete the career Grand Slam?",
+      "body": "Bradley completed the career Grand Slam in 1986. The LPGA record matters because repeat winning is the standard.",
+      "explain": "Bradley completed the career Grand Slam in 1986. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "1978",
+        "1986",
+        "1990",
+        "1998"
+      ],
+      "answer": "1986",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f044",
+      "kind": "legend",
+      "title": "Who contests the Solheim Cup?",
+      "body": "The Solheim Cup is the team match between players representing the LPGA side and Europe.",
+      "explain": "The Solheim Cup is the team match between players representing the LPGA side and Europe.",
+      "choices": [
+        "LPGA and LPGA of Japan",
+        "The United States and Europe, now LPGA and European players",
+        "Amateurs only",
+        "Past champions only"
+      ],
+      "answer": "The United States and Europe, now LPGA and European players",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f045",
+      "kind": "legend",
+      "title": "How many majors did Annika Sorenstam win?",
+      "body": "Sorenstam won 10 majors. The LPGA record matters because repeat winning is the standard.",
+      "explain": "Sorenstam won 10 majors. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "6",
+        "8",
+        "10",
+        "12"
+      ],
+      "answer": "10",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f046",
+      "kind": "legend",
+      "title": "What was Louise Suggs known for in LPGA history?",
+      "body": "Suggs was an early LPGA star whose competitive record lasted across the tour's first decades.",
+      "explain": "Suggs was an early LPGA star whose competitive record lasted across the tour's first decades.",
+      "choices": [
+        "Long driving only",
+        "Ball-striking and longevity in the LPGA's early decades",
+        "Putting exhibitions",
+        "Course design"
+      ],
+      "answer": "Ball-striking and longevity in the LPGA's early decades",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f047",
+      "kind": "legend",
+      "title": "Why is Babe Zaharias central to LPGA history?",
+      "body": "Zaharias helped found the LPGA and was already a champion in other sports.",
+      "explain": "Zaharias helped found the LPGA and was already a champion in other sports.",
+      "choices": [
+        "A later television analyst only",
+        "A founding LPGA figure and multi-sport champion",
+        "A rules official only",
+        "A caddie"
+      ],
+      "answer": "A founding LPGA figure and multi-sport champion",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f048",
+      "kind": "legend",
+      "title": "Where is the 2026 Chevron Championship played?",
+      "body": "The 2026 Chevron Championship moved to Memorial Park in Houston after earlier runs at Mission Hills and Carlton Woods. It remains the LPGA's first major of the year.",
+      "explain": "The 2026 Chevron Championship moved to Memorial Park in Houston after earlier runs at Mission Hills and Carlton Woods. It remains the LPGA's first major of the year.",
+      "choices": [
+        "Mission Hills in Rancho Mirage",
+        "Memorial Park Golf Course in Houston",
+        "Pinehurst",
+        "Oakmont"
+      ],
+      "answer": "Memorial Park Golf Course in Houston",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f049",
+      "kind": "legend",
+      "title": "What is Karrie Webb notable for in LPGA history?",
+      "body": "Webb's record includes majors and wins spread across more than one decade.",
+      "explain": "Webb's record includes majors and wins spread across more than one decade.",
+      "choices": [
+        "A single major only",
+        "Wins across multiple decades and a Hall of Fame career",
+        "Only team events",
+        "Only amateur golf"
+      ],
+      "answer": "Wins across multiple decades and a Hall of Fame career",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f050",
+      "kind": "legend",
+      "title": "What did Lorena Ochoa reach at her peak?",
+      "body": "Ochoa was world No. 1 and won two majors before retiring early. The LPGA record matters because repeat winning is the standard.",
+      "explain": "Ochoa was world No. 1 and won two majors before retiring early. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "World No. 10 only",
+        "World No. 1 and two majors",
+        "Only Solheim Cup play",
+        "Only Q-Series"
+      ],
+      "answer": "World No. 1 and two majors",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f051",
+      "kind": "legend",
+      "title": "In which year did Beth Daniel win the LPGA Championship?",
+      "body": "Daniel won the 1990 LPGA Championship. The LPGA record matters because repeat winning is the standard.",
+      "explain": "Daniel won the 1990 LPGA Championship. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "1980",
+        "1990",
+        "1998",
+        "2004"
+      ],
+      "answer": "1990",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f052",
+      "kind": "legend",
+      "title": "How many majors did Betsy King win?",
+      "body": "King won six majors and later captained. The LPGA record matters because repeat winning is the standard.",
+      "explain": "King won six majors and later captained. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "answer": "6",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f053",
+      "kind": "legend",
+      "title": "In which year did Carol Mann win the U.S. Women's Open?",
+      "body": "Mann won the 1965 U.S. Women's Open and later led the LPGA. The LPGA record matters because repeat winning is the standard.",
+      "explain": "Mann won the 1965 U.S. Women's Open and later led the LPGA. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "1965",
+        "1975",
+        "1985",
+        "1995"
+      ],
+      "answer": "1965",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f054",
+      "kind": "legend",
+      "title": "What does a 54-hole lead mean for Sunday?",
+      "body": "The 54-hole leader goes out in the last group, where closing skill matters.",
+      "explain": "The 54-hole leader goes out in the last group, where closing skill matters.",
+      "choices": [
+        "Has already won",
+        "Plays in the final group on Sunday",
+        "Must tee off first",
+        "Is exempt from the cut only"
+      ],
+      "answer": "Plays in the final group on Sunday",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f055",
+      "kind": "legend",
+      "title": "What is Q-Series for on the LPGA pathway?",
+      "body": "Q-Series is the qualifying path onto the LPGA. The LPGA record matters because repeat winning is the standard.",
+      "explain": "Q-Series is the qualifying path onto the LPGA. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "Decide the Player of the Year",
+        "Award LPGA membership status",
+        "Set the Solheim roster",
+        "Rank amateurs"
+      ],
+      "answer": "Award LPGA membership status",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f056",
+      "kind": "legend",
+      "title": "What was Patty Berg's role in LPGA history?",
+      "body": "Berg was central to organizing the LPGA in 1950. The LPGA record matters because repeat winning is the standard.",
+      "explain": "Berg was central to organizing the LPGA in 1950. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "Only a broadcaster",
+        "A founding player who helped organize the tour in 1950",
+        "A course superintendent",
+        "A later commissioner only"
+      ],
+      "answer": "A founding player who helped organize the tour in 1950",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f057",
+      "kind": "legend",
+      "title": "What does winning multiple LPGA events in one season show?",
+      "body": "Repeat wins require ball-striking, short game, and decisions to travel.",
+      "explain": "Repeat wins require ball-striking, short game, and decisions to travel.",
+      "choices": [
+        "One hot putting week",
+        "Scoring that holds up across venues",
+        "Driving distance alone",
+        "Sponsor exemptions"
+      ],
+      "answer": "Scoring that holds up across venues",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f058",
+      "kind": "legend",
+      "title": "In which year did the Women's British Open become an LPGA major?",
+      "body": "The Women's British Open joined the LPGA major rotation in 2001. The LPGA record matters because repeat winning is the standard.",
+      "explain": "The Women's British Open joined the LPGA major rotation in 2001. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "1984",
+        "2001",
+        "2013",
+        "2019"
+      ],
+      "answer": "2001",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f059",
+      "kind": "legend",
+      "title": "In which year did the Evian Championship become an LPGA major?",
+      "body": "Evian was elevated to major status in 2013. The LPGA record matters because repeat winning is the standard.",
+      "explain": "Evian was elevated to major status in 2013. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "1994",
+        "2001",
+        "2013",
+        "2020"
+      ],
+      "answer": "2013",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f060",
+      "kind": "legend",
+      "title": "When is a playoff used on the LPGA?",
+      "body": "Stroke-play events use a playoff to separate players tied after the last round.",
+      "explain": "Stroke-play events use a playoff to separate players tied after the last round.",
+      "choices": [
+        "Players tie after 36 holes",
+        "Players tie after the final round",
+        "A player misses the cut",
+        "Weather stops play"
+      ],
+      "answer": "Players tie after the final round",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f061",
+      "kind": "trivia",
+      "title": "Par 4, water right, pin tucked right. Where is the percentage target?",
+      "body": "The tucked pin and water make the aggressive line the costly miss. Fat side leaves the easier next shot.",
+      "explain": "The tucked pin and water make the aggressive line the costly miss. Fat side leaves the easier next shot.",
+      "choices": [
+        "The pin",
+        "The fat left-center of the green",
+        "The water carry",
+        "The right rough"
+      ],
+      "answer": "The fat left-center of the green",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f062",
+      "kind": "trivia",
+      "title": "Par 3, 155 yards, into the wind, bunker short. What is the percentage play?",
+      "body": "Into the wind, short is the miss. Extra club and control holds the green.",
+      "explain": "Into the wind, short is the miss. Extra club and control holds the green.",
+      "choices": [
+        "Hard 8-iron at the flag",
+        "One more club, stock swing",
+        "Driver off the tee",
+        "Punch a wedge"
+      ],
+      "answer": "One more club, stock swing",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f063",
+      "kind": "trivia",
+      "title": "Par 5, 230 yards to a back pin, green slopes back to front. Where do most scoring rounds come from?",
+      "body": "A known wedge yardage beats a forced long shot into a sloping green. Use it when you plan the next shot, not as a slogan.",
+      "explain": "A known wedge yardage beats a forced long shot into a sloping green. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "Going for the green",
+        "Laying up to a full wedge",
+        "A fairway bunker shot",
+        "A driver off the deck"
+      ],
+      "answer": "Laying up to a full wedge",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f064",
+      "kind": "trivia",
+      "title": "Tee shot with out of bounds left. Where do you aim?",
+      "body": "Take the penalty side out of play. A fairway miss right is cheaper than OB.",
+      "explain": "Take the penalty side out of play. A fairway miss right is cheaper than OB.",
+      "choices": [
+        "At the left edge",
+        "Center-right, away from the penalty",
+        "As hard as possible at the corner",
+        "At the OB stake"
+      ],
+      "answer": "Center-right, away from the penalty",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f065",
+      "kind": "trivia",
+      "title": "Why do greens in regulation matter for scoring?",
+      "body": "More greens means more chances inside 20 feet and fewer up-and-downs. Use it when you plan the next shot, not as a slogan.",
+      "explain": "More greens means more chances inside 20 feet and fewer up-and-downs. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "They replace putting",
+        "They create birdie putts and reduce scrambling demand",
+        "They measure driving only",
+        "They ignore proximity"
+      ],
+      "answer": "They create birdie putts and reduce scrambling demand",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f066",
+      "kind": "trivia",
+      "title": "Short-sided with a tight lie, what shot should you usually play?",
+      "body": "Short-sided with a tight lie, a lower-risk contact beats a flop. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Short-sided with a tight lie, a lower-risk contact beats a flop. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "A flop",
+        "A lower-percentage high shot",
+        "The simplest shot that gets the ball on the green",
+        "A driver"
+      ],
+      "answer": "The simplest shot that gets the ball on the green",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f067",
+      "kind": "trivia",
+      "title": "When is a 40-foot lag putt successful?",
+      "body": "Speed that leaves a short next putt saves more strokes than trying to hole every lag.",
+      "explain": "Speed that leaves a short next putt saves more strokes than trying to hole every lag.",
+      "choices": [
+        "Always a make",
+        "Inside tap-in range",
+        "Past the hole by 6 feet",
+        "Short by 8 feet"
+      ],
+      "answer": "Inside tap-in range",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f068",
+      "kind": "trivia",
+      "title": "On a fast downhill putt, what is the priority?",
+      "body": "Downhill and fast, a miss past the hole leaves a harder return. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Downhill and fast, a miss past the hole leaves a harder return. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "Firm pace",
+        "Die the ball near the front edge",
+        "Blast it past",
+        "Aim straight regardless of break"
+      ],
+      "answer": "Die the ball near the front edge",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f069",
+      "kind": "trivia",
+      "title": "What does playing the hole backward mean?",
+      "body": "Choose the approach yardage first, then the tee shot that leaves it. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Choose the approach yardage first, then the tee shot that leaves it. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "Hitting the previous shot again",
+        "Planning from the green back to the tee",
+        "Always laying up",
+        "Ignoring the pin"
+      ],
+      "answer": "Planning from the green back to the tee",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f070",
+      "kind": "trivia",
+      "title": "What does shot dispersion mean for target selection?",
+      "body": "Aim and club choice should fit the pattern you actually hit, not the best strike.",
+      "explain": "Aim and club choice should fit the pattern you actually hit, not the best strike.",
+      "choices": [
+        "The hoped-for shot shape",
+        "The real spread of your shots",
+        "The width of the fairway",
+        "The pin sheet"
+      ],
+      "answer": "The real spread of your shots",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f071",
+      "kind": "trivia",
+      "title": "What does a smart miss leave you?",
+      "body": "The correct miss keeps the next shot simple. Use it when you plan the next shot, not as a slogan.",
+      "explain": "The correct miss keeps the next shot simple. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "The shortest putt regardless of trouble",
+        "The easiest next shot",
+        "The ball in the hazard",
+        "A blocked angle"
+      ],
+      "answer": "The easiest next shot",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f072",
+      "kind": "trivia",
+      "title": "Into the grain on a chip, what does the ball usually do?",
+      "body": "Into the grain, strike it firmly enough to get the ball out. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Into the grain, strike it firmly enough to get the ball out. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "Releases more",
+        "Comes out slower",
+        "Flies farther",
+        "Spins more"
+      ],
+      "answer": "Comes out slower",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f073",
+      "kind": "trivia",
+      "title": "Why does a forced carry change the tee shot?",
+      "body": "If the carry is not inside your real dispersion, the safer club is the one that still clears it or lays up short of it.",
+      "explain": "If the carry is not inside your real dispersion, the safer club is the one that still clears it or lays up short of it.",
+      "choices": [
+        "Distance no longer matters",
+        "The miss short of the carry is the costly one",
+        "The fairway is always wider",
+        "Wind stops"
+      ],
+      "answer": "The miss short of the carry is the costly one",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f074",
+      "kind": "trivia",
+      "title": "What routine should the closing holes use?",
+      "body": "Changing tempo late is how closing holes get away. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Changing tempo late is how closing holes get away. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "A faster routine",
+        "The same routine as the first hole",
+        "A new swing thought",
+        "No practice swing ever"
+      ],
+      "answer": "The same routine as the first hole",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f075",
+      "kind": "trivia",
+      "title": "What does strokes gained: off the tee reward?",
+      "body": "A tee shot gains strokes when the next shot is easier than the field's, not merely longer.",
+      "explain": "A tee shot gains strokes when the next shot is easier than the field's, not merely longer.",
+      "choices": [
+        "Distance with no regard for the next shot",
+        "Position and distance that leave a playable next shot",
+        "Fairways only",
+        "Longest drive contests"
+      ],
+      "answer": "Position and distance that leave a playable next shot",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f076",
+      "kind": "physics",
+      "title": "Why do grooves help a wedge stop the ball?",
+      "body": "Sharp grooves increase friction, especially from the fairway. Worn grooves lose spin from rough.",
+      "explain": "Sharp grooves increase friction, especially from the fairway. Worn grooves lose spin from rough.",
+      "choices": [
+        "Add loft",
+        "Grab the ball and start spin",
+        "Reduce launch",
+        "Increase club speed"
+      ],
+      "answer": "Grab the ball and start spin",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f077",
+      "kind": "physics",
+      "title": "What does a toe strike on a driver often do for a right-handed player?",
+      "body": "Gear effect and lost speed make toe strikes both offline and shorter. It changes club selection, strike, or the next shot.",
+      "explain": "Gear effect and lost speed make toe strikes both offline and shorter. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Starts right and stays right",
+        "Starts left and curves, with less speed",
+        "Adds smash factor",
+        "Lowers spin to zero"
+      ],
+      "answer": "Starts left and curves, with less speed",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f078",
+      "kind": "physics",
+      "title": "How does cold air usually change a golf shot?",
+      "body": "Cold air is denser, so the ball usually flies shorter. It changes club selection, strike, or the next shot.",
+      "explain": "Cold air is denser, so the ball usually flies shorter. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Adds carry",
+        "Shortens carry",
+        "Removes spin",
+        "Has no effect"
+      ],
+      "answer": "Shortens carry",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f079",
+      "kind": "physics",
+      "title": "How does higher altitude usually change carry?",
+      "body": "Thinner air reduces drag, so carry usually increases. It changes club selection, strike, or the next shot.",
+      "explain": "Thinner air reduces drag, so carry usually increases. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Shortens carry",
+        "Adds carry",
+        "Removes rollout",
+        "Stops the ball faster"
+      ],
+      "answer": "Adds carry",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f080",
+      "kind": "physics",
+      "title": "What does an uphill lie tend to do to the shot?",
+      "body": "The slope adds loft. Expect a higher flight and less release. It changes club selection, strike, or the next shot.",
+      "explain": "The slope adds loft. Expect a higher flight and less release. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Reduce loft and add roll",
+        "Add loft and reduce roll",
+        "Remove spin",
+        "Square the face automatically"
+      ],
+      "answer": "Add loft and reduce roll",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f081",
+      "kind": "physics",
+      "title": "What does a downhill lie tend to do to the shot?",
+      "body": "The slope delofts the club. The ball comes out lower and runs more. It changes club selection, strike, or the next shot.",
+      "explain": "The slope delofts the club. The ball comes out lower and runs more. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Add loft",
+        "Reduce loft and add roll",
+        "Increase backspin sharply",
+        "Stop the ball faster"
+      ],
+      "answer": "Reduce loft and add roll",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f082",
+      "kind": "physics",
+      "title": "What does water on the clubface often do to the shot?",
+      "body": "Moisture reduces friction, so spin drops and distance becomes less predictable.",
+      "explain": "Moisture reduces friction, so spin drops and distance becomes less predictable.",
+      "choices": [
+        "Increases spin",
+        "Cuts spin",
+        "Adds 20 yards",
+        "Has no effect from the rough"
+      ],
+      "answer": "Cuts spin",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f083",
+      "kind": "physics",
+      "title": "What is spin loft at impact?",
+      "body": "Spin loft drives spin. A descending iron strike increases it. It changes club selection, strike, or the next shot.",
+      "explain": "Spin loft drives spin. A descending iron strike increases it. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Club loft only",
+        "The gap between dynamic loft and angle of attack",
+        "Ball speed",
+        "Launch direction"
+      ],
+      "answer": "The gap between dynamic loft and angle of attack",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f084",
+      "kind": "physics",
+      "title": "Why does a center strike matter?",
+      "body": "Off-center contact loses ball speed and can curve the shot. It changes club selection, strike, or the next shot.",
+      "explain": "Off-center contact loses ball speed and can curve the shot. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Looks better only",
+        "Transfers energy more efficiently than a toe or heel strike",
+        "Always lowers spin",
+        "Removes gear effect entirely"
+      ],
+      "answer": "Transfers energy more efficiently than a toe or heel strike",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f085",
+      "kind": "physics",
+      "title": "What do firm fairways increase?",
+      "body": "Firm ground adds roll. Carry numbers alone will miss the hole. It changes club selection, strike, or the next shot.",
+      "explain": "Firm ground adds roll. Carry numbers alone will miss the hole. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Backspin",
+        "Rollout after landing",
+        "Groove wear",
+        "Launch angle"
+      ],
+      "answer": "Rollout after landing",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f086",
+      "kind": "physics",
+      "title": "How do dimples help a golf ball fly?",
+      "body": "Dimples create a turbulent boundary layer that reduces drag and helps the ball fly.",
+      "explain": "Dimples create a turbulent boundary layer that reduces drag and helps the ball fly.",
+      "choices": [
+        "Adding weight",
+        "Reducing drag compared with a smooth sphere",
+        "Increasing spin only",
+        "Making the ball illegal"
+      ],
+      "answer": "Reducing drag compared with a smooth sphere",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f087",
+      "kind": "physics",
+      "title": "What does shaft flex mainly change?",
+      "body": "Most golfers gain more from strike quality than from a flex change alone.",
+      "explain": "Most golfers gain more from strike quality than from a flex change alone.",
+      "choices": [
+        "The Rules limit",
+        "Feel and timing more than raw distance for most players",
+        "Hole size",
+        "Green speed"
+      ],
+      "answer": "Feel and timing more than raw distance for most players",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f088",
+      "kind": "physics",
+      "title": "What does lie angle affect at impact?",
+      "body": "If the toe or heel is up at impact, the start line moves. It changes club selection, strike, or the next shot.",
+      "explain": "If the toe or heel is up at impact, the start line moves. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Ball color",
+        "Start direction, especially on short irons",
+        "Search time",
+        "Penalty strokes"
+      ],
+      "answer": "Start direction, especially on short irons",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f089",
+      "kind": "physics",
+      "title": "Why is a wet ball in the rough harder to control?",
+      "body": "Moisture and grass between face and ball cut spin and change flight. It changes club selection, strike, or the next shot.",
+      "explain": "Moisture and grass between face and ball cut spin and change flight. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "The Rules change",
+        "Spin and launch become less predictable",
+        "The hole shrinks",
+        "The club gets longer"
+      ],
+      "answer": "Spin and launch become less predictable",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f090",
+      "kind": "physics",
+      "title": "What is angle of attack with an iron usually?",
+      "body": "Irons are struck with a descending blow. Driver is often struck slightly upward.",
+      "explain": "Irons are struck with a descending blow. Driver is often struck slightly upward.",
+      "choices": [
+        "Upward",
+        "Downward",
+        "Zero",
+        "Vertical"
+      ],
+      "answer": "Downward",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f091",
+      "kind": "poll",
+      "title": "Par 4, 168 yards, pin tucked behind a front-right bunker, fat side left.",
+      "body": "The tucked pin makes the short side the costly miss. Pick the shot your dispersion can actually hold.",
+      "explain": "The tucked pin makes the short side the costly miss. Pick the shot your dispersion can actually hold.",
+      "choices": [
+        "Pin",
+        "Fat left-center",
+        "Front bunker"
+      ],
+      "answer": "Fat left-center",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f092",
+      "kind": "poll",
+      "title": "Firm green, 92 yards, pin front, room to release.",
+      "body": "On a firm green, land it short of a front pin and let it release. Pick the shot your dispersion can actually hold.",
+      "explain": "On a firm green, land it short of a front pin and let it release. Pick the shot your dispersion can actually hold.",
+      "choices": [
+        "Full lob to the pin",
+        "Land short and release",
+        "Punch past the hole"
+      ],
+      "answer": "Land short and release",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f093",
+      "kind": "poll",
+      "title": "Fairway bunker, 174 to the green, lip in the way.",
+      "body": "Clear the lip and get back to a known number. Pick the shot your dispersion can actually hold.",
+      "explain": "Clear the lip and get back to a known number. Pick the shot your dispersion can actually hold.",
+      "choices": [
+        "Go for the green",
+        "Advance to a full wedge",
+        "Chip sideways into the bunker"
+      ],
+      "answer": "Advance to a full wedge",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f094",
+      "kind": "poll",
+      "title": "Tree trouble, 148 to the green, small gap.",
+      "body": "Get back in play. The hero shot is the costly miss. Pick the shot your dispersion can actually hold.",
+      "explain": "Get back in play. The hero shot is the costly miss. Pick the shot your dispersion can actually hold.",
+      "choices": [
+        "Full swing through the gap",
+        "Punch out to the fairway",
+        "Hook under the branches"
+      ],
+      "answer": "Punch out to the fairway",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f095",
+      "kind": "poll",
+      "title": "Downwind par 3, 162 yards, firm green.",
+      "body": "Downwind, less club and control beat an overswing. Pick the shot your dispersion can actually hold.",
+      "explain": "Downwind, less club and control beat an overswing. Pick the shot your dispersion can actually hold.",
+      "choices": [
+        "Same club, harder",
+        "One less club, stock swing",
+        "Driver"
+      ],
+      "answer": "One less club, stock swing",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f096",
+      "kind": "habit",
+      "title": "Why do tour players keep the same pre-shot routine length?",
+      "body": "Routine length is a timing device, not a superstition. Repeat it until it holds up in a scoring round.",
+      "explain": "Routine length is a timing device, not a superstition. Repeat it until it holds up in a scoring round.",
+      "choices": [
+        "It looks professional",
+        "A repeatable start reduces timing changes under pressure",
+        "The Rules require it",
+        "It speeds up play only"
+      ],
+      "answer": "A repeatable start reduces timing changes under pressure",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f097",
+      "kind": "habit",
+      "title": "Why choose the target before the club?",
+      "body": "A specific target makes dispersion and miss planning concrete. Repeat it until it holds up in a scoring round.",
+      "explain": "A specific target makes dispersion and miss planning concrete. Repeat it until it holds up in a scoring round.",
+      "choices": [
+        "Caddies require it",
+        "Club choice follows the shot the target demands",
+        "The pin is always the target",
+        "Yardage books forbid club-first decisions"
+      ],
+      "answer": "Club choice follows the shot the target demands",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f098",
+      "kind": "habit",
+      "title": "Why does a scored practice block matter?",
+      "body": "A pass/fail target is what turns range work into scoring. Repeat it until it holds up in a scoring round.",
+      "explain": "A pass/fail target is what turns range work into scoring. Repeat it until it holds up in a scoring round.",
+      "choices": [
+        "Ball count equals skill",
+        "Transfer shows up in makes, not swings",
+        "Range balls are limited",
+        "Coaches ban unscored practice"
+      ],
+      "answer": "Transfer shows up in makes, not swings",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f099",
+      "kind": "habit",
+      "title": "Why does drinking on a schedule matter late in a round?",
+      "body": "Waiting for thirst is late. A schedule protects the back nine. Repeat it until it holds up in a scoring round.",
+      "explain": "Waiting for thirst is late. A schedule protects the back nine. Repeat it until it holds up in a scoring round.",
+      "choices": [
+        "Thirst is an early signal",
+        "Attention and tempo drop before thirst is obvious",
+        "Rules require a bottle",
+        "It replaces warm-up"
+      ],
+      "answer": "Attention and tempo drop before thirst is obvious",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f100",
+      "kind": "habit",
+      "title": "After a miss, what is the useful review?",
+      "body": "One process note is enough. A new swing thought on the walk is not. Repeat it until it holds up in a scoring round.",
+      "explain": "One process note is enough. A new swing thought on the walk is not. Repeat it until it holds up in a scoring round.",
+      "choices": [
+        "Rebuild the swing immediately",
+        "Name the process error, then go to the next shot",
+        "Change clubs for the rest of the round",
+        "Skip the routine"
+      ],
+      "answer": "Name the process error, then go to the next shot",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f101",
+      "kind": "architecture",
+      "title": "What is a redan green designed to do?",
+      "body": "The redan uses angle and slope. Flying it straight at the hole often leaves the harder putt.",
+      "explain": "The redan uses angle and slope. Flying it straight at the hole often leaves the harder putt.",
+      "choices": [
+        "Sit flat and square to the tee",
+        "Fall away on an angle and reward a shaped approach",
+        "Be an island",
+        "Have no bunkers"
+      ],
+      "answer": "Fall away on an angle and reward a shaped approach",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f102",
+      "kind": "architecture",
+      "title": "What does a punchbowl green tend to do?",
+      "body": "The bowl shape feeds a well-placed shot toward the middle. Read the green or the hole before you pick the target.",
+      "explain": "The bowl shape feeds a well-placed shot toward the middle. Read the green or the hole before you pick the target.",
+      "choices": [
+        "Shed every shot",
+        "Gather shots toward the center",
+        "Sit above the surrounds",
+        "Reject low shots only"
+      ],
+      "answer": "Gather shots toward the center",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f103",
+      "kind": "architecture",
+      "title": "What does a plateau green punish?",
+      "body": "A raised green sheds short approaches into the surrounds. Read the green or the hole before you pick the target.",
+      "explain": "A raised green sheds short approaches into the surrounds. Read the green or the hole before you pick the target.",
+      "choices": [
+        "Shots that land in the center",
+        "Approaches that land short and come back",
+        "Only putts",
+        "Tee shots only"
+      ],
+      "answer": "Approaches that land short and come back",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f104",
+      "kind": "architecture",
+      "title": "What does a false front do to an approach?",
+      "body": "Landing short of a false front often leaves the ball off the green. Read the green or the hole before you pick the target.",
+      "explain": "Landing short of a false front often leaves the ball off the green. Read the green or the hole before you pick the target.",
+      "choices": [
+        "Holds every shot",
+        "Rejects shots that land short and sends them back",
+        "Is always out of bounds",
+        "Is a penalty area"
+      ],
+      "answer": "Rejects shots that land short and sends them back",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f105",
+      "kind": "architecture",
+      "title": "On a cape hole, which line is the safe one?",
+      "body": "The heroic carry only pays when it sits inside real dispersion. Read the green or the hole before you pick the target.",
+      "explain": "The heroic carry only pays when it sits inside real dispersion. Read the green or the hole before you pick the target.",
+      "choices": [
+        "Always carries the most water",
+        "Still leaves a full shot if the carry is missed",
+        "Aims at the far bunker",
+        "Ignores the angle"
+      ],
+      "answer": "Still leaves a full shot if the carry is missed",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f106",
+      "kind": "trivia",
+      "title": "What does strokes gained: around the green measure?",
+      "body": "Around-the-green strokes gained includes chips, pitches, and bunker shots versus the baseline.",
+      "explain": "Around-the-green strokes gained includes chips, pitches, and bunker shots versus the baseline.",
+      "choices": [
+        "Driving distance",
+        "Shots from off the green compared with the field",
+        "Only bunker shots",
+        "Only putts"
+      ],
+      "answer": "Shots from off the green compared with the field",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f107",
+      "kind": "trivia",
+      "title": "Why can putts per GIR mislead?",
+      "body": "A player who hits approaches closer will take fewer putts per GIR even with average putting.",
+      "explain": "A player who hits approaches closer will take fewer putts per GIR even with average putting.",
+      "choices": [
+        "It ignores hole size",
+        "It does not account for how close the approach finished",
+        "It counts only birdies",
+        "It excludes lag putts"
+      ],
+      "answer": "It does not account for how close the approach finished",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f108",
+      "kind": "trivia",
+      "title": "Why does a low round on a soft course say less than scoring on a firm course?",
+      "body": "Transfer shows up when the course takes away easy birdies. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Transfer shows up when the course takes away easy birdies. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "One long drive",
+        "Scoring that holds on a firm, penal course",
+        "A practice-round 68",
+        "A long-drive contest"
+      ],
+      "answer": "Scoring that holds on a firm, penal course",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f109",
+      "kind": "rules",
+      "title": "If another player's ball moves yours on the green, what do you do?",
+      "body": "A ball moved by another ball is replaced. Know the procedure before you are standing over the ball.",
+      "explain": "A ball moved by another ball is replaced. Know the procedure before you are standing over the ball.",
+      "choices": [
+        "Play it from the new spot",
+        "Replace the moved ball",
+        "Both players take a penalty",
+        "Replay the hole"
+      ],
+      "answer": "Replace the moved ball",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f110",
+      "kind": "rules",
+      "title": "Ground under repair is marked. What relief is available?",
+      "body": "Ground under repair is an abnormal course condition. Know the procedure before you are standing over the ball.",
+      "explain": "Ground under repair is an abnormal course condition. Know the procedure before you are standing over the ball.",
+      "choices": [
+        "Penalty relief",
+        "Free relief",
+        "Not available in a bunker ever",
+        "Only in match play"
+      ],
+      "answer": "Free relief",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f111",
+      "kind": "legend",
+      "title": "How was Se Ri Pak's 1998 U.S. Women's Open decided?",
+      "body": "Pak won the 1998 U.S. Women's Open in a playoff. The LPGA record matters because repeat winning is the standard.",
+      "explain": "Pak won the 1998 U.S. Women's Open in a playoff. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "A 54-hole lead",
+        "A playoff",
+        "A concession",
+        "A rules committee"
+      ],
+      "answer": "A playoff",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f112",
+      "kind": "physics",
+      "title": "From a flyer lie, how should club selection usually change?",
+      "body": "The ball comes out hotter. Less club keeps it from flying the green. It changes club selection, strike, or the next shot.",
+      "explain": "The ball comes out hotter. Less club keeps it from flying the green. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Take more club",
+        "Take less club and expect less spin",
+        "Use a putter",
+        "Ignore the lie"
+      ],
+      "answer": "Take less club and expect less spin",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f113",
+      "kind": "trivia",
+      "title": "What is usually the acceptable miss on a tucked pin?",
+      "body": "The fat-side miss leaves the simpler next shot. Use it when you plan the next shot, not as a slogan.",
+      "explain": "The fat-side miss leaves the simpler next shot. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "Short-sided",
+        "The fat side",
+        "The hazard",
+        "The false front"
+      ],
+      "answer": "The fat side",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f114",
+      "kind": "rules",
+      "title": "Who may give a ruling during a round?",
+      "body": "Rulings come from the Committee or an assigned referee. Know the procedure before you are standing over the ball.",
+      "explain": "Rulings come from the Committee or an assigned referee. Know the procedure before you are standing over the ball.",
+      "choices": [
+        "Any spectator",
+        "A referee or the Committee",
+        "The group behind only",
+        "A caddie of another group"
+      ],
+      "answer": "A referee or the Committee",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f115",
+      "kind": "legend",
+      "title": "What was the Chevron Championship previously known as?",
+      "body": "The desert major has carried several names, including Dinah Shore and ANA Inspiration.",
+      "explain": "The desert major has carried several names, including Dinah Shore and ANA Inspiration.",
+      "choices": [
+        "The Players",
+        "The Dinah Shore / ANA Inspiration line",
+        "The Tour Championship",
+        "The Match Play"
+      ],
+      "answer": "The Dinah Shore / ANA Inspiration line",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f116",
+      "kind": "physics",
+      "title": "What happens when launch is too high into the wind?",
+      "body": "Excess spin and launch into wind costs carry. It changes club selection, strike, or the next shot.",
+      "explain": "Excess spin and launch into wind costs carry. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Holds the green better",
+        "Balloons and loses distance",
+        "Adds rollout",
+        "Removes side spin"
+      ],
+      "answer": "Balloons and loses distance",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f117",
+      "kind": "trivia",
+      "title": "On a par 4, a green in regulation means the ball is on the green in how many shots?",
+      "body": "Regulation is par minus two: two shots on a par 4. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Regulation is par minus two: two shots on a par 4. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "1 shot",
+        "2 shots",
+        "3 shots",
+        "4 shots"
+      ],
+      "answer": "2 shots",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f118",
+      "kind": "rules",
+      "title": "How do match play and stroke play differ after a wrong ball?",
+      "body": "The forms of play punish a wrong ball differently. Know the procedure before you are standing over the ball.",
+      "explain": "The forms of play punish a wrong ball differently. Know the procedure before you are standing over the ball.",
+      "choices": [
+        "Stroke play has no penalty",
+        "Stroke play requires correction; match play loses the hole",
+        "Both are disqualification",
+        "Neither has a penalty"
+      ],
+      "answer": "Stroke play requires correction; match play loses the hole",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f119",
+      "kind": "physics",
+      "title": "What does heel contact on a driver often do?",
+      "body": "Heel strikes are inefficient and change start direction. It changes club selection, strike, or the next shot.",
+      "explain": "Heel strikes are inefficient and change start direction. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Increases smash factor",
+        "Loses ball speed and can start the ball offline",
+        "Adds 15 yards",
+        "Removes curvature"
+      ],
+      "answer": "Loses ball speed and can start the ball offline",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f120",
+      "kind": "trivia",
+      "title": "What does sand-save percentage measure?",
+      "body": "A sand save is an up-and-down from a greenside bunker. Use it when you plan the next shot, not as a slogan.",
+      "explain": "A sand save is an up-and-down from a greenside bunker. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "Fairway bunkers only",
+        "Up-and-downs from greenside bunkers",
+        "All missed greens",
+        "Putts from sand"
+      ],
+      "answer": "Up-and-downs from greenside bunkers",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f121",
+      "kind": "legend",
+      "title": "In which year did Nancy Lopez win five straight starts?",
+      "body": "Lopez won five straight starts in 1978. The LPGA record matters because repeat winning is the standard.",
+      "explain": "Lopez won five straight starts in 1978. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "1978",
+        "1988",
+        "1998",
+        "2008"
+      ],
+      "answer": "1978",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f122",
+      "kind": "rules",
+      "title": "If a ball is lost in a penalty area, how is it played?",
+      "body": "If it is known or virtually certain the ball is in the penalty area, Rule 17 applies.",
+      "explain": "If it is known or virtually certain the ball is in the penalty area, Rule 17 applies.",
+      "choices": [
+        "As a lost ball under stroke and distance only",
+        "Under the penalty-area relief options",
+        "As a free drop",
+        "From the next tee with no penalty"
+      ],
+      "answer": "Under the penalty-area relief options",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f123",
+      "kind": "physics",
+      "title": "Why are grooves cut into the face?",
+      "body": "Grooves are a spin tool, which is why condition and lie matter. It changes club selection, strike, or the next shot.",
+      "explain": "Grooves are a spin tool, which is why condition and lie matter. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Decorate the club",
+        "Increase friction and spin",
+        "Reduce loft",
+        "Change swing weight only"
+      ],
+      "answer": "Increase friction and spin",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f124",
+      "kind": "trivia",
+      "title": "What is the field baseline in strokes gained?",
+      "body": "Strokes gained is relative to the field, not to par alone. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Strokes gained is relative to the field, not to par alone. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "Scratch amateur average",
+        "The tour field's expected strokes from that spot",
+        "The player's own average only",
+        "Par"
+      ],
+      "answer": "The tour field's expected strokes from that spot",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f125",
+      "kind": "rules",
+      "title": "Can a practice swing that improves conditions for the stroke be a breach?",
+      "body": "Practice swings are limited when they improve conditions affecting the stroke.",
+      "explain": "Practice swings are limited when they improve conditions affecting the stroke.",
+      "choices": [
+        "Are always allowed",
+        "Can be a breach if they improve the area of intended swing",
+        "Are required",
+        "Cost two clubs"
+      ],
+      "answer": "Can be a breach if they improve the area of intended swing",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f126",
+      "kind": "legend",
+      "title": "What does the LPGA Hall of Fame weigh?",
+      "body": "Hall of Fame criteria look at a career, not a single week. The LPGA record matters because repeat winning is the standard.",
+      "explain": "Hall of Fame criteria look at a career, not a single week. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "One hot season",
+        "Wins, majors, and sustained performance",
+        "Driving distance only",
+        "Amateur titles only"
+      ],
+      "answer": "Wins, majors, and sustained performance",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f127",
+      "kind": "physics",
+      "title": "What do sidehill lies change?",
+      "body": "The slope moves the low point and the start line. It changes club selection, strike, or the next shot.",
+      "explain": "The slope moves the low point and the start line. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Only green speed",
+        "Balance and start direction",
+        "The Rules of search",
+        "Club count"
+      ],
+      "answer": "Balance and start direction",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f128",
+      "kind": "trivia",
+      "title": "If putting gains strokes and approach loses them, what is usually happening?",
+      "body": "Putting can hide approach misses until the misses get larger. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Putting can hide approach misses until the misses get larger. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "Winning easily",
+        "Making up for approaches that finish too far away",
+        "Leading driving distance",
+        "Ignoring lag putts"
+      ],
+      "answer": "Making up for approaches that finish too far away",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f129",
+      "kind": "rules",
+      "title": "How far does the teeing area extend behind the markers?",
+      "body": "Rule 6.2 defines the teeing area by the tee markers and two club-lengths.",
+      "explain": "Rule 6.2 defines the teeing area by the tee markers and two club-lengths.",
+      "choices": [
+        "One club-length from the markers",
+        "Two club-lengths behind the markers, within the outer limits",
+        "Anywhere on the tee box grass",
+        "To the fairway"
+      ],
+      "answer": "Two club-lengths behind the markers, within the outer limits",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f130",
+      "kind": "legend",
+      "title": "What does winning the U.S. Women's Open usually require?",
+      "body": "The Open setup typically punishes loose dispersion. The LPGA record matters because repeat winning is the standard.",
+      "explain": "The Open setup typically punishes loose dispersion. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "Only length",
+        "Scoring on a setup that usually rewards accuracy and patience",
+        "Match play",
+        "A sponsor exemption"
+      ],
+      "answer": "Scoring on a setup that usually rewards accuracy and patience",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f131",
+      "kind": "physics",
+      "title": "What does a lower descent angle do into a firm green?",
+      "body": "A shallow landing releases. Holding a firm green usually needs a steeper descent and enough spin.",
+      "explain": "A shallow landing releases. Holding a firm green usually needs a steeper descent and enough spin.",
+      "choices": [
+        "Always stops faster",
+        "Releases more",
+        "Increases backspin automatically",
+        "Has no effect"
+      ],
+      "answer": "Releases more",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f132",
+      "kind": "trivia",
+      "title": "What is the first priority on a 50-foot putt?",
+      "body": "Three-putts come from speed errors more often than from a missed read.",
+      "explain": "Three-putts come from speed errors more often than from a missed read.",
+      "choices": [
+        "Holing it",
+        "Speed that leaves the next putt short",
+        "Reading only the last foot",
+        "Hitting it past by 10 feet"
+      ],
+      "answer": "Speed that leaves the next putt short",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f133",
+      "kind": "rules",
+      "title": "If the Committee suspends play for danger, what must a player do?",
+      "body": "A suspension for danger requires play to stop. Know the procedure before you are standing over the ball.",
+      "explain": "A suspension for danger requires play to stop. Know the procedure before you are standing over the ball.",
+      "choices": [
+        "May continue",
+        "Must stop when the Committee suspends play",
+        "May finish the hole only in stroke play",
+        "Takes a penalty"
+      ],
+      "answer": "Must stop when the Committee suspends play",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f134",
+      "kind": "legend",
+      "title": "Where do multiple wins in one LPGA season usually come from?",
+      "body": "Repeat winners keep approach proximity and short-game conversion. The LPGA record matters because repeat winning is the standard.",
+      "explain": "Repeat winners keep approach proximity and short-game conversion. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "One equipment change",
+        "A scoring pattern that repeats",
+        "Longer drivers only",
+        "Easier courses only"
+      ],
+      "answer": "A scoring pattern that repeats",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f135",
+      "kind": "physics",
+      "title": "What does ball compression interact with?",
+      "body": "Compression is not a distance ranking by itself. Speed and strike decide the flight.",
+      "explain": "Compression is not a distance ranking by itself. Speed and strike decide the flight.",
+      "choices": [
+        "Hole size",
+        "Player speed, launch, and feel",
+        "The Rules of amateur status",
+        "Flagstick height"
+      ],
+      "answer": "Player speed, launch, and feel",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f136",
+      "kind": "trivia",
+      "title": "What does aiming at the center of your shot pattern mean?",
+      "body": "The center of the pattern, not the best strike, is the planning target.",
+      "explain": "The center of the pattern, not the best strike, is the planning target.",
+      "choices": [
+        "Aiming at the pin",
+        "Aiming where the middle of your dispersion finishes",
+        "Aiming at the hazard",
+        "Ignoring wind"
+      ],
+      "answer": "Aiming where the middle of your dispersion finishes",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f137",
+      "kind": "rules",
+      "title": "A dropped ball hits the player after hitting the ground. What happens?",
+      "body": "Rule 14.3 decides whether the drop is complete. Know the procedure before you are standing over the ball.",
+      "explain": "Rule 14.3 decides whether the drop is complete. Know the procedure before you are standing over the ball.",
+      "choices": [
+        "Is always a penalty",
+        "May need to be dropped again depending on where it came to rest",
+        "Is played as it lies in every case",
+        "Is lost"
+      ],
+      "answer": "May need to be dropped again depending on where it came to rest",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f138",
+      "kind": "physics",
+      "title": "What does rough between the ball and a wedge face reduce?",
+      "body": "Less spin means less stopping power. It changes club selection, strike, or the next shot.",
+      "explain": "Less spin means less stopping power. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Launch only",
+        "Spin, so the ball releases more",
+        "Club length",
+        "Search time"
+      ],
+      "answer": "Spin, so the ball releases more",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f139",
+      "kind": "trivia",
+      "title": "What is the costly miss on a short-sided pin?",
+      "body": "Short-sided misses turn a routine chip into a recovery. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Short-sided misses turn a routine chip into a recovery. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "The fat side",
+        "Short-sided, leaving little green to work with",
+        "A lag putt",
+        "A fairway bunker"
+      ],
+      "answer": "Short-sided, leaving little green to work with",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f140",
+      "kind": "legend",
+      "title": "What are the five LPGA majors meant to identify?",
+      "body": "Each major is a separate championship, and winning more than one is the standard this plan is aimed at.",
+      "explain": "Each major is a separate championship, and winning more than one is the standard this plan is aimed at.",
+      "choices": [
+        "Replace stroke play",
+        "Identify champions across different tests",
+        "Limit international players",
+        "Decide Q-Series"
+      ],
+      "answer": "Identify champions across different tests",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f141",
+      "kind": "physics",
+      "title": "When does smash factor fall?",
+      "body": "Off-center contact loses ball speed relative to club speed. It changes club selection, strike, or the next shot.",
+      "explain": "Off-center contact loses ball speed relative to club speed. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "The strike moves off the center",
+        "The player drinks water",
+        "The hole is cut front",
+        "The wind is down"
+      ],
+      "answer": "The strike moves off the center",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f142",
+      "kind": "rules",
+      "title": "When may a player clean a ball?",
+      "body": "Cleaning is allowed in specific situations, such as when the ball is lifted from the green.",
+      "explain": "Cleaning is allowed in specific situations, such as when the ball is lifted from the green.",
+      "choices": [
+        "Never",
+        "When it is lifted under a Rule that allows cleaning, with exceptions",
+        "Only on the tee",
+        "Only in a bunker"
+      ],
+      "answer": "When it is lifted under a Rule that allows cleaning, with exceptions",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f143",
+      "kind": "trivia",
+      "title": "Why is proximity a better approach stat than GIR alone?",
+      "body": "A 12-foot leave and a 40-foot leave are both greens, but not the same scoring chance.",
+      "explain": "A 12-foot leave and a 40-foot leave are both greens, but not the same scoring chance.",
+      "choices": [
+        "GIR is unofficial",
+        "Two greens can leave very different putts",
+        "Proximity ignores bunkers",
+        "GIR counts putts"
+      ],
+      "answer": "Two greens can leave very different putts",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f144",
+      "kind": "legend",
+      "title": "Why did Annika Sorenstam's 59 matter?",
+      "body": "The 59 at the 2001 Standard Register Ping remains a scoring landmark. The LPGA record matters because repeat winning is the standard.",
+      "explain": "The 59 at the 2001 Standard Register Ping remains a scoring landmark. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "It was a practice round",
+        "It reset the LPGA scoring standard",
+        "It was match play",
+        "It was unofficial"
+      ],
+      "answer": "It reset the LPGA scoring standard",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f145",
+      "kind": "physics",
+      "title": "Into the wind, what can a lower-spinning shot do after landing?",
+      "body": "Less spin means more release, which matters on firm greens. It changes club selection, strike, or the next shot.",
+      "explain": "Less spin means more release, which matters on firm greens. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Always hold better",
+        "Release more after landing",
+        "Stop faster",
+        "Ignore the wind"
+      ],
+      "answer": "Release more after landing",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f146",
+      "kind": "rules",
+      "title": "How do the Rules treat wind and rain that move a ball?",
+      "body": "Natural forces move balls. Replacement rules depend on the situation, including the putting green.",
+      "explain": "Natural forces move balls. Replacement rules depend on the situation, including the putting green.",
+      "choices": [
+        "Always penalty situations",
+        "Natural forces; the ball is often played from its new spot if it was not replaced",
+        "Free relief always",
+        "Out of bounds"
+      ],
+      "answer": "Natural forces; the ball is often played from its new spot if it was not replaced",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f147",
+      "kind": "trivia",
+      "title": "How should a competitive practice plan end?",
+      "body": "The last block should look like the shot the round will ask for. Use it when you plan the next shot, not as a slogan.",
+      "explain": "The last block should look like the shot the round will ask for. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "Random drivers",
+        "A scored set that matches the day's target",
+        "Putting only if time remains",
+        "No record"
+      ],
+      "answer": "A scored set that matches the day's target",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f148",
+      "kind": "legend",
+      "title": "Why did Kathy Whitworth's 88 wins stand as the record?",
+      "body": "The record was a career of winning, not a single peak year. The LPGA record matters because repeat winning is the standard.",
+      "explain": "The record was a career of winning, not a single peak year. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "She played one season",
+        "The total came from sustained contention",
+        "Majors were not counted",
+        "She never missed a cut"
+      ],
+      "answer": "The total came from sustained contention",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f149",
+      "kind": "physics",
+      "title": "What does a slightly upward driver angle of attack tend to do?",
+      "body": "An upward strike can optimize launch and spin for distance. It changes club selection, strike, or the next shot.",
+      "explain": "An upward strike can optimize launch and spin for distance. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Increase spin and lower launch",
+        "Lower spin and raise launch, which can add carry",
+        "Remove smash factor",
+        "Shorten the club"
+      ],
+      "answer": "Lower spin and raise launch, which can add carry",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f150",
+      "kind": "rules",
+      "title": "When is a ball in bounds?",
+      "body": "In bounds is defined by the course boundary. Know the procedure before you are standing over the ball.",
+      "explain": "In bounds is defined by the course boundary. Know the procedure before you are standing over the ball.",
+      "choices": [
+        "Any ball the player can see",
+        "A ball that is not out of bounds",
+        "Only a ball on the fairway",
+        "A ball inside the ropes"
+      ],
+      "answer": "A ball that is not out of bounds",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f151",
+      "kind": "trivia",
+      "title": "Into a back pin on a firm green, what club is often right?",
+      "body": "Coming up short of a back pin is a different miss from flying it. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Coming up short of a back pin is a different miss from flying it. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "The shortest club that can reach",
+        "Enough club to land the ball on the green with control",
+        "A driver",
+        "A putter"
+      ],
+      "answer": "Enough club to land the ball on the green with control",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f152",
+      "kind": "legend",
+      "title": "What does the Solheim Cup test?",
+      "body": "Team match play changes risk, concessions, and closing holes. The LPGA record matters because repeat winning is the standard.",
+      "explain": "Team match play changes risk, concessions, and closing holes. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "Only individual stroke play",
+        "Match-play decisions and team scoring",
+        "Q-Series form",
+        "Driving contests"
+      ],
+      "answer": "Match-play decisions and team scoring",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f153",
+      "kind": "physics",
+      "title": "For a right-handed player, where does a square face with an out-to-in path tend to start the ball?",
+      "body": "Face and path together set start line and curve. It changes club selection, strike, or the next shot.",
+      "explain": "Face and path together set start line and curve. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Right of the path for a right-handed player",
+        "Left of the target and curve further left",
+        "Straight always",
+        "Higher"
+      ],
+      "answer": "Left of the target and curve further left",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f154",
+      "kind": "rules",
+      "title": "Who may give advice during a round?",
+      "body": "Advice is limited. A caddie may advise; outsiders generally may not. Know the procedure before you are standing over the ball.",
+      "explain": "Advice is limited. A caddie may advise; outsiders generally may not. Know the procedure before you are standing over the ball.",
+      "choices": [
+        "Any spectator",
+        "The player's caddie and partner, within the Rules",
+        "The group behind",
+        "A rules official about another player's line"
+      ],
+      "answer": "The player's caddie and partner, within the Rules",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f155",
+      "kind": "trivia",
+      "title": "Where should the scoring plan for a reachable par 5 start?",
+      "body": "Layup distance is chosen so the wedge shot is the one you practice. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Layup distance is chosen so the wedge shot is the one you practice. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "The tee shot only",
+        "The yardage and lie you want for the third shot",
+        "The longest drive",
+        "The pin only"
+      ],
+      "answer": "The yardage and lie you want for the third shot",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f156",
+      "kind": "physics",
+      "title": "How does green speed mainly change putting?",
+      "body": "Speed first: the same stroke rolls farther on a faster green. It changes club selection, strike, or the next shot.",
+      "explain": "Speed first: the same stroke rolls farther on a faster green. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Club loft",
+        "How far a given stroke rolls",
+        "Ball legality",
+        "Search time"
+      ],
+      "answer": "How far a given stroke rolls",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f157",
+      "kind": "legend",
+      "title": "Why is Mickey Wright's swing still cited?",
+      "body": "Wright's ball-striking set a technical standard as well as a major record.",
+      "explain": "Wright's ball-striking set a technical standard as well as a major record.",
+      "choices": [
+        "It was the longest",
+        "It is a model of balance, width, and strike",
+        "It used 16 clubs",
+        "It avoided practice"
+      ],
+      "answer": "It is a model of balance, width, and strike",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f158",
+      "kind": "rules",
+      "title": "What counts as playing from a wrong place?",
+      "body": "Playing from a wrong place brings a penalty and may require correction in stroke play.",
+      "explain": "Playing from a wrong place brings a penalty and may require correction in stroke play.",
+      "choices": [
+        "The fairway",
+        "Playing from outside a required relief area",
+        "The putting green",
+        "The teeing area"
+      ],
+      "answer": "Playing from outside a required relief area",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f159",
+      "kind": "trivia",
+      "title": "If your approach dispersion is 20 yards wide, what is a tucked pin 8 yards from the edge?",
+      "body": "Target selection has to fit dispersion, not hope. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Target selection has to fit dispersion, not hope. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "The correct target",
+        "A target your pattern cannot reliably hold",
+        "Always the fat side",
+        "Irrelevant"
+      ],
+      "answer": "A target your pattern cannot reliably hold",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f160",
+      "kind": "physics",
+      "title": "What does moisture in the grooves do?",
+      "body": "Clean, dry grooves produce more predictable spin. It changes club selection, strike, or the next shot.",
+      "explain": "Clean, dry grooves produce more predictable spin. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Increases friction",
+        "Reduces friction and spin",
+        "Changes hole size",
+        "Is required"
+      ],
+      "answer": "Reduces friction and spin",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f161",
+      "kind": "legend",
+      "title": "Who built the LPGA's early schedule?",
+      "body": "The tour began as a player-organized circuit in 1950. The LPGA record matters because repeat winning is the standard.",
+      "explain": "The tour began as a player-organized circuit in 1950. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "Only amateurs",
+        "Founders such as Patty Berg and Babe Zaharias",
+        "Only equipment companies",
+        "Only caddies"
+      ],
+      "answer": "Founders such as Patty Berg and Babe Zaharias",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f162",
+      "kind": "rules",
+      "title": "Where is a penalty stroke added to the score?",
+      "body": "Penalty strokes attach to the hole being played. Know the procedure before you are standing over the ball.",
+      "explain": "Penalty strokes attach to the hole being played. Know the procedure before you are standing over the ball.",
+      "choices": [
+        "Only at the end of the round",
+        "To the score for the hole where the breach occurred",
+        "Only in match play",
+        "Only if the player agrees"
+      ],
+      "answer": "To the score for the hole where the breach occurred",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f163",
+      "kind": "trivia",
+      "title": "When should you choose the miss?",
+      "body": "A planned miss keeps the next shot playable. Use it when you plan the next shot, not as a slogan.",
+      "explain": "A planned miss keeps the next shot playable. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "After the shot",
+        "Before the swing, as part of the plan",
+        "On the next tee",
+        "Never"
+      ],
+      "answer": "Before the swing, as part of the plan",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f164",
+      "kind": "physics",
+      "title": "Why does carry distance mainly fall in cold weather?",
+      "body": "Plan club selection for temperature, not only yardage-book numbers. It changes club selection, strike, or the next shot.",
+      "explain": "Plan club selection for temperature, not only yardage-book numbers. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Greens slow down",
+        "Denser air increases drag",
+        "Balls shrink illegally",
+        "Grooves close"
+      ],
+      "answer": "Denser air increases drag",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f165",
+      "kind": "legend",
+      "title": "What does a player chasing multiple LPGA wins need?",
+      "body": "The goal is multiple wins, so the work has to travel. The LPGA record matters because repeat winning is the standard.",
+      "explain": "The goal is multiple wins, so the work has to travel. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "One peak week",
+        "A process that scores on different courses",
+        "Only a new driver",
+        "Only putting practice"
+      ],
+      "answer": "A process that scores on different courses",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f166",
+      "kind": "trivia",
+      "title": "What does strokes gained: tee to green combine?",
+      "body": "Tee to green is everything except putting. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Tee to green is everything except putting. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "Putting only",
+        "Tee, approach, and around-the-green play",
+        "Driving distance only",
+        "Sand saves only"
+      ],
+      "answer": "Tee, approach, and around-the-green play",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f167",
+      "kind": "rules",
+      "title": "If you accidentally move your ball while searching in the rough, what happens?",
+      "body": "Accidental movement during a search is treated differently from moving a ball at rest in play.",
+      "explain": "Accidental movement during a search is treated differently from moving a ball at rest in play.",
+      "choices": [
+        "Is played from the new spot",
+        "Is replaced, generally without penalty if the movement was accidental during the search",
+        "Costs two strokes",
+        "Is lost"
+      ],
+      "answer": "Is replaced, generally without penalty if the movement was accidental during the search",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f168",
+      "kind": "physics",
+      "title": "What does a high smash factor with low ball speed usually mean?",
+      "body": "Smash factor is a ratio. Efficiency can be high even when speed is modest.",
+      "explain": "Smash factor is a ratio. Efficiency can be high even when speed is modest.",
+      "choices": [
+        "The strike was centered and fast",
+        "Club speed itself was low",
+        "The ball is illegal",
+        "The green is firm"
+      ],
+      "answer": "Club speed itself was low",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f169",
+      "kind": "legend",
+      "title": "What is the KPMG Women's PGA Championship on the LPGA schedule?",
+      "body": "The Women's PGA is one of the five LPGA majors. The LPGA record matters because repeat winning is the standard.",
+      "explain": "The Women's PGA is one of the five LPGA majors. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "A team event",
+        "An LPGA major",
+        "A Q-Series event",
+        "An amateur only event"
+      ],
+      "answer": "An LPGA major",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f170",
+      "kind": "trivia",
+      "title": "If approach strokes gained are negative and putting is positive, what did the round usually lack?",
+      "body": "Putting can cover some approach misses, but not a pattern of long first putts.",
+      "explain": "Putting can cover some approach misses, but not a pattern of long first putts.",
+      "choices": [
+        "Enough three-putts",
+        "Approaches close enough to make putting easy",
+        "Long drives only",
+        "Fairway bunkers"
+      ],
+      "answer": "Approaches close enough to make putting easy",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f171",
+      "kind": "rules",
+      "title": "In stroke play, when is holing out not required?",
+      "body": "Stroke play requires the ball to be holed, except where a Rule says otherwise.",
+      "explain": "Stroke play requires the ball to be holed, except where a Rule says otherwise.",
+      "choices": [
+        "The putt is conceded",
+        "A Rule allows the hole to be completed otherwise",
+        "The player is tired",
+        "The group behind waves them through"
+      ],
+      "answer": "A Rule allows the hole to be completed otherwise",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f172",
+      "kind": "physics",
+      "title": "What does a plugged lie in a bunker usually need?",
+      "body": "The ball sits down, so the strike has to enter the sand differently. It changes club selection, strike, or the next shot.",
+      "explain": "The ball sits down, so the strike has to enter the sand differently. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Less sand",
+        "A steeper, firmer strike to get under the ball",
+        "A putter",
+        "No change"
+      ],
+      "answer": "A steeper, firmer strike to get under the ball",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f173",
+      "kind": "legend",
+      "title": "What is the Women's British Open on the LPGA schedule?",
+      "body": "The Women's British Open is an LPGA major. The LPGA record matters because repeat winning is the standard.",
+      "explain": "The Women's British Open is an LPGA major. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "Not a major",
+        "An LPGA major",
+        "A Solheim session only",
+        "A junior event"
+      ],
+      "answer": "An LPGA major",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f174",
+      "kind": "trivia",
+      "title": "How should you judge a 15-foot birdie putt after a poor approach?",
+      "body": "Judge the approach by the leave, not only by whether the putt drops. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Judge the approach by the leave, not only by whether the putt drops. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "The same as a 15-foot putt after a good approach",
+        "A recovery chance created by the short game or a lucky leave",
+        "Always expected",
+        "A tee-shot stat"
+      ],
+      "answer": "A recovery chance created by the short game or a lucky leave",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f175",
+      "kind": "rules",
+      "title": "May the Committee declare a player's ball unplayable?",
+      "body": "Unplayable is the player's judgment, anywhere except a penalty area. Know the procedure before you are standing over the ball.",
+      "explain": "Unplayable is the player's judgment, anywhere except a penalty area. Know the procedure before you are standing over the ball.",
+      "choices": [
+        "For the player",
+        "No; only the player may decide a ball is unplayable",
+        "Only in bunkers",
+        "Only on the green"
+      ],
+      "answer": "No; only the player may decide a ball is unplayable",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f176",
+      "kind": "physics",
+      "title": "What does opening the face on a wedge increase?",
+      "body": "An open face adds loft. The strike still has to contact the ball cleanly.",
+      "explain": "An open face adds loft. The strike still has to contact the ball cleanly.",
+      "choices": [
+        "Effective loft and usually spin loft",
+        "Club length",
+        "Ball compression",
+        "Search time"
+      ],
+      "answer": "Effective loft and usually spin loft",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f177",
+      "kind": "legend",
+      "title": "What is the Chevron Championship on the LPGA schedule?",
+      "body": "Chevron is an LPGA major. The LPGA record matters because repeat winning is the standard.",
+      "explain": "Chevron is an LPGA major. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "A fall series event only",
+        "An LPGA major",
+        "A developmental tour event",
+        "A skins game"
+      ],
+      "answer": "An LPGA major",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f178",
+      "kind": "trivia",
+      "title": "What does high driving accuracy without proximity often mean?",
+      "body": "Fairways help, but scoring follows how close the next shot finishes. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Fairways help, but scoring follows how close the next shot finishes. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "The player is scoring well",
+        "Fairways are being hit, but approaches are not finishing close",
+        "Putting is the only issue",
+        "The course is easy"
+      ],
+      "answer": "Fairways are being hit, but approaches are not finishing close",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f179",
+      "kind": "rules",
+      "title": "If you cause your ball at rest to move after address, what can happen?",
+      "body": "Causing a ball to move is not the same as wind moving it. Know the procedure before you are standing over the ball.",
+      "explain": "Causing a ball to move is not the same as wind moving it. Know the procedure before you are standing over the ball.",
+      "choices": [
+        "Is always played from the new spot",
+        "May bring a penalty and replacement depending on the Rule that applies",
+        "Is lost",
+        "Must be abandoned"
+      ],
+      "answer": "May bring a penalty and replacement depending on the Rule that applies",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f180",
+      "kind": "physics",
+      "title": "Where does groove wear show up first?",
+      "body": "Worn grooves lose the friction those shots need. It changes club selection, strike, or the next shot.",
+      "explain": "Worn grooves lose the friction those shots need. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "On tee shots with a driver",
+        "On spin from rough and partial wedges",
+        "On lag putts",
+        "On search time"
+      ],
+      "answer": "On spin from rough and partial wedges",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f181",
+      "kind": "legend",
+      "title": "Who runs the U.S. Women's Open?",
+      "body": "The USGA conducts the championship; it counts as an LPGA major. The LPGA record matters because repeat winning is the standard.",
+      "explain": "The USGA conducts the championship; it counts as an LPGA major. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "The LPGA alone",
+        "The USGA, and it is an LPGA major",
+        "The R&A alone",
+        "A single sponsor"
+      ],
+      "answer": "The USGA, and it is an LPGA major",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f182",
+      "kind": "trivia",
+      "title": "What is the right practice metric for wedge work?",
+      "body": "A wedge session without a finish target does not show transfer. Use it when you plan the next shot, not as a slogan.",
+      "explain": "A wedge session without a finish target does not show transfer. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "Balls hit",
+        "Proximity or makes against a stated target",
+        "Swing speed only",
+        "Session length only"
+      ],
+      "answer": "Proximity or makes against a stated target",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f183",
+      "kind": "rules",
+      "title": "In stroke play, what happens after a serious breach of playing from a wrong place?",
+      "body": "A serious breach of playing from a wrong place must be corrected in stroke play.",
+      "explain": "A serious breach of playing from a wrong place must be corrected in stroke play.",
+      "choices": [
+        "There is never a correction",
+        "The player must correct it, or be disqualified",
+        "The hole is halved",
+        "The ball is lost"
+      ],
+      "answer": "The player must correct it, or be disqualified",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f184",
+      "kind": "physics",
+      "title": "Why does wind at the top of the ball flight matter?",
+      "body": "A flag at ground level can understate the wind the ball actually meets.",
+      "explain": "A flag at ground level can understate the wind the ball actually meets.",
+      "choices": [
+        "It never differs from ground wind",
+        "The ball spends much of its flight above the player's head",
+        "Rules measure only ground wind",
+        "Spin stops in wind"
+      ],
+      "answer": "The ball spends much of its flight above the player's head",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f185",
+      "kind": "legend",
+      "title": "What do multiple major wins in a career require?",
+      "body": "Majors are different tests. Repeating on them is the standard. The LPGA record matters because repeat winning is the standard.",
+      "explain": "Majors are different tests. Repeating on them is the standard. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "One hot week",
+        "Peak play that returns on different major setups",
+        "Only length",
+        "Only a sponsor"
+      ],
+      "answer": "Peak play that returns on different major setups",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f186",
+      "kind": "trivia",
+      "title": "What usually causes a missed 3-foot putt under pressure?",
+      "body": "Short putts are start-line shots. The routine has to stay the same. Use it when you plan the next shot, not as a slogan.",
+      "explain": "Short putts are start-line shots. The routine has to stay the same. Use it when you plan the next shot, not as a slogan.",
+      "choices": [
+        "A green-reading failure only",
+        "A start-line or pace error, often from a rushed routine",
+        "A club-selection error",
+        "A tee-shot error"
+      ],
+      "answer": "A start-line or pace error, often from a rushed routine",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f187",
+      "kind": "rules",
+      "title": "While putting, how may the flagstick be handled?",
+      "body": "The player chooses how the flagstick is handled while putting. Know the procedure before you are standing over the ball.",
+      "explain": "The player chooses how the flagstick is handled while putting. Know the procedure before you are standing over the ball.",
+      "choices": [
+        "Only in match play",
+        "While putting, under the current Rules",
+        "Never",
+        "Only if the caddie agrees"
+      ],
+      "answer": "While putting, under the current Rules",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f188",
+      "kind": "physics",
+      "title": "Where does a square clubface send the ball at impact?",
+      "body": "Face sends it, path curves it. It changes club selection, strike, or the next shot.",
+      "explain": "Face sends it, path curves it. It changes club selection, strike, or the next shot.",
+      "choices": [
+        "Where the path points",
+        "Where the face points, with curve from path",
+        "Always at the pin",
+        "Always left"
+      ],
+      "answer": "Where the face points, with curve from path",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f189",
+      "kind": "legend",
+      "title": "In which country is the Evian Championship played?",
+      "body": "Evian is played in France and is an LPGA major. The LPGA record matters because repeat winning is the standard.",
+      "explain": "Evian is played in France and is an LPGA major. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "Arizona",
+        "France",
+        "Scotland",
+        "Japan"
+      ],
+      "answer": "France",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f190",
+      "kind": "trivia",
+      "title": "What is the useful question after a missed green?",
+      "body": "Scrambling is judged by the leave and the conversion, not by the miss alone.",
+      "explain": "Scrambling is judged by the leave and the conversion, not by the miss alone.",
+      "choices": [
+        "How far was the drive",
+        "What leave did the recovery produce",
+        "What club was in the bag",
+        "What the group behind shot"
+      ],
+      "answer": "What leave did the recovery produce",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f191",
+      "kind": "rules",
+      "title": "If the 14-club breach continues onto the next hole, what happens?",
+      "body": "The penalty applies for each hole where the breach happened, up to the round maximum.",
+      "explain": "The penalty applies for each hole where the breach happened, up to the round maximum.",
+      "choices": [
+        "Has no further penalty",
+        "Adds the per-hole penalty until the round cap",
+        "Is exempt in stroke play",
+        "Must drop a ball"
+      ],
+      "answer": "Adds the per-hole penalty until the round cap",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f192",
+      "kind": "physics",
+      "title": "Why do partial wedge shots change spin?",
+      "body": "A knockdown and a full wedge are different flights even with the same club.",
+      "explain": "A knockdown and a full wedge are different flights even with the same club.",
+      "choices": [
+        "Loft disappears",
+        "Speed, loft, and strike all change from a full swing",
+        "The Rules change",
+        "The ball is different"
+      ],
+      "answer": "Speed, loft, and strike all change from a full swing",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f193",
+      "kind": "legend",
+      "title": "What competitive standard is this plan aimed at?",
+      "body": "The central goal is multiple wins, not a single good week. The LPGA record matters because repeat winning is the standard.",
+      "explain": "The central goal is multiple wins, not a single good week. The LPGA record matters because repeat winning is the standard.",
+      "choices": [
+        "Making one cut",
+        "Winning multiple LPGA tournaments",
+        "One top-10",
+        "A single sponsor day"
+      ],
+      "answer": "Winning multiple LPGA tournaments",
+      "reveal": true,
+      "source": "Keep"
+    },
+    {
+      "id": "f194",
+      "kind": "podcast",
+      "title": "314: The Ultimate Guide to Practicing Well (and Build Real Confidence)",
+      "body": "The Mental Golf Show",
+      "explain": "The Mental Golf Show",
+      "uri": "spotify:episode:0KtW9sucuWNRvw7h20r4gA",
+      "url": "https://open.spotify.com/episode/0KtW9sucuWNRvw7h20r4gA",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "show": "The Mental Golf Show",
+      "source": "Spotify"
+    },
+    {
+      "id": "f195",
+      "kind": "podcast",
+      "title": "A New Approach to Golf Psychology w/ Jared Tendler",
+      "body": "The Sweet Spot",
+      "explain": "The Sweet Spot",
+      "uri": "spotify:episode:34VoCQlTVnpYZT4kWWGFhK",
+      "url": "https://open.spotify.com/episode/34VoCQlTVnpYZT4kWWGFhK",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f67fa2d06b1f2edc0b1bc209f",
+      "show": "The Sweet Spot",
+      "source": "Spotify"
+    },
+    {
+      "id": "f196",
+      "kind": "podcast",
+      "title": "Think better to play better - an exclusive from a world class Sports Psychologist, Martin Perry",
+      "body": "The Only Way Is Golf",
+      "explain": "The Only Way Is Golf",
+      "uri": "spotify:episode:4b9Weet4Dan7vhEtve9amp",
+      "url": "https://open.spotify.com/episode/4b9Weet4Dan7vhEtve9amp",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fe8093f7d80a266bcd90d4fb5",
+      "show": "The Only Way Is Golf",
+      "source": "Spotify"
+    },
+    {
+      "id": "f197",
+      "kind": "podcast",
+      "title": "Episode 107: Dr. Rick Sessinghaus \u2013 What comes first the chicken or the egg? Why being in a good flow state is better than thinking positive, How being an expert in swing mechanics AND having a doctorate in psychology is highly beneficial to his clients",
+      "body": "Golf 360",
+      "explain": "Golf 360",
+      "uri": "spotify:episode:3EEAunRwll12PubZz1TTXE",
+      "url": "https://open.spotify.com/episode/3EEAunRwll12PubZz1TTXE",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fab3a4e8648b58e041c20c9c8",
+      "show": "Golf 360",
+      "source": "Spotify"
+    },
+    {
+      "id": "f198",
+      "kind": "podcast",
+      "title": "316: How Do You Stop Having a Million Swing Thoughts Over the Ball?",
+      "body": "The Mental Golf Show",
+      "explain": "The Mental Golf Show",
+      "uri": "spotify:episode:3xqrPCesn8Soal1MsMyzyM",
+      "url": "https://open.spotify.com/episode/3xqrPCesn8Soal1MsMyzyM",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "show": "The Mental Golf Show",
+      "source": "Spotify"
+    },
+    {
+      "id": "f199",
+      "kind": "podcast",
+      "title": "The Psychology of Resilience | Derek Hough - From The Vault",
+      "body": "Finding Mastery",
+      "explain": "Finding Mastery",
+      "uri": "spotify:episode:0g1IEjBwGotbLaWJgWdaRA",
+      "url": "https://open.spotify.com/episode/0g1IEjBwGotbLaWJgWdaRA",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab6772ab000015be3fbfd533f7d1ff99d6fe5c14",
+      "show": "Finding Mastery",
+      "source": "Spotify"
+    },
+    {
+      "id": "f200",
+      "kind": "podcast",
+      "title": "318: How to Stop One Bad Shot From Becoming Three Bad Holes",
+      "body": "The Mental Golf Show",
+      "explain": "The Mental Golf Show",
+      "uri": "spotify:episode:20CMi6xUeTwcjQYTwlHxcT",
+      "url": "https://open.spotify.com/episode/20CMi6xUeTwcjQYTwlHxcT",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "show": "The Mental Golf Show",
+      "source": "Spotify"
+    },
+    {
+      "id": "f201",
+      "kind": "podcast",
+      "title": "The Psychology of Sleep | Dr Michael Breus - The Sleep Doctor",
+      "body": "Finding Mastery",
+      "explain": "Finding Mastery",
+      "uri": "spotify:episode:5ZZyxE5QRSmrQQI0xJWcDm",
+      "url": "https://open.spotify.com/episode/5ZZyxE5QRSmrQQI0xJWcDm",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab6772ab000015be1927a4f606c8fc3b1f43ec99",
+      "show": "Finding Mastery",
+      "source": "Spotify"
+    }
+  ]
+}

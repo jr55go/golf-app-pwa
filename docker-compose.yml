@@ -21,7 +21,6 @@ services:
       SUPABASE_URL: ${SUPABASE_URL:-}
       SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
       KEEP_MODEL_URL: ${KEEP_MODEL_URL:-}
-      NASA_API_KEY: ${NASA_API_KEY:-}
 
 volumes:
   keep-data:

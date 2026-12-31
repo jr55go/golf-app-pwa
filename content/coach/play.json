@@ -1,0 +1,22 @@
+[
+  {
+    "format": "Own ball, 9 holes",
+    "focus": "Fairways, GIR, and first-putt distance",
+    "why": "A scored nine shows whether practice is transferring to the course."
+  },
+  {
+    "format": "Two-ball scramble, 9 holes",
+    "focus": "Commit to the better ball and keep the routine",
+    "why": "Scramble format rewards a clear target and a committed swing."
+  },
+  {
+    "format": "Worst-ball, 6 holes",
+    "focus": "Make the second ball as good as the first",
+    "why": "Worst-ball exposes loose misses that a single ball can hide."
+  },
+  {
+    "format": "Tournament simulation, 18 holes",
+    "focus": "Full routine, one ball, write the score after each hole",
+    "why": "Tournament scoring practice is the closest rehearsal for LPGA rounds."
+  }
+]

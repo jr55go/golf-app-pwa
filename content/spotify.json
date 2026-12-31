@@ -1,0 +1,3392 @@
+{
+  "verified": true,
+  "verifiedBy": "spotify-oembed",
+  "elements": {
+    "Confidence": [
+      {
+        "uri": "spotify:episode:1Z52pNHggbBEqmjk6o4DaC",
+        "url": "https://open.spotify.com/episode/1Z52pNHggbBEqmjk6o4DaC",
+        "type": "episode",
+        "title": "Building Confidence on the Course [Episode 21]",
+        "creator": "The Golf Mindset",
+        "duration": "27 min",
+        "durationSeconds": 1620,
+        "startSeconds": 0,
+        "tags": [
+          "confidence",
+          "self-belief"
+        ],
+        "why": "A golf episode on building confidence from preparation. Start at the beginning.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1fe6e1779170475b01b818cbdf",
+        "verified": true,
+        "oembedTitle": "Building Confidence on the Course [Episode 21]"
+      },
+      {
+        "uri": "spotify:episode:6POZdOsLu2ct6J1k4eRc74",
+        "url": "https://open.spotify.com/episode/6POZdOsLu2ct6J1k4eRc74",
+        "type": "episode",
+        "title": "306: Karl Morris - Why Golfers Struggle to Build True Confidence",
+        "creator": "The Mental Golf Show",
+        "duration": "53 min",
+        "durationSeconds": 3180,
+        "startSeconds": 0,
+        "tags": [
+          "confidence",
+          "self-belief"
+        ],
+        "why": "Karl Morris on why golf confidence has to be built. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "306: Karl Morris - Why Golfers Struggle to Build True Confidence"
+      },
+      {
+        "uri": "spotify:episode:4WdimfT38YezkDb7NjM9iv",
+        "url": "https://open.spotify.com/episode/4WdimfT38YezkDb7NjM9iv",
+        "type": "episode",
+        "title": "284: Jeff Troesch - Great Golf Requires Imbalance, Confidence is Overrated, and How to Think Like a Better Golfer",
+        "creator": "The Mental Golf Show",
+        "duration": "15 min",
+        "durationSeconds": 900,
+        "startSeconds": 0,
+        "tags": [
+          "confidence",
+          "commitment"
+        ],
+        "why": "A golf episode on confidence and how a better golfer thinks.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "284: Jeff Troesch - Great Golf Requires Imbalance, Confidence is Overrated, and How to Think Like a Better Golfer"
+      },
+      {
+        "uri": "spotify:episode:1FBh90T8qeb73uU2VGbndF",
+        "url": "https://open.spotify.com/episode/1FBh90T8qeb73uU2VGbndF",
+        "type": "episode",
+        "title": "237: Jon Schram - Clutch, Flow, and Golf Confidence vs. Delusion",
+        "creator": "The Mental Golf Show",
+        "duration": "9 min",
+        "durationSeconds": 540,
+        "startSeconds": 0,
+        "tags": [
+          "confidence",
+          "self-belief"
+        ],
+        "why": "Clutch, flow, and golf confidence versus delusion.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "237: Jon Schram - Clutch, Flow, and Golf Confidence vs. Delusion"
+      },
+      {
+        "uri": "spotify:episode:0KtW9sucuWNRvw7h20r4gA",
+        "url": "https://open.spotify.com/episode/0KtW9sucuWNRvw7h20r4gA",
+        "type": "episode",
+        "title": "314: The Ultimate Guide to Practicing Well (and Build Real Confidence)",
+        "creator": "The Mental Golf Show",
+        "duration": "4 min",
+        "durationSeconds": 240,
+        "startSeconds": 0,
+        "tags": [
+          "confidence",
+          "habits"
+        ],
+        "why": "Practicing in a way that builds real confidence.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "314: The Ultimate Guide to Practicing Well (and Build Real Confidence)"
+      },
+      {
+        "uri": "spotify:episode:5qTw8Lh6LtCiktagxKvmML",
+        "url": "https://open.spotify.com/episode/5qTw8Lh6LtCiktagxKvmML",
+        "type": "episode",
+        "title": "#46: Dr. Nate Zinsser - Choosing A Confident Mind",
+        "creator": "Counseling and Functional Fitness",
+        "duration": "31 min",
+        "durationSeconds": 1860,
+        "startSeconds": 0,
+        "tags": [
+          "confidence",
+          "self-belief",
+          "mental-toughness"
+        ],
+        "why": "Nate Zinsser on choosing and protecting a confident mind. Start at the beginning.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1fd54b3880762517ff2ce1dd8f",
+        "verified": true,
+        "oembedTitle": "#46: Dr. Nate Zinsser - Choosing A Confident Mind"
+      },
+      {
+        "uri": "spotify:episode:34VoCQlTVnpYZT4kWWGFhK",
+        "url": "https://open.spotify.com/episode/34VoCQlTVnpYZT4kWWGFhK",
+        "type": "episode",
+        "title": "A New Approach to Golf Psychology w/ Jared Tendler",
+        "creator": "The Sweet Spot",
+        "duration": "28 min",
+        "durationSeconds": 1680,
+        "startSeconds": 0,
+        "tags": [
+          "mental-toughness",
+          "confidence"
+        ],
+        "why": "Golf psychology with mental coach Jared Tendler. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f67fa2d06b1f2edc0b1bc209f",
+        "verified": true,
+        "oembedTitle": "A New Approach to Golf Psychology w/ Jared Tendler"
+      },
+      {
+        "uri": "spotify:track:0TDLuuLlV54CkRRUOahJb4",
+        "url": "https://open.spotify.com/track/0TDLuuLlV54CkRRUOahJb4",
+        "type": "track",
+        "title": "Titanium (feat. Sia)",
+        "creator": "David Guetta",
+        "duration": "3 min",
+        "durationSeconds": 228,
+        "tags": [
+          "gym",
+          "confidence",
+          "energy",
+          "self-belief"
+        ],
+        "why": "A strong chorus for a confidence or gym moment.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0263bf1cd36632031eb3081cb0",
+        "verified": true,
+        "oembedTitle": "Titanium (feat. Sia)"
+      },
+      {
+        "uri": "spotify:track:2vOymVk9Y21PqXdxpcUbD9",
+        "url": "https://open.spotify.com/track/2vOymVk9Y21PqXdxpcUbD9",
+        "type": "track",
+        "title": "Fight Song",
+        "creator": "Rachel Platten",
+        "duration": "3 min",
+        "durationSeconds": 204,
+        "tags": [
+          "confidence",
+          "self-belief",
+          "courage",
+          "self-validation"
+        ],
+        "why": "A confidence song when a spoken episode is not the pick.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab6742d3000052b76a7caefa6839da31277b1a97",
+        "verified": true,
+        "oembedTitle": "Fight Song"
+      },
+      {
+        "uri": "spotify:track:3XSczvk4MRteOw4Yx3lqMU",
+        "url": "https://open.spotify.com/track/3XSczvk4MRteOw4Yx3lqMU",
+        "type": "track",
+        "title": "Roar",
+        "creator": "Katy Perry",
+        "duration": "3 min",
+        "durationSeconds": 223,
+        "tags": [
+          "confidence",
+          "self-belief",
+          "mental-toughness",
+          "self-validation"
+        ],
+        "why": "An upbeat song for belief before the first ball.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0271c06d9d1bb7309f4128a7bf",
+        "verified": true,
+        "oembedTitle": "Roar"
+      }
+    ],
+    "Self-belief": [
+      {
+        "uri": "spotify:episode:1Z52pNHggbBEqmjk6o4DaC",
+        "url": "https://open.spotify.com/episode/1Z52pNHggbBEqmjk6o4DaC",
+        "type": "episode",
+        "title": "Building Confidence on the Course [Episode 21]",
+        "creator": "The Golf Mindset",
+        "duration": "27 min",
+        "durationSeconds": 1620,
+        "startSeconds": 0,
+        "tags": [
+          "confidence",
+          "self-belief"
+        ],
+        "why": "A golf episode on building confidence from preparation. Start at the beginning.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1fe6e1779170475b01b818cbdf",
+        "verified": true,
+        "oembedTitle": "Building Confidence on the Course [Episode 21]"
+      },
+      {
+        "uri": "spotify:episode:6POZdOsLu2ct6J1k4eRc74",
+        "url": "https://open.spotify.com/episode/6POZdOsLu2ct6J1k4eRc74",
+        "type": "episode",
+        "title": "306: Karl Morris - Why Golfers Struggle to Build True Confidence",
+        "creator": "The Mental Golf Show",
+        "duration": "53 min",
+        "durationSeconds": 3180,
+        "startSeconds": 0,
+        "tags": [
+          "confidence",
+          "self-belief"
+        ],
+        "why": "Karl Morris on why golf confidence has to be built. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "306: Karl Morris - Why Golfers Struggle to Build True Confidence"
+      },
+      {
+        "uri": "spotify:episode:4WdimfT38YezkDb7NjM9iv",
+        "url": "https://open.spotify.com/episode/4WdimfT38YezkDb7NjM9iv",
+        "type": "episode",
+        "title": "284: Jeff Troesch - Great Golf Requires Imbalance, Confidence is Overrated, and How to Think Like a Better Golfer",
+        "creator": "The Mental Golf Show",
+        "duration": "15 min",
+        "durationSeconds": 900,
+        "startSeconds": 0,
+        "tags": [
+          "confidence",
+          "commitment"
+        ],
+        "why": "A golf episode on confidence and how a better golfer thinks.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "284: Jeff Troesch - Great Golf Requires Imbalance, Confidence is Overrated, and How to Think Like a Better Golfer"
+      },
+      {
+        "uri": "spotify:episode:1FBh90T8qeb73uU2VGbndF",
+        "url": "https://open.spotify.com/episode/1FBh90T8qeb73uU2VGbndF",
+        "type": "episode",
+        "title": "237: Jon Schram - Clutch, Flow, and Golf Confidence vs. Delusion",
+        "creator": "The Mental Golf Show",
+        "duration": "9 min",
+        "durationSeconds": 540,
+        "startSeconds": 0,
+        "tags": [
+          "confidence",
+          "self-belief"
+        ],
+        "why": "Clutch, flow, and golf confidence versus delusion.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "237: Jon Schram - Clutch, Flow, and Golf Confidence vs. Delusion"
+      },
+      {
+        "uri": "spotify:episode:0KtW9sucuWNRvw7h20r4gA",
+        "url": "https://open.spotify.com/episode/0KtW9sucuWNRvw7h20r4gA",
+        "type": "episode",
+        "title": "314: The Ultimate Guide to Practicing Well (and Build Real Confidence)",
+        "creator": "The Mental Golf Show",
+        "duration": "4 min",
+        "durationSeconds": 240,
+        "startSeconds": 0,
+        "tags": [
+          "confidence",
+          "habits"
+        ],
+        "why": "Practicing in a way that builds real confidence.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "314: The Ultimate Guide to Practicing Well (and Build Real Confidence)"
+      },
+      {
+        "uri": "spotify:episode:5qTw8Lh6LtCiktagxKvmML",
+        "url": "https://open.spotify.com/episode/5qTw8Lh6LtCiktagxKvmML",
+        "type": "episode",
+        "title": "#46: Dr. Nate Zinsser - Choosing A Confident Mind",
+        "creator": "Counseling and Functional Fitness",
+        "duration": "31 min",
+        "durationSeconds": 1860,
+        "startSeconds": 0,
+        "tags": [
+          "confidence",
+          "self-belief",
+          "mental-toughness"
+        ],
+        "why": "Nate Zinsser on choosing and protecting a confident mind. Start at the beginning.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1fd54b3880762517ff2ce1dd8f",
+        "verified": true,
+        "oembedTitle": "#46: Dr. Nate Zinsser - Choosing A Confident Mind"
+      },
+      {
+        "uri": "spotify:episode:7JmvCDkAmqFn6dN4sJtfim",
+        "url": "https://open.spotify.com/episode/7JmvCDkAmqFn6dN4sJtfim",
+        "type": "episode",
+        "title": "298: Michael Leonard - Why Scared Golfers Never Break Through",
+        "creator": "The Mental Golf Show",
+        "duration": "5 min",
+        "durationSeconds": 300,
+        "startSeconds": 0,
+        "tags": [
+          "courage",
+          "self-belief"
+        ],
+        "why": "Why fear keeps a golfer from committing to the shot.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1faa61add447f8c7d49a7e72b5",
+        "verified": true,
+        "oembedTitle": "298: Michael Leonard - Why Scared Golfers Never Break Through"
+      },
+      {
+        "uri": "spotify:track:0TDLuuLlV54CkRRUOahJb4",
+        "url": "https://open.spotify.com/track/0TDLuuLlV54CkRRUOahJb4",
+        "type": "track",
+        "title": "Titanium (feat. Sia)",
+        "creator": "David Guetta",
+        "duration": "3 min",
+        "durationSeconds": 228,
+        "tags": [
+          "gym",
+          "confidence",
+          "energy",
+          "self-belief"
+        ],
+        "why": "A strong chorus for a confidence or gym moment.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0263bf1cd36632031eb3081cb0",
+        "verified": true,
+        "oembedTitle": "Titanium (feat. Sia)"
+      },
+      {
+        "uri": "spotify:track:2vOymVk9Y21PqXdxpcUbD9",
+        "url": "https://open.spotify.com/track/2vOymVk9Y21PqXdxpcUbD9",
+        "type": "track",
+        "title": "Fight Song",
+        "creator": "Rachel Platten",
+        "duration": "3 min",
+        "durationSeconds": 204,
+        "tags": [
+          "confidence",
+          "self-belief",
+          "courage",
+          "self-validation"
+        ],
+        "why": "A confidence song when a spoken episode is not the pick.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab6742d3000052b76a7caefa6839da31277b1a97",
+        "verified": true,
+        "oembedTitle": "Fight Song"
+      },
+      {
+        "uri": "spotify:track:3XSczvk4MRteOw4Yx3lqMU",
+        "url": "https://open.spotify.com/track/3XSczvk4MRteOw4Yx3lqMU",
+        "type": "track",
+        "title": "Roar",
+        "creator": "Katy Perry",
+        "duration": "3 min",
+        "durationSeconds": 223,
+        "tags": [
+          "confidence",
+          "self-belief",
+          "mental-toughness",
+          "self-validation"
+        ],
+        "why": "An upbeat song for belief before the first ball.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0271c06d9d1bb7309f4128a7bf",
+        "verified": true,
+        "oembedTitle": "Roar"
+      }
+    ],
+    "Self-validation": [
+      {
+        "uri": "spotify:episode:0b2DDF0BaHnGFFkkliaSn6",
+        "url": "https://open.spotify.com/episode/0b2DDF0BaHnGFFkkliaSn6",
+        "type": "episode",
+        "title": "Stop Chasing “I’ll Be Happy When”: Golf’s Most Dangerous Illusion w/ Karl Morris",
+        "creator": "Karl Morris",
+        "duration": "10 min",
+        "durationSeconds": 600,
+        "startSeconds": 0,
+        "tags": [
+          "self-validation"
+        ],
+        "why": "Karl Morris on waiting for a score to feel enough.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f67fa2d06b1f2edc0b1bc209f",
+        "verified": true,
+        "oembedTitle": "Stop Chasing “I’ll Be Happy When”: Golf’s Most Dangerous Illusion w/ Karl Morris"
+      },
+      {
+        "uri": "spotify:episode:7m2XMaZNGTB3rGejznDjVY",
+        "url": "https://open.spotify.com/episode/7m2XMaZNGTB3rGejznDjVY",
+        "type": "episode",
+        "title": "How Long Do You Stay Mad at Yourself – On or Off the Golf Course?",
+        "creator": "The Mental Golf Show",
+        "duration": "13 min",
+        "durationSeconds": 780,
+        "startSeconds": 0,
+        "tags": [
+          "self-validation",
+          "resilience"
+        ],
+        "why": "How long to stay mad at yourself after a miss.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f519d4928c66c9f459ae108aa",
+        "verified": true,
+        "oembedTitle": "How Long Do You Stay Mad at Yourself – On or Off the Golf Course?"
+      },
+      {
+        "uri": "spotify:episode:6tYwYjup6KZ4Na43CUT7HV",
+        "url": "https://open.spotify.com/episode/6tYwYjup6KZ4Na43CUT7HV",
+        "type": "episode",
+        "title": "#499: LFG - LEARN TO LOVE GOLF AGAIN",
+        "creator": "The Mental Golf Show",
+        "duration": "13 min",
+        "durationSeconds": 780,
+        "startSeconds": 0,
+        "tags": [
+          "self-validation",
+          "gratitude"
+        ],
+        "why": "A short episode on learning to love golf again.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fa221e82cce159081f0b8e7ca",
+        "verified": true,
+        "oembedTitle": "#499: LFG - LEARN TO LOVE GOLF AGAIN"
+      },
+      {
+        "uri": "spotify:track:2vOymVk9Y21PqXdxpcUbD9",
+        "url": "https://open.spotify.com/track/2vOymVk9Y21PqXdxpcUbD9",
+        "type": "track",
+        "title": "Fight Song",
+        "creator": "Rachel Platten",
+        "duration": "3 min",
+        "durationSeconds": 204,
+        "tags": [
+          "confidence",
+          "self-belief",
+          "courage",
+          "self-validation"
+        ],
+        "why": "A confidence song when a spoken episode is not the pick.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab6742d3000052b76a7caefa6839da31277b1a97",
+        "verified": true,
+        "oembedTitle": "Fight Song"
+      },
+      {
+        "uri": "spotify:track:3XSczvk4MRteOw4Yx3lqMU",
+        "url": "https://open.spotify.com/track/3XSczvk4MRteOw4Yx3lqMU",
+        "type": "track",
+        "title": "Roar",
+        "creator": "Katy Perry",
+        "duration": "3 min",
+        "durationSeconds": 223,
+        "tags": [
+          "confidence",
+          "self-belief",
+          "mental-toughness",
+          "self-validation"
+        ],
+        "why": "An upbeat song for belief before the first ball.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0271c06d9d1bb7309f4128a7bf",
+        "verified": true,
+        "oembedTitle": "Roar"
+      },
+      {
+        "uri": "spotify:track:2OlRMsKSn8aZQw1rR1Mo5W",
+        "url": "https://open.spotify.com/track/2OlRMsKSn8aZQw1rR1Mo5W",
+        "type": "track",
+        "title": "Brave",
+        "creator": "Sara Bareilles",
+        "duration": "3 min",
+        "durationSeconds": 220,
+        "tags": [
+          "courage",
+          "self-validation"
+        ],
+        "why": "A courage song about saying the honest thing.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02529c0e04e1267733aefc94f3",
+        "verified": true,
+        "oembedTitle": "Brave"
+      }
+    ],
+    "Courage and acceptance": [
+      {
+        "uri": "spotify:episode:7JmvCDkAmqFn6dN4sJtfim",
+        "url": "https://open.spotify.com/episode/7JmvCDkAmqFn6dN4sJtfim",
+        "type": "episode",
+        "title": "298: Michael Leonard - Why Scared Golfers Never Break Through",
+        "creator": "The Mental Golf Show",
+        "duration": "5 min",
+        "durationSeconds": 300,
+        "startSeconds": 0,
+        "tags": [
+          "courage",
+          "self-belief"
+        ],
+        "why": "Why fear keeps a golfer from committing to the shot.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1faa61add447f8c7d49a7e72b5",
+        "verified": true,
+        "oembedTitle": "298: Michael Leonard - Why Scared Golfers Never Break Through"
+      },
+      {
+        "uri": "spotify:episode:6i4LSc9ylSh1UzsxNNwYQF",
+        "url": "https://open.spotify.com/episode/6i4LSc9ylSh1UzsxNNwYQF",
+        "type": "episode",
+        "title": "214: How to Commit to a Golf Shot",
+        "creator": "The Mental Golf Show",
+        "duration": "10 min",
+        "durationSeconds": 600,
+        "startSeconds": 0,
+        "tags": [
+          "commitment",
+          "tournament",
+          "courage"
+        ],
+        "why": "Commitment between choosing a target and hitting the shot.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "214: How to Commit to a Golf Shot"
+      },
+      {
+        "uri": "spotify:episode:2S7yrej5louhHrLWD4rTEF",
+        "url": "https://open.spotify.com/episode/2S7yrej5louhHrLWD4rTEF",
+        "type": "episode",
+        "title": "245: Jim Waldron - Guaranteed Yips Cure, Radical Acceptance, Willingness to Suffer, and Eliminating Fear",
+        "creator": "The Mental Golf Show",
+        "duration": "13 min",
+        "durationSeconds": 780,
+        "startSeconds": 0,
+        "tags": [
+          "courage",
+          "mental-toughness"
+        ],
+        "why": "Radical acceptance and eliminating fear.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "245: Jim Waldron - Guaranteed Yips Cure, Radical Acceptance, Willingness to Suffer, and Eliminating Fear"
+      },
+      {
+        "uri": "spotify:episode:3ZMRRIJHLBV3zyOGLmu21S",
+        "url": "https://open.spotify.com/episode/3ZMRRIJHLBV3zyOGLmu21S",
+        "type": "episode",
+        "title": "274: How to Play Fearless Golf",
+        "creator": "The Mental Golf Show",
+        "duration": "22 min",
+        "durationSeconds": 1320,
+        "startSeconds": 0,
+        "tags": [
+          "courage",
+          "mental-toughness"
+        ],
+        "why": "How to play fearless golf.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "274: How to Play Fearless Golf"
+      },
+      {
+        "uri": "spotify:episode:5VOE3TBW6rLH3yl9JBKaut",
+        "url": "https://open.spotify.com/episode/5VOE3TBW6rLH3yl9JBKaut",
+        "type": "episode",
+        "title": "232. WHY YOUR BEST GOLF DISAPPEARS UNDER PRESSURE",
+        "creator": "The Golfing Mind",
+        "duration": "35 min",
+        "durationSeconds": 2100,
+        "startSeconds": 0,
+        "tags": [
+          "mental-toughness",
+          "courage"
+        ],
+        "why": "Why golf disappears under pressure, and how to reset. Start at the beginning.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1fe394e04c3311439c5810d4e7",
+        "verified": true,
+        "oembedTitle": "232. WHY YOUR BEST GOLF DISAPPEARS UNDER PRESSURE"
+      },
+      {
+        "uri": "spotify:episode:3pRpLhzgwlv9Z8rkC9Z1H4",
+        "url": "https://open.spotify.com/episode/3pRpLhzgwlv9Z8rkC9Z1H4",
+        "type": "episode",
+        "title": "\"Finish Like a Boss\" How to Play Golf Without Fear or Confusion with Greg Jones",
+        "creator": "Greg Jones",
+        "duration": "57 min",
+        "durationSeconds": 3420,
+        "startSeconds": 0,
+        "tags": [
+          "closing",
+          "courage"
+        ],
+        "why": "How to finish a round without fear or confusion. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f5401cff7cf280f2fec04c52c",
+        "verified": true,
+        "oembedTitle": "\"Finish Like a Boss\" How to Play Golf Without Fear or Confusion with Greg Jones"
+      },
+      {
+        "uri": "spotify:track:2vOymVk9Y21PqXdxpcUbD9",
+        "url": "https://open.spotify.com/track/2vOymVk9Y21PqXdxpcUbD9",
+        "type": "track",
+        "title": "Fight Song",
+        "creator": "Rachel Platten",
+        "duration": "3 min",
+        "durationSeconds": 204,
+        "tags": [
+          "confidence",
+          "self-belief",
+          "courage",
+          "self-validation"
+        ],
+        "why": "A confidence song when a spoken episode is not the pick.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab6742d3000052b76a7caefa6839da31277b1a97",
+        "verified": true,
+        "oembedTitle": "Fight Song"
+      },
+      {
+        "uri": "spotify:track:2OlRMsKSn8aZQw1rR1Mo5W",
+        "url": "https://open.spotify.com/track/2OlRMsKSn8aZQw1rR1Mo5W",
+        "type": "track",
+        "title": "Brave",
+        "creator": "Sara Bareilles",
+        "duration": "3 min",
+        "durationSeconds": 220,
+        "tags": [
+          "courage",
+          "self-validation"
+        ],
+        "why": "A courage song about saying the honest thing.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02529c0e04e1267733aefc94f3",
+        "verified": true,
+        "oembedTitle": "Brave"
+      },
+      {
+        "uri": "spotify:playlist:37i9dQZF1DX4fpCWaHOned",
+        "url": "https://open.spotify.com/playlist/37i9dQZF1DX4fpCWaHOned",
+        "type": "playlist",
+        "title": "Confidence Boost",
+        "creator": "Spotify",
+        "duration": "Playlist",
+        "durationSeconds": 0,
+        "tags": [
+          "confidence",
+          "self-belief",
+          "preround",
+          "closing",
+          "courage"
+        ],
+        "why": "Confidence playlist as the music option for a belief card.",
+        "artwork": "https://i.scdn.co/image/ab67706f000000027c3fb6b72402c7980d78fc9d",
+        "verified": true,
+        "oembedTitle": "Confidence Boost"
+      }
+    ],
+    "Resilience": [
+      {
+        "uri": "spotify:episode:5raaJy56sqkMyKf9eyb4HK",
+        "url": "https://open.spotify.com/episode/5raaJy56sqkMyKf9eyb4HK",
+        "type": "episode",
+        "title": "206: How to Quickly Refocus On the Course",
+        "creator": "The Mental Golf Show",
+        "duration": "31 min",
+        "durationSeconds": 1860,
+        "startSeconds": 0,
+        "tags": [
+          "focus",
+          "resilience"
+        ],
+        "why": "A practical reset for the next shot. Start at the beginning.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "206: How to Quickly Refocus On the Course"
+      },
+      {
+        "uri": "spotify:episode:0g1IEjBwGotbLaWJgWdaRA",
+        "url": "https://open.spotify.com/episode/0g1IEjBwGotbLaWJgWdaRA",
+        "type": "episode",
+        "title": "The Psychology of Resilience | Derek Hough - From The Vault",
+        "creator": "Finding Mastery",
+        "duration": "26 min",
+        "durationSeconds": 1560,
+        "startSeconds": 0,
+        "tags": [
+          "resilience",
+          "mental-toughness"
+        ],
+        "why": "The psychology of resilience. Start at the beginning.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab6772ab000015be3fbfd533f7d1ff99d6fe5c14",
+        "verified": true,
+        "oembedTitle": "The Psychology of Resilience | Derek Hough - From The Vault"
+      },
+      {
+        "uri": "spotify:episode:20CMi6xUeTwcjQYTwlHxcT",
+        "url": "https://open.spotify.com/episode/20CMi6xUeTwcjQYTwlHxcT",
+        "type": "episode",
+        "title": "318: How to Stop One Bad Shot From Becoming Three Bad Holes",
+        "creator": "The Mental Golf Show",
+        "duration": "23 min",
+        "durationSeconds": 1380,
+        "startSeconds": 0,
+        "tags": [
+          "resilience",
+          "closing"
+        ],
+        "why": "Stop one bad shot from becoming three bad holes.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "318: How to Stop One Bad Shot From Becoming Three Bad Holes"
+      },
+      {
+        "uri": "spotify:episode:3fdc8If0VCWkiO5zQjQTlF",
+        "url": "https://open.spotify.com/episode/3fdc8If0VCWkiO5zQjQTlF",
+        "type": "episode",
+        "title": "307: The Feel Fix: What to Do When Your Round Starts Going Bad",
+        "creator": "The Mental Golf Show",
+        "duration": "22 min",
+        "durationSeconds": 1320,
+        "startSeconds": 0,
+        "tags": [
+          "resilience",
+          "adaptability"
+        ],
+        "why": "What to do when the round starts going bad.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "307: The Feel Fix: What to Do When Your Round Starts Going Bad"
+      },
+      {
+        "uri": "spotify:episode:4o0kddQCIaANo4UXrqmMIJ",
+        "url": "https://open.spotify.com/episode/4o0kddQCIaANo4UXrqmMIJ",
+        "type": "episode",
+        "title": "S3 Ep. 128: Winter Is Coming: How to Stay Consistent When It's Dark and Cold at 5PM",
+        "creator": "The Mental Golf Show",
+        "duration": "4 min",
+        "durationSeconds": 240,
+        "startSeconds": 0,
+        "tags": [
+          "habits",
+          "resilience"
+        ],
+        "why": "How to stay consistent when conditions change.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab6772ab000015be9e389a7d501c5f607a5b5293",
+        "verified": true,
+        "oembedTitle": "S3 Ep. 128: Winter Is Coming: How to Stay Consistent When It's Dark and Cold at 5PM"
+      },
+      {
+        "uri": "spotify:episode:7m2XMaZNGTB3rGejznDjVY",
+        "url": "https://open.spotify.com/episode/7m2XMaZNGTB3rGejznDjVY",
+        "type": "episode",
+        "title": "How Long Do You Stay Mad at Yourself – On or Off the Golf Course?",
+        "creator": "The Mental Golf Show",
+        "duration": "13 min",
+        "durationSeconds": 780,
+        "startSeconds": 0,
+        "tags": [
+          "self-validation",
+          "resilience"
+        ],
+        "why": "How long to stay mad at yourself after a miss.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f519d4928c66c9f459ae108aa",
+        "verified": true,
+        "oembedTitle": "How Long Do You Stay Mad at Yourself – On or Off the Golf Course?"
+      },
+      {
+        "uri": "spotify:episode:4Ddv7c3zyl2mtJ7HeDbdzY",
+        "url": "https://open.spotify.com/episode/4Ddv7c3zyl2mtJ7HeDbdzY",
+        "type": "episode",
+        "title": "Why Your Worst Golf Is 90% Mental w/ Jared Tendler",
+        "creator": "The Mental Golf Show",
+        "duration": "10 min",
+        "durationSeconds": 600,
+        "startSeconds": 0,
+        "tags": [
+          "resilience",
+          "mental-toughness"
+        ],
+        "why": "Jared Tendler on why the worst golf is mental.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f67fa2d06b1f2edc0b1bc209f",
+        "verified": true,
+        "oembedTitle": "Why Your Worst Golf Is 90% Mental w/ Jared Tendler"
+      },
+      {
+        "uri": "spotify:track:35KiiILklye1JRRctaLUb4",
+        "url": "https://open.spotify.com/track/35KiiILklye1JRRctaLUb4",
+        "type": "track",
+        "title": "Holocene",
+        "creator": "Bon Iver",
+        "duration": "5 min",
+        "durationSeconds": 337,
+        "tags": [
+          "recovery",
+          "adaptability",
+          "calm",
+          "resilience"
+        ],
+        "why": "A calm song for adapting and coming down after practice.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024b6b1547455bbecb9f6bba64",
+        "verified": true,
+        "oembedTitle": "Holocene"
+      }
+    ],
+    "Mental toughness": [
+      {
+        "uri": "spotify:episode:5qTw8Lh6LtCiktagxKvmML",
+        "url": "https://open.spotify.com/episode/5qTw8Lh6LtCiktagxKvmML",
+        "type": "episode",
+        "title": "#46: Dr. Nate Zinsser - Choosing A Confident Mind",
+        "creator": "Counseling and Functional Fitness",
+        "duration": "31 min",
+        "durationSeconds": 1860,
+        "startSeconds": 0,
+        "tags": [
+          "confidence",
+          "self-belief",
+          "mental-toughness"
+        ],
+        "why": "Nate Zinsser on choosing and protecting a confident mind. Start at the beginning.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1fd54b3880762517ff2ce1dd8f",
+        "verified": true,
+        "oembedTitle": "#46: Dr. Nate Zinsser - Choosing A Confident Mind"
+      },
+      {
+        "uri": "spotify:episode:0g1IEjBwGotbLaWJgWdaRA",
+        "url": "https://open.spotify.com/episode/0g1IEjBwGotbLaWJgWdaRA",
+        "type": "episode",
+        "title": "The Psychology of Resilience | Derek Hough - From The Vault",
+        "creator": "Finding Mastery",
+        "duration": "26 min",
+        "durationSeconds": 1560,
+        "startSeconds": 0,
+        "tags": [
+          "resilience",
+          "mental-toughness"
+        ],
+        "why": "The psychology of resilience. Start at the beginning.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab6772ab000015be3fbfd533f7d1ff99d6fe5c14",
+        "verified": true,
+        "oembedTitle": "The Psychology of Resilience | Derek Hough - From The Vault"
+      },
+      {
+        "uri": "spotify:episode:2S7yrej5louhHrLWD4rTEF",
+        "url": "https://open.spotify.com/episode/2S7yrej5louhHrLWD4rTEF",
+        "type": "episode",
+        "title": "245: Jim Waldron - Guaranteed Yips Cure, Radical Acceptance, Willingness to Suffer, and Eliminating Fear",
+        "creator": "The Mental Golf Show",
+        "duration": "13 min",
+        "durationSeconds": 780,
+        "startSeconds": 0,
+        "tags": [
+          "courage",
+          "mental-toughness"
+        ],
+        "why": "Radical acceptance and eliminating fear.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "245: Jim Waldron - Guaranteed Yips Cure, Radical Acceptance, Willingness to Suffer, and Eliminating Fear"
+      },
+      {
+        "uri": "spotify:episode:3ZMRRIJHLBV3zyOGLmu21S",
+        "url": "https://open.spotify.com/episode/3ZMRRIJHLBV3zyOGLmu21S",
+        "type": "episode",
+        "title": "274: How to Play Fearless Golf",
+        "creator": "The Mental Golf Show",
+        "duration": "22 min",
+        "durationSeconds": 1320,
+        "startSeconds": 0,
+        "tags": [
+          "courage",
+          "mental-toughness"
+        ],
+        "why": "How to play fearless golf.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "274: How to Play Fearless Golf"
+      },
+      {
+        "uri": "spotify:episode:2lwaC2D7qYhJaO2SwIXm9W",
+        "url": "https://open.spotify.com/episode/2lwaC2D7qYhJaO2SwIXm9W",
+        "type": "episode",
+        "title": "304: Jim Waldron - Stop Fighting Your Thoughts: A Better Way to Play Under Pressure",
+        "creator": "The Mental Golf Show",
+        "duration": "20 min",
+        "durationSeconds": 1200,
+        "startSeconds": 0,
+        "tags": [
+          "mental-toughness",
+          "focus"
+        ],
+        "why": "A better way to play under pressure.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "304: Jim Waldron - Stop Fighting Your Thoughts: A Better Way to Play Under Pressure"
+      },
+      {
+        "uri": "spotify:episode:5VOE3TBW6rLH3yl9JBKaut",
+        "url": "https://open.spotify.com/episode/5VOE3TBW6rLH3yl9JBKaut",
+        "type": "episode",
+        "title": "232. WHY YOUR BEST GOLF DISAPPEARS UNDER PRESSURE",
+        "creator": "The Golfing Mind",
+        "duration": "35 min",
+        "durationSeconds": 2100,
+        "startSeconds": 0,
+        "tags": [
+          "mental-toughness",
+          "courage"
+        ],
+        "why": "Why golf disappears under pressure, and how to reset. Start at the beginning.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1fe394e04c3311439c5810d4e7",
+        "verified": true,
+        "oembedTitle": "232. WHY YOUR BEST GOLF DISAPPEARS UNDER PRESSURE"
+      },
+      {
+        "uri": "spotify:track:0pqnGHJpmpxLKifKRmU6WP",
+        "url": "https://open.spotify.com/track/0pqnGHJpmpxLKifKRmU6WP",
+        "type": "track",
+        "title": "Believer",
+        "creator": "Imagine Dragons",
+        "duration": "3 min",
+        "durationSeconds": 204,
+        "tags": [
+          "gym",
+          "energy",
+          "mental-toughness"
+        ],
+        "why": "Driving tempo for the working sets.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e025675e83f707f1d7271e5cf8a",
+        "verified": true,
+        "oembedTitle": "Believer"
+      },
+      {
+        "uri": "spotify:track:3XSczvk4MRteOw4Yx3lqMU",
+        "url": "https://open.spotify.com/track/3XSczvk4MRteOw4Yx3lqMU",
+        "type": "track",
+        "title": "Roar",
+        "creator": "Katy Perry",
+        "duration": "3 min",
+        "durationSeconds": 223,
+        "tags": [
+          "confidence",
+          "self-belief",
+          "mental-toughness",
+          "self-validation"
+        ],
+        "why": "An upbeat song for belief before the first ball.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0271c06d9d1bb7309f4128a7bf",
+        "verified": true,
+        "oembedTitle": "Roar"
+      },
+      {
+        "uri": "spotify:track:7wMq5n8mYSKlQIGECKUgTX",
+        "url": "https://open.spotify.com/track/7wMq5n8mYSKlQIGECKUgTX",
+        "type": "track",
+        "title": "Hall of Fame (feat. will.i.am)",
+        "creator": "The Script",
+        "duration": "3 min",
+        "durationSeconds": 202,
+        "tags": [
+          "closing",
+          "mental-toughness",
+          "preround"
+        ],
+        "why": "A competitive song for closing and pre-round energy.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e022e3049fef96abebf336b7366",
+        "verified": true,
+        "oembedTitle": "Hall of Fame (feat. will.i.am)"
+      }
+    ],
+    "Focus and present moment awareness": [
+      {
+        "uri": "spotify:episode:5raaJy56sqkMyKf9eyb4HK",
+        "url": "https://open.spotify.com/episode/5raaJy56sqkMyKf9eyb4HK",
+        "type": "episode",
+        "title": "206: How to Quickly Refocus On the Course",
+        "creator": "The Mental Golf Show",
+        "duration": "31 min",
+        "durationSeconds": 1860,
+        "startSeconds": 0,
+        "tags": [
+          "focus",
+          "resilience"
+        ],
+        "why": "A practical reset for the next shot. Start at the beginning.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "206: How to Quickly Refocus On the Course"
+      },
+      {
+        "uri": "spotify:episode:3xqrPCesn8Soal1MsMyzyM",
+        "url": "https://open.spotify.com/episode/3xqrPCesn8Soal1MsMyzyM",
+        "type": "episode",
+        "title": "316: How Do You Stop Having a Million Swing Thoughts Over the Ball?",
+        "creator": "The Mental Golf Show",
+        "duration": "26 min",
+        "durationSeconds": 1560,
+        "startSeconds": 0,
+        "tags": [
+          "focus",
+          "commitment"
+        ],
+        "why": "How to stop stacking swing thoughts over the ball. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "316: How Do You Stop Having a Million Swing Thoughts Over the Ball?"
+      },
+      {
+        "uri": "spotify:episode:7gWsqWOCYy0k7pw4KcAVTp",
+        "url": "https://open.spotify.com/episode/7gWsqWOCYy0k7pw4KcAVTp",
+        "type": "episode",
+        "title": "#516: LFG - FIND FOCUS AGAIN",
+        "creator": "The Mental Golf Show",
+        "duration": "7 min",
+        "durationSeconds": 420,
+        "startSeconds": 0,
+        "tags": [
+          "focus"
+        ],
+        "why": "A short episode on finding focus again.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fa221e82cce159081f0b8e7ca",
+        "verified": true,
+        "oembedTitle": "#516: LFG - FIND FOCUS AGAIN"
+      },
+      {
+        "uri": "spotify:episode:62LlVurL2ldQqFJWHufPbM",
+        "url": "https://open.spotify.com/episode/62LlVurL2ldQqFJWHufPbM",
+        "type": "episode",
+        "title": "The MAGIC of just OBSERVING your BREATHING – JS Legare #393",
+        "creator": "Mind Caddie",
+        "duration": "47 min",
+        "durationSeconds": 2820,
+        "startSeconds": 0,
+        "tags": [
+          "focus",
+          "recovery"
+        ],
+        "why": "A breathing episode for settling attention. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fee04a3ebcd58e78774e121b3",
+        "verified": true,
+        "oembedTitle": "The MAGIC of just OBSERVING your BREATHING – JS Legare #393"
+      },
+      {
+        "uri": "spotify:episode:2lwaC2D7qYhJaO2SwIXm9W",
+        "url": "https://open.spotify.com/episode/2lwaC2D7qYhJaO2SwIXm9W",
+        "type": "episode",
+        "title": "304: Jim Waldron - Stop Fighting Your Thoughts: A Better Way to Play Under Pressure",
+        "creator": "The Mental Golf Show",
+        "duration": "20 min",
+        "durationSeconds": 1200,
+        "startSeconds": 0,
+        "tags": [
+          "mental-toughness",
+          "focus"
+        ],
+        "why": "A better way to play under pressure.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "304: Jim Waldron - Stop Fighting Your Thoughts: A Better Way to Play Under Pressure"
+      },
+      {
+        "uri": "spotify:episode:4b9Weet4Dan7vhEtve9amp",
+        "url": "https://open.spotify.com/episode/4b9Weet4Dan7vhEtve9amp",
+        "type": "episode",
+        "title": "Think better to play better - an exclusive from a world class Sports Psychologist, Martin Perry",
+        "creator": "The Only Way Is Golf",
+        "duration": "58 min",
+        "durationSeconds": 3480,
+        "startSeconds": 0,
+        "tags": [
+          "mental-toughness",
+          "focus"
+        ],
+        "why": "A sports psychologist on thinking better to play better. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fe8093f7d80a266bcd90d4fb5",
+        "verified": true,
+        "oembedTitle": "Think better to play better - an exclusive from a world class Sports Psychologist, Martin Perry"
+      },
+      {
+        "uri": "spotify:track:2Fxmhks0bxGSBdJ92vM42m",
+        "url": "https://open.spotify.com/track/2Fxmhks0bxGSBdJ92vM42m",
+        "type": "track",
+        "title": "bad guy",
+        "creator": "Billie Eilish",
+        "duration": "3 min",
+        "durationSeconds": 194,
+        "tags": [
+          "preround",
+          "focus",
+          "commitment"
+        ],
+        "why": "A focused pre-round track with a steady groove.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0250a3147b4edd7701a876c6ce",
+        "verified": true,
+        "oembedTitle": "bad guy"
+      },
+      {
+        "uri": "spotify:track:6kkwzB6hXLIONkEk9JciA6",
+        "url": "https://open.spotify.com/track/6kkwzB6hXLIONkEk9JciA6",
+        "type": "track",
+        "title": "Weightless",
+        "creator": "Marconi Union",
+        "duration": "8 min",
+        "durationSeconds": 480,
+        "tags": [
+          "recovery",
+          "sleep",
+          "calm",
+          "focus",
+          "adaptability"
+        ],
+        "why": "A slow ambient track for recovery, sleep, or a focus reset.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f399efa20097105e9db88560",
+        "verified": true,
+        "oembedTitle": "Weightless"
+      },
+      {
+        "uri": "spotify:playlist:37i9dQZF1DWZeKCadgRdKQ",
+        "url": "https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ",
+        "type": "playlist",
+        "title": "Deep Focus",
+        "creator": "Spotify",
+        "duration": "Playlist",
+        "durationSeconds": 0,
+        "tags": [
+          "focus",
+          "commitment",
+          "tournament",
+          "habits"
+        ],
+        "why": "Focus playlist for a present-moment or commitment card.",
+        "artwork": "https://i.scdn.co/image/ab67706f000000026020f2f6476db518ef747da4",
+        "verified": true,
+        "oembedTitle": "Deep Focus"
+      }
+    ],
+    "Commitment and trust": [
+      {
+        "uri": "spotify:episode:4WdimfT38YezkDb7NjM9iv",
+        "url": "https://open.spotify.com/episode/4WdimfT38YezkDb7NjM9iv",
+        "type": "episode",
+        "title": "284: Jeff Troesch - Great Golf Requires Imbalance, Confidence is Overrated, and How to Think Like a Better Golfer",
+        "creator": "The Mental Golf Show",
+        "duration": "15 min",
+        "durationSeconds": 900,
+        "startSeconds": 0,
+        "tags": [
+          "confidence",
+          "commitment"
+        ],
+        "why": "A golf episode on confidence and how a better golfer thinks.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "284: Jeff Troesch - Great Golf Requires Imbalance, Confidence is Overrated, and How to Think Like a Better Golfer"
+      },
+      {
+        "uri": "spotify:episode:6i4LSc9ylSh1UzsxNNwYQF",
+        "url": "https://open.spotify.com/episode/6i4LSc9ylSh1UzsxNNwYQF",
+        "type": "episode",
+        "title": "214: How to Commit to a Golf Shot",
+        "creator": "The Mental Golf Show",
+        "duration": "10 min",
+        "durationSeconds": 600,
+        "startSeconds": 0,
+        "tags": [
+          "commitment",
+          "tournament",
+          "courage"
+        ],
+        "why": "Commitment between choosing a target and hitting the shot.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "214: How to Commit to a Golf Shot"
+      },
+      {
+        "uri": "spotify:episode:3xqrPCesn8Soal1MsMyzyM",
+        "url": "https://open.spotify.com/episode/3xqrPCesn8Soal1MsMyzyM",
+        "type": "episode",
+        "title": "316: How Do You Stop Having a Million Swing Thoughts Over the Ball?",
+        "creator": "The Mental Golf Show",
+        "duration": "26 min",
+        "durationSeconds": 1560,
+        "startSeconds": 0,
+        "tags": [
+          "focus",
+          "commitment"
+        ],
+        "why": "How to stop stacking swing thoughts over the ball. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "316: How Do You Stop Having a Million Swing Thoughts Over the Ball?"
+      },
+      {
+        "uri": "spotify:episode:29xFe4dWZD4nZkXFJYM5Xy",
+        "url": "https://open.spotify.com/episode/29xFe4dWZD4nZkXFJYM5Xy",
+        "type": "episode",
+        "title": "EP#50 The Pre-Shot Routine — building rituals for consistency⛳🧠🎙️",
+        "creator": "Positive Golf Mindset",
+        "duration": "19 min",
+        "durationSeconds": 1140,
+        "startSeconds": 0,
+        "tags": [
+          "tournament",
+          "habits",
+          "commitment",
+          "preround"
+        ],
+        "why": "Building a repeatable pre-shot routine.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f5e09ec718fb8aa60fb9ce5ec",
+        "verified": true,
+        "oembedTitle": "EP#50 The Pre-Shot Routine — building rituals for consistency⛳🧠🎙️"
+      },
+      {
+        "uri": "spotify:episode:0Ruo6XrCsysdvIUub2m5Xa",
+        "url": "https://open.spotify.com/episode/0Ruo6XrCsysdvIUub2m5Xa",
+        "type": "episode",
+        "title": "249: How to Play Golf Like Scottie Scheffler",
+        "creator": "The Mental Golf Show",
+        "duration": "26 min",
+        "durationSeconds": 1560,
+        "startSeconds": 0,
+        "tags": [
+          "commitment",
+          "closing",
+          "tournament"
+        ],
+        "why": "Scheffler's mentality, including commitment and closing. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "249: How to Play Golf Like Scottie Scheffler"
+      },
+      {
+        "uri": "spotify:track:2Fxmhks0bxGSBdJ92vM42m",
+        "url": "https://open.spotify.com/track/2Fxmhks0bxGSBdJ92vM42m",
+        "type": "track",
+        "title": "bad guy",
+        "creator": "Billie Eilish",
+        "duration": "3 min",
+        "durationSeconds": 194,
+        "tags": [
+          "preround",
+          "focus",
+          "commitment"
+        ],
+        "why": "A focused pre-round track with a steady groove.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0250a3147b4edd7701a876c6ce",
+        "verified": true,
+        "oembedTitle": "bad guy"
+      },
+      {
+        "uri": "spotify:playlist:37i9dQZF1DWZeKCadgRdKQ",
+        "url": "https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ",
+        "type": "playlist",
+        "title": "Deep Focus",
+        "creator": "Spotify",
+        "duration": "Playlist",
+        "durationSeconds": 0,
+        "tags": [
+          "focus",
+          "commitment",
+          "tournament",
+          "habits"
+        ],
+        "why": "Focus playlist for a present-moment or commitment card.",
+        "artwork": "https://i.scdn.co/image/ab67706f000000026020f2f6476db518ef747da4",
+        "verified": true,
+        "oembedTitle": "Deep Focus"
+      }
+    ],
+    "Faith and gratitude": [
+      {
+        "uri": "spotify:episode:0XwdceRgUN4DGO8IhyonJQ",
+        "url": "https://open.spotify.com/episode/0XwdceRgUN4DGO8IhyonJQ",
+        "type": "episode",
+        "title": "210: Karl Morris (part 2) - The Power of Gratitude in Golf",
+        "creator": "The Mental Golf Show",
+        "duration": "39 min",
+        "durationSeconds": 2340,
+        "startSeconds": 0,
+        "tags": [
+          "gratitude"
+        ],
+        "why": "Karl Morris on gratitude in the golf mental game. Start at the beginning.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "210: Karl Morris (part 2) - The Power of Gratitude in Golf"
+      },
+      {
+        "uri": "spotify:episode:7vptFDpuJkcuMb5ADkmVMe",
+        "url": "https://open.spotify.com/episode/7vptFDpuJkcuMb5ADkmVMe",
+        "type": "episode",
+        "title": "Dr. Joe Dispenza | Before Bed Gratitude – Guided Meditation For Healing & Abundance",
+        "creator": "Inner Light",
+        "duration": "16 min",
+        "durationSeconds": 960,
+        "startSeconds": 0,
+        "tags": [
+          "gratitude",
+          "sleep"
+        ],
+        "why": "A bedtime gratitude practice.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fed8a5be31002e6bc70632e76",
+        "verified": true,
+        "oembedTitle": "Dr. Joe Dispenza | Before Bed Gratitude – Guided Meditation For Healing & Abundance"
+      },
+      {
+        "uri": "spotify:episode:02bGnxrExpIka3xeG7utKa",
+        "url": "https://open.spotify.com/episode/02bGnxrExpIka3xeG7utKa",
+        "type": "episode",
+        "title": "Guided Gratitude Sleep Meditation - 10 minutes",
+        "creator": "Calm Mind Mindfulness Meditations",
+        "duration": "10 min",
+        "durationSeconds": 600,
+        "startSeconds": 0,
+        "tags": [
+          "gratitude",
+          "sleep"
+        ],
+        "why": "A short gratitude practice for the end of the day.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fd46252b2fc427fa94102d2e8",
+        "verified": true,
+        "oembedTitle": "Guided Gratitude Sleep Meditation - 10 minutes"
+      },
+      {
+        "uri": "spotify:episode:5hbgGGIGaUL32BKxUmh76U",
+        "url": "https://open.spotify.com/episode/5hbgGGIGaUL32BKxUmh76U",
+        "type": "episode",
+        "title": "Happiness Break: A 10-Minute Guided Practice, with Dacher Keltner",
+        "creator": "The Science of Happiness",
+        "duration": "9 min",
+        "durationSeconds": 540,
+        "startSeconds": 0,
+        "tags": [
+          "gratitude"
+        ],
+        "why": "A short practice naming three things you are grateful for.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f6fa373f75e5e2d0d0b87e4eb",
+        "verified": true,
+        "oembedTitle": "Happiness Break: A 10-Minute Guided Practice, with Dacher Keltner"
+      },
+      {
+        "uri": "spotify:episode:6tYwYjup6KZ4Na43CUT7HV",
+        "url": "https://open.spotify.com/episode/6tYwYjup6KZ4Na43CUT7HV",
+        "type": "episode",
+        "title": "#499: LFG - LEARN TO LOVE GOLF AGAIN",
+        "creator": "The Mental Golf Show",
+        "duration": "13 min",
+        "durationSeconds": 780,
+        "startSeconds": 0,
+        "tags": [
+          "self-validation",
+          "gratitude"
+        ],
+        "why": "A short episode on learning to love golf again.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fa221e82cce159081f0b8e7ca",
+        "verified": true,
+        "oembedTitle": "#499: LFG - LEARN TO LOVE GOLF AGAIN"
+      },
+      {
+        "uri": "spotify:track:47ZWr1Nb0PUgmKgyg5JkgO",
+        "url": "https://open.spotify.com/track/47ZWr1Nb0PUgmKgyg5JkgO",
+        "type": "track",
+        "title": "River Flows In You - Original",
+        "creator": "Yiruma",
+        "duration": "3 min",
+        "durationSeconds": 185,
+        "tags": [
+          "recovery",
+          "sleep",
+          "calm",
+          "gratitude"
+        ],
+        "why": "Calm piano for recovery or wind-down.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02aa25a237b7734a5497a809f3",
+        "verified": true,
+        "oembedTitle": "River Flows In You - Original"
+      },
+      {
+        "uri": "spotify:track:0vA4z5twByYaDW5LzdmdI3",
+        "url": "https://open.spotify.com/track/0vA4z5twByYaDW5LzdmdI3",
+        "type": "track",
+        "title": "Clair de Lune, L. 75",
+        "creator": "Claude Debussy",
+        "duration": "4 min",
+        "durationSeconds": 279,
+        "tags": [
+          "recovery",
+          "sleep",
+          "calm",
+          "gratitude",
+          "adaptability"
+        ],
+        "why": "Quiet piano for gratitude, recovery, or sleep.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02febeb16b1860870e20a3535c",
+        "verified": true,
+        "oembedTitle": "Clair de Lune, L. 75"
+      },
+      {
+        "uri": "spotify:track:60nZcImufyMA1MKQY3dcCH",
+        "url": "https://open.spotify.com/track/60nZcImufyMA1MKQY3dcCH",
+        "type": "track",
+        "title": "Happy - From \"Despicable Me 2\"",
+        "creator": "Pharrell Williams",
+        "duration": "3 min",
+        "durationSeconds": 233,
+        "tags": [
+          "gratitude",
+          "habits",
+          "self-validation"
+        ],
+        "why": "A light song for a gratitude or habit card.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e89d2c2a3db129062b3b4e4f",
+        "verified": true,
+        "oembedTitle": "Happy - From \"Despicable Me 2\""
+      }
+    ],
+    "Recovery": [
+      {
+        "uri": "spotify:episode:62LlVurL2ldQqFJWHufPbM",
+        "url": "https://open.spotify.com/episode/62LlVurL2ldQqFJWHufPbM",
+        "type": "episode",
+        "title": "The MAGIC of just OBSERVING your BREATHING – JS Legare #393",
+        "creator": "Mind Caddie",
+        "duration": "47 min",
+        "durationSeconds": 2820,
+        "startSeconds": 0,
+        "tags": [
+          "focus",
+          "recovery"
+        ],
+        "why": "A breathing episode for settling attention. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fee04a3ebcd58e78774e121b3",
+        "verified": true,
+        "oembedTitle": "The MAGIC of just OBSERVING your BREATHING – JS Legare #393"
+      },
+      {
+        "uri": "spotify:episode:5ZZyxE5QRSmrQQI0xJWcDm",
+        "url": "https://open.spotify.com/episode/5ZZyxE5QRSmrQQI0xJWcDm",
+        "type": "episode",
+        "title": "The Psychology of Sleep | Dr Michael Breus - The Sleep Doctor",
+        "creator": "Finding Mastery",
+        "duration": "58 min",
+        "durationSeconds": 3480,
+        "startSeconds": 0,
+        "tags": [
+          "sleep",
+          "recovery"
+        ],
+        "why": "The Sleep Doctor on sleep and performance. Start at the beginning.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab6772ab000015be1927a4f606c8fc3b1f43ec99",
+        "verified": true,
+        "oembedTitle": "The Psychology of Sleep | Dr Michael Breus - The Sleep Doctor"
+      },
+      {
+        "uri": "spotify:episode:6mTbPr632OASZHZqsyXS2h",
+        "url": "https://open.spotify.com/episode/6mTbPr632OASZHZqsyXS2h",
+        "type": "episode",
+        "title": "Fix Your Sleep: The 5 Mistakes Wrecking Your Recovery",
+        "creator": "Live Lean TV",
+        "duration": "10 min",
+        "durationSeconds": 600,
+        "startSeconds": 0,
+        "tags": [
+          "sleep",
+          "recovery"
+        ],
+        "why": "Sleep mistakes that wreck recovery.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fd4649bf3d2ceaa51a73f30b6",
+        "verified": true,
+        "oembedTitle": "Fix Your Sleep: The 5 Mistakes Wrecking Your Recovery"
+      },
+      {
+        "uri": "spotify:episode:4KZaTWL2NmBCiknUCCVZwn",
+        "url": "https://open.spotify.com/episode/4KZaTWL2NmBCiknUCCVZwn",
+        "type": "episode",
+        "title": "20-Minute Guided Deep Sleep Meditation and Body Scan",
+        "creator": "Sadhana",
+        "duration": "20 min",
+        "durationSeconds": 1200,
+        "startSeconds": 0,
+        "tags": [
+          "sleep",
+          "recovery"
+        ],
+        "why": "A body scan for sleep.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f825b5c8c143cc01ab072b374",
+        "verified": true,
+        "oembedTitle": "20-Minute Guided Deep Sleep Meditation and Body Scan"
+      },
+      {
+        "uri": "spotify:episode:3fGhcMCYZ9Ki0ebi8QwFcN",
+        "url": "https://open.spotify.com/episode/3fGhcMCYZ9Ki0ebi8QwFcN",
+        "type": "episode",
+        "title": "15 Minute NSDR for Sleep- Ease Into Sleep Yoga Nidra Meditation",
+        "creator": "Intentionology",
+        "duration": "10 min",
+        "durationSeconds": 600,
+        "startSeconds": 0,
+        "tags": [
+          "sleep",
+          "recovery"
+        ],
+        "why": "A short yoga nidra session for sleep.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f2a3a3f465b2ed611717e71f3",
+        "verified": true,
+        "oembedTitle": "15 Minute NSDR for Sleep- Ease Into Sleep Yoga Nidra Meditation"
+      },
+      {
+        "uri": "spotify:track:47ZWr1Nb0PUgmKgyg5JkgO",
+        "url": "https://open.spotify.com/track/47ZWr1Nb0PUgmKgyg5JkgO",
+        "type": "track",
+        "title": "River Flows In You - Original",
+        "creator": "Yiruma",
+        "duration": "3 min",
+        "durationSeconds": 185,
+        "tags": [
+          "recovery",
+          "sleep",
+          "calm",
+          "gratitude"
+        ],
+        "why": "Calm piano for recovery or wind-down.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02aa25a237b7734a5497a809f3",
+        "verified": true,
+        "oembedTitle": "River Flows In You - Original"
+      },
+      {
+        "uri": "spotify:track:0vA4z5twByYaDW5LzdmdI3",
+        "url": "https://open.spotify.com/track/0vA4z5twByYaDW5LzdmdI3",
+        "type": "track",
+        "title": "Clair de Lune, L. 75",
+        "creator": "Claude Debussy",
+        "duration": "4 min",
+        "durationSeconds": 279,
+        "tags": [
+          "recovery",
+          "sleep",
+          "calm",
+          "gratitude",
+          "adaptability"
+        ],
+        "why": "Quiet piano for gratitude, recovery, or sleep.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02febeb16b1860870e20a3535c",
+        "verified": true,
+        "oembedTitle": "Clair de Lune, L. 75"
+      },
+      {
+        "uri": "spotify:track:6kkwzB6hXLIONkEk9JciA6",
+        "url": "https://open.spotify.com/track/6kkwzB6hXLIONkEk9JciA6",
+        "type": "track",
+        "title": "Weightless",
+        "creator": "Marconi Union",
+        "duration": "8 min",
+        "durationSeconds": 480,
+        "tags": [
+          "recovery",
+          "sleep",
+          "calm",
+          "focus",
+          "adaptability"
+        ],
+        "why": "A slow ambient track for recovery, sleep, or a focus reset.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f399efa20097105e9db88560",
+        "verified": true,
+        "oembedTitle": "Weightless"
+      }
+    ],
+    "Sleep": [
+      {
+        "uri": "spotify:episode:7vptFDpuJkcuMb5ADkmVMe",
+        "url": "https://open.spotify.com/episode/7vptFDpuJkcuMb5ADkmVMe",
+        "type": "episode",
+        "title": "Dr. Joe Dispenza | Before Bed Gratitude – Guided Meditation For Healing & Abundance",
+        "creator": "Inner Light",
+        "duration": "16 min",
+        "durationSeconds": 960,
+        "startSeconds": 0,
+        "tags": [
+          "gratitude",
+          "sleep"
+        ],
+        "why": "A bedtime gratitude practice.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fed8a5be31002e6bc70632e76",
+        "verified": true,
+        "oembedTitle": "Dr. Joe Dispenza | Before Bed Gratitude – Guided Meditation For Healing & Abundance"
+      },
+      {
+        "uri": "spotify:episode:02bGnxrExpIka3xeG7utKa",
+        "url": "https://open.spotify.com/episode/02bGnxrExpIka3xeG7utKa",
+        "type": "episode",
+        "title": "Guided Gratitude Sleep Meditation - 10 minutes",
+        "creator": "Calm Mind Mindfulness Meditations",
+        "duration": "10 min",
+        "durationSeconds": 600,
+        "startSeconds": 0,
+        "tags": [
+          "gratitude",
+          "sleep"
+        ],
+        "why": "A short gratitude practice for the end of the day.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fd46252b2fc427fa94102d2e8",
+        "verified": true,
+        "oembedTitle": "Guided Gratitude Sleep Meditation - 10 minutes"
+      },
+      {
+        "uri": "spotify:episode:5ZZyxE5QRSmrQQI0xJWcDm",
+        "url": "https://open.spotify.com/episode/5ZZyxE5QRSmrQQI0xJWcDm",
+        "type": "episode",
+        "title": "The Psychology of Sleep | Dr Michael Breus - The Sleep Doctor",
+        "creator": "Finding Mastery",
+        "duration": "58 min",
+        "durationSeconds": 3480,
+        "startSeconds": 0,
+        "tags": [
+          "sleep",
+          "recovery"
+        ],
+        "why": "The Sleep Doctor on sleep and performance. Start at the beginning.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab6772ab000015be1927a4f606c8fc3b1f43ec99",
+        "verified": true,
+        "oembedTitle": "The Psychology of Sleep | Dr Michael Breus - The Sleep Doctor"
+      },
+      {
+        "uri": "spotify:episode:6mTbPr632OASZHZqsyXS2h",
+        "url": "https://open.spotify.com/episode/6mTbPr632OASZHZqsyXS2h",
+        "type": "episode",
+        "title": "Fix Your Sleep: The 5 Mistakes Wrecking Your Recovery",
+        "creator": "Live Lean TV",
+        "duration": "10 min",
+        "durationSeconds": 600,
+        "startSeconds": 0,
+        "tags": [
+          "sleep",
+          "recovery"
+        ],
+        "why": "Sleep mistakes that wreck recovery.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fd4649bf3d2ceaa51a73f30b6",
+        "verified": true,
+        "oembedTitle": "Fix Your Sleep: The 5 Mistakes Wrecking Your Recovery"
+      },
+      {
+        "uri": "spotify:episode:4KZaTWL2NmBCiknUCCVZwn",
+        "url": "https://open.spotify.com/episode/4KZaTWL2NmBCiknUCCVZwn",
+        "type": "episode",
+        "title": "20-Minute Guided Deep Sleep Meditation and Body Scan",
+        "creator": "Sadhana",
+        "duration": "20 min",
+        "durationSeconds": 1200,
+        "startSeconds": 0,
+        "tags": [
+          "sleep",
+          "recovery"
+        ],
+        "why": "A body scan for sleep.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f825b5c8c143cc01ab072b374",
+        "verified": true,
+        "oembedTitle": "20-Minute Guided Deep Sleep Meditation and Body Scan"
+      },
+      {
+        "uri": "spotify:episode:3fGhcMCYZ9Ki0ebi8QwFcN",
+        "url": "https://open.spotify.com/episode/3fGhcMCYZ9Ki0ebi8QwFcN",
+        "type": "episode",
+        "title": "15 Minute NSDR for Sleep- Ease Into Sleep Yoga Nidra Meditation",
+        "creator": "Intentionology",
+        "duration": "10 min",
+        "durationSeconds": 600,
+        "startSeconds": 0,
+        "tags": [
+          "sleep",
+          "recovery"
+        ],
+        "why": "A short yoga nidra session for sleep.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f2a3a3f465b2ed611717e71f3",
+        "verified": true,
+        "oembedTitle": "15 Minute NSDR for Sleep- Ease Into Sleep Yoga Nidra Meditation"
+      },
+      {
+        "uri": "spotify:track:47ZWr1Nb0PUgmKgyg5JkgO",
+        "url": "https://open.spotify.com/track/47ZWr1Nb0PUgmKgyg5JkgO",
+        "type": "track",
+        "title": "River Flows In You - Original",
+        "creator": "Yiruma",
+        "duration": "3 min",
+        "durationSeconds": 185,
+        "tags": [
+          "recovery",
+          "sleep",
+          "calm",
+          "gratitude"
+        ],
+        "why": "Calm piano for recovery or wind-down.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02aa25a237b7734a5497a809f3",
+        "verified": true,
+        "oembedTitle": "River Flows In You - Original"
+      },
+      {
+        "uri": "spotify:track:0vA4z5twByYaDW5LzdmdI3",
+        "url": "https://open.spotify.com/track/0vA4z5twByYaDW5LzdmdI3",
+        "type": "track",
+        "title": "Clair de Lune, L. 75",
+        "creator": "Claude Debussy",
+        "duration": "4 min",
+        "durationSeconds": 279,
+        "tags": [
+          "recovery",
+          "sleep",
+          "calm",
+          "gratitude",
+          "adaptability"
+        ],
+        "why": "Quiet piano for gratitude, recovery, or sleep.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02febeb16b1860870e20a3535c",
+        "verified": true,
+        "oembedTitle": "Clair de Lune, L. 75"
+      },
+      {
+        "uri": "spotify:track:6kkwzB6hXLIONkEk9JciA6",
+        "url": "https://open.spotify.com/track/6kkwzB6hXLIONkEk9JciA6",
+        "type": "track",
+        "title": "Weightless",
+        "creator": "Marconi Union",
+        "duration": "8 min",
+        "durationSeconds": 480,
+        "tags": [
+          "recovery",
+          "sleep",
+          "calm",
+          "focus",
+          "adaptability"
+        ],
+        "why": "A slow ambient track for recovery, sleep, or a focus reset.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f399efa20097105e9db88560",
+        "verified": true,
+        "oembedTitle": "Weightless"
+      }
+    ],
+    "Adaptability": [
+      {
+        "uri": "spotify:episode:3fdc8If0VCWkiO5zQjQTlF",
+        "url": "https://open.spotify.com/episode/3fdc8If0VCWkiO5zQjQTlF",
+        "type": "episode",
+        "title": "307: The Feel Fix: What to Do When Your Round Starts Going Bad",
+        "creator": "The Mental Golf Show",
+        "duration": "22 min",
+        "durationSeconds": 1320,
+        "startSeconds": 0,
+        "tags": [
+          "resilience",
+          "adaptability"
+        ],
+        "why": "What to do when the round starts going bad.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "307: The Feel Fix: What to Do When Your Round Starts Going Bad"
+      },
+      {
+        "uri": "spotify:episode:2m68JedcVXdVdAN2d5xs9V",
+        "url": "https://open.spotify.com/episode/2m68JedcVXdVdAN2d5xs9V",
+        "type": "episode",
+        "title": "231. THE UNCERTAINTY ADVANTAGE: WHY NOT KNOWING CAN MAKE YOU A BETTER GOLFER.",
+        "creator": "The Golfing Mind",
+        "duration": "35 min",
+        "durationSeconds": 2100,
+        "startSeconds": 0,
+        "tags": [
+          "adaptability"
+        ],
+        "why": "Why not knowing can make you a better golfer. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fe394e04c3311439c5810d4e7",
+        "verified": true,
+        "oembedTitle": "231. THE UNCERTAINTY ADVANTAGE: WHY NOT KNOWING CAN MAKE YOU A BETTER GOLFER."
+      },
+      {
+        "uri": "spotify:episode:778EhucBopwuG0FTaGn1AQ",
+        "url": "https://open.spotify.com/episode/778EhucBopwuG0FTaGn1AQ",
+        "type": "episode",
+        "title": "223: Gary Christian - Stop Getting in Your Own Way",
+        "creator": "The Mental Golf Show",
+        "duration": "59 min",
+        "durationSeconds": 3540,
+        "startSeconds": 0,
+        "tags": [
+          "adaptability",
+          "habits"
+        ],
+        "why": "Breaking the patterns that keep a golfer stuck. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "223: Gary Christian - Stop Getting in Your Own Way"
+      },
+      {
+        "uri": "spotify:track:0vA4z5twByYaDW5LzdmdI3",
+        "url": "https://open.spotify.com/track/0vA4z5twByYaDW5LzdmdI3",
+        "type": "track",
+        "title": "Clair de Lune, L. 75",
+        "creator": "Claude Debussy",
+        "duration": "4 min",
+        "durationSeconds": 279,
+        "tags": [
+          "recovery",
+          "sleep",
+          "calm",
+          "gratitude",
+          "adaptability"
+        ],
+        "why": "Quiet piano for gratitude, recovery, or sleep.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02febeb16b1860870e20a3535c",
+        "verified": true,
+        "oembedTitle": "Clair de Lune, L. 75"
+      },
+      {
+        "uri": "spotify:track:6kkwzB6hXLIONkEk9JciA6",
+        "url": "https://open.spotify.com/track/6kkwzB6hXLIONkEk9JciA6",
+        "type": "track",
+        "title": "Weightless",
+        "creator": "Marconi Union",
+        "duration": "8 min",
+        "durationSeconds": 480,
+        "tags": [
+          "recovery",
+          "sleep",
+          "calm",
+          "focus",
+          "adaptability"
+        ],
+        "why": "A slow ambient track for recovery, sleep, or a focus reset.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f399efa20097105e9db88560",
+        "verified": true,
+        "oembedTitle": "Weightless"
+      },
+      {
+        "uri": "spotify:track:35KiiILklye1JRRctaLUb4",
+        "url": "https://open.spotify.com/track/35KiiILklye1JRRctaLUb4",
+        "type": "track",
+        "title": "Holocene",
+        "creator": "Bon Iver",
+        "duration": "5 min",
+        "durationSeconds": 337,
+        "tags": [
+          "recovery",
+          "adaptability",
+          "calm",
+          "resilience"
+        ],
+        "why": "A calm song for adapting and coming down after practice.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024b6b1547455bbecb9f6bba64",
+        "verified": true,
+        "oembedTitle": "Holocene"
+      }
+    ],
+    "Closing and winning": [
+      {
+        "uri": "spotify:episode:20CMi6xUeTwcjQYTwlHxcT",
+        "url": "https://open.spotify.com/episode/20CMi6xUeTwcjQYTwlHxcT",
+        "type": "episode",
+        "title": "318: How to Stop One Bad Shot From Becoming Three Bad Holes",
+        "creator": "The Mental Golf Show",
+        "duration": "23 min",
+        "durationSeconds": 1380,
+        "startSeconds": 0,
+        "tags": [
+          "resilience",
+          "closing"
+        ],
+        "why": "Stop one bad shot from becoming three bad holes.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "318: How to Stop One Bad Shot From Becoming Three Bad Holes"
+      },
+      {
+        "uri": "spotify:episode:0eKNFBOBsc0vHqYJDznDTG",
+        "url": "https://open.spotify.com/episode/0eKNFBOBsc0vHqYJDznDTG",
+        "type": "episode",
+        "title": "218: How to Play Better Tournament Golf",
+        "creator": "The Mental Golf Show",
+        "duration": "11 min",
+        "durationSeconds": 660,
+        "startSeconds": 0,
+        "tags": [
+          "tournament",
+          "preround",
+          "closing"
+        ],
+        "why": "How to access skill in tournament golf.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "218: How to Play Better Tournament Golf"
+      },
+      {
+        "uri": "spotify:episode:3pRpLhzgwlv9Z8rkC9Z1H4",
+        "url": "https://open.spotify.com/episode/3pRpLhzgwlv9Z8rkC9Z1H4",
+        "type": "episode",
+        "title": "\"Finish Like a Boss\" How to Play Golf Without Fear or Confusion with Greg Jones",
+        "creator": "Greg Jones",
+        "duration": "57 min",
+        "durationSeconds": 3420,
+        "startSeconds": 0,
+        "tags": [
+          "closing",
+          "courage"
+        ],
+        "why": "How to finish a round without fear or confusion. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f5401cff7cf280f2fec04c52c",
+        "verified": true,
+        "oembedTitle": "\"Finish Like a Boss\" How to Play Golf Without Fear or Confusion with Greg Jones"
+      },
+      {
+        "uri": "spotify:episode:0Ruo6XrCsysdvIUub2m5Xa",
+        "url": "https://open.spotify.com/episode/0Ruo6XrCsysdvIUub2m5Xa",
+        "type": "episode",
+        "title": "249: How to Play Golf Like Scottie Scheffler",
+        "creator": "The Mental Golf Show",
+        "duration": "26 min",
+        "durationSeconds": 1560,
+        "startSeconds": 0,
+        "tags": [
+          "commitment",
+          "closing",
+          "tournament"
+        ],
+        "why": "Scheffler's mentality, including commitment and closing. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "249: How to Play Golf Like Scottie Scheffler"
+      },
+      {
+        "uri": "spotify:track:7MJQ9Nfxzh8LPZ9e9u68Fq",
+        "url": "https://open.spotify.com/track/7MJQ9Nfxzh8LPZ9e9u68Fq",
+        "type": "track",
+        "title": "Lose Yourself",
+        "creator": "Eminem",
+        "duration": "5 min",
+        "durationSeconds": 326,
+        "tags": [
+          "gym",
+          "energy",
+          "preround",
+          "closing"
+        ],
+        "why": "High-energy track for the gym or the walk to the first tee.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023f66b5b49ccea004a5ef0db2",
+        "verified": true,
+        "oembedTitle": "Lose Yourself"
+      },
+      {
+        "uri": "spotify:track:7wMq5n8mYSKlQIGECKUgTX",
+        "url": "https://open.spotify.com/track/7wMq5n8mYSKlQIGECKUgTX",
+        "type": "track",
+        "title": "Hall of Fame (feat. will.i.am)",
+        "creator": "The Script",
+        "duration": "3 min",
+        "durationSeconds": 202,
+        "tags": [
+          "closing",
+          "mental-toughness",
+          "preround"
+        ],
+        "why": "A competitive song for closing and pre-round energy.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e022e3049fef96abebf336b7366",
+        "verified": true,
+        "oembedTitle": "Hall of Fame (feat. will.i.am)"
+      },
+      {
+        "uri": "spotify:track:3n3Ppam7vgaVa1iaRUc9Lp",
+        "url": "https://open.spotify.com/track/3n3Ppam7vgaVa1iaRUc9Lp",
+        "type": "track",
+        "title": "Mr. Brightside",
+        "creator": "The Killers",
+        "duration": "3 min",
+        "durationSeconds": 222,
+        "tags": [
+          "preround",
+          "energy",
+          "closing"
+        ],
+        "why": "A bright pre-round song before the opening tee.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029c284a6855f4945dc5a3cd73",
+        "verified": true,
+        "oembedTitle": "Mr. Brightside"
+      }
+    ],
+    "Tournament routines": [
+      {
+        "uri": "spotify:episode:6i4LSc9ylSh1UzsxNNwYQF",
+        "url": "https://open.spotify.com/episode/6i4LSc9ylSh1UzsxNNwYQF",
+        "type": "episode",
+        "title": "214: How to Commit to a Golf Shot",
+        "creator": "The Mental Golf Show",
+        "duration": "10 min",
+        "durationSeconds": 600,
+        "startSeconds": 0,
+        "tags": [
+          "commitment",
+          "tournament",
+          "courage"
+        ],
+        "why": "Commitment between choosing a target and hitting the shot.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "214: How to Commit to a Golf Shot"
+      },
+      {
+        "uri": "spotify:episode:6zULsMAh2Mv8qKWVUkRHdj",
+        "url": "https://open.spotify.com/episode/6zULsMAh2Mv8qKWVUkRHdj",
+        "type": "episode",
+        "title": "Day 6 - The Calm Before the Gold: Mental Preparation for the Gymnastics All-Around Final | The Game Inside The Games",
+        "creator": "Finding Mastery",
+        "duration": "22 min",
+        "durationSeconds": 1320,
+        "startSeconds": 0,
+        "tags": [
+          "tournament",
+          "mental-toughness",
+          "preround"
+        ],
+        "why": "Mental preparation before a high-stakes performance.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1ff8e5dd94d8d67e911ff0befb",
+        "verified": true,
+        "oembedTitle": "Day 6 - The Calm Before the Gold: Mental Preparation for the Gymnastics All-Around Final | The Game Inside The Games"
+      },
+      {
+        "uri": "spotify:episode:29xFe4dWZD4nZkXFJYM5Xy",
+        "url": "https://open.spotify.com/episode/29xFe4dWZD4nZkXFJYM5Xy",
+        "type": "episode",
+        "title": "EP#50 The Pre-Shot Routine — building rituals for consistency⛳🧠🎙️",
+        "creator": "Positive Golf Mindset",
+        "duration": "19 min",
+        "durationSeconds": 1140,
+        "startSeconds": 0,
+        "tags": [
+          "tournament",
+          "habits",
+          "commitment",
+          "preround"
+        ],
+        "why": "Building a repeatable pre-shot routine.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f5e09ec718fb8aa60fb9ce5ec",
+        "verified": true,
+        "oembedTitle": "EP#50 The Pre-Shot Routine — building rituals for consistency⛳🧠🎙️"
+      },
+      {
+        "uri": "spotify:episode:0eKNFBOBsc0vHqYJDznDTG",
+        "url": "https://open.spotify.com/episode/0eKNFBOBsc0vHqYJDznDTG",
+        "type": "episode",
+        "title": "218: How to Play Better Tournament Golf",
+        "creator": "The Mental Golf Show",
+        "duration": "11 min",
+        "durationSeconds": 660,
+        "startSeconds": 0,
+        "tags": [
+          "tournament",
+          "preround",
+          "closing"
+        ],
+        "why": "How to access skill in tournament golf.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "218: How to Play Better Tournament Golf"
+      },
+      {
+        "uri": "spotify:episode:0sVKv6sE38rJKkiQwolZmF",
+        "url": "https://open.spotify.com/episode/0sVKv6sE38rJKkiQwolZmF",
+        "type": "episode",
+        "title": "293: Deep Dive Into How Josh Prepares for a Golf Tournament",
+        "creator": "The Mental Golf Show",
+        "duration": "28 min",
+        "durationSeconds": 1680,
+        "startSeconds": 0,
+        "tags": [
+          "tournament",
+          "preround",
+          "habits"
+        ],
+        "why": "How a mental coach prepares for a tournament. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "293: Deep Dive Into How Josh Prepares for a Golf Tournament"
+      },
+      {
+        "uri": "spotify:episode:0Ruo6XrCsysdvIUub2m5Xa",
+        "url": "https://open.spotify.com/episode/0Ruo6XrCsysdvIUub2m5Xa",
+        "type": "episode",
+        "title": "249: How to Play Golf Like Scottie Scheffler",
+        "creator": "The Mental Golf Show",
+        "duration": "26 min",
+        "durationSeconds": 1560,
+        "startSeconds": 0,
+        "tags": [
+          "commitment",
+          "closing",
+          "tournament"
+        ],
+        "why": "Scheffler's mentality, including commitment and closing. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "249: How to Play Golf Like Scottie Scheffler"
+      },
+      {
+        "uri": "spotify:track:5ChkMS8OtdzJeqyybCc9R5",
+        "url": "https://open.spotify.com/track/5ChkMS8OtdzJeqyybCc9R5",
+        "type": "track",
+        "title": "Billie Jean",
+        "creator": "Michael Jackson",
+        "duration": "4 min",
+        "durationSeconds": 294,
+        "tags": [
+          "preround",
+          "energy",
+          "tournament"
+        ],
+        "why": "Walk-up energy before the first tee shot.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024121faee8df82c526cbab2be",
+        "verified": true,
+        "oembedTitle": "Billie Jean"
+      },
+      {
+        "uri": "spotify:playlist:37i9dQZF1DWZeKCadgRdKQ",
+        "url": "https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ",
+        "type": "playlist",
+        "title": "Deep Focus",
+        "creator": "Spotify",
+        "duration": "Playlist",
+        "durationSeconds": 0,
+        "tags": [
+          "focus",
+          "commitment",
+          "tournament",
+          "habits"
+        ],
+        "why": "Focus playlist for a present-moment or commitment card.",
+        "artwork": "https://i.scdn.co/image/ab67706f000000026020f2f6476db518ef747da4",
+        "verified": true,
+        "oembedTitle": "Deep Focus"
+      }
+    ],
+    "Habits and character": [
+      {
+        "uri": "spotify:episode:0KtW9sucuWNRvw7h20r4gA",
+        "url": "https://open.spotify.com/episode/0KtW9sucuWNRvw7h20r4gA",
+        "type": "episode",
+        "title": "314: The Ultimate Guide to Practicing Well (and Build Real Confidence)",
+        "creator": "The Mental Golf Show",
+        "duration": "4 min",
+        "durationSeconds": 240,
+        "startSeconds": 0,
+        "tags": [
+          "confidence",
+          "habits"
+        ],
+        "why": "Practicing in a way that builds real confidence.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "314: The Ultimate Guide to Practicing Well (and Build Real Confidence)"
+      },
+      {
+        "uri": "spotify:episode:29xFe4dWZD4nZkXFJYM5Xy",
+        "url": "https://open.spotify.com/episode/29xFe4dWZD4nZkXFJYM5Xy",
+        "type": "episode",
+        "title": "EP#50 The Pre-Shot Routine — building rituals for consistency⛳🧠🎙️",
+        "creator": "Positive Golf Mindset",
+        "duration": "19 min",
+        "durationSeconds": 1140,
+        "startSeconds": 0,
+        "tags": [
+          "tournament",
+          "habits",
+          "commitment",
+          "preround"
+        ],
+        "why": "Building a repeatable pre-shot routine.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f5e09ec718fb8aa60fb9ce5ec",
+        "verified": true,
+        "oembedTitle": "EP#50 The Pre-Shot Routine — building rituals for consistency⛳🧠🎙️"
+      },
+      {
+        "uri": "spotify:episode:0sVKv6sE38rJKkiQwolZmF",
+        "url": "https://open.spotify.com/episode/0sVKv6sE38rJKkiQwolZmF",
+        "type": "episode",
+        "title": "293: Deep Dive Into How Josh Prepares for a Golf Tournament",
+        "creator": "The Mental Golf Show",
+        "duration": "28 min",
+        "durationSeconds": 1680,
+        "startSeconds": 0,
+        "tags": [
+          "tournament",
+          "preround",
+          "habits"
+        ],
+        "why": "How a mental coach prepares for a tournament. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "293: Deep Dive Into How Josh Prepares for a Golf Tournament"
+      },
+      {
+        "uri": "spotify:episode:778EhucBopwuG0FTaGn1AQ",
+        "url": "https://open.spotify.com/episode/778EhucBopwuG0FTaGn1AQ",
+        "type": "episode",
+        "title": "223: Gary Christian - Stop Getting in Your Own Way",
+        "creator": "The Mental Golf Show",
+        "duration": "59 min",
+        "durationSeconds": 3540,
+        "startSeconds": 0,
+        "tags": [
+          "adaptability",
+          "habits"
+        ],
+        "why": "Breaking the patterns that keep a golfer stuck. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "223: Gary Christian - Stop Getting in Your Own Way"
+      },
+      {
+        "uri": "spotify:show:40ygvasZaqVMMBkgYoUy8C",
+        "url": "https://open.spotify.com/show/40ygvasZaqVMMBkgYoUy8C",
+        "type": "audiobook",
+        "title": "Atomic Habits",
+        "creator": "James Clear",
+        "duration": "Audiobook",
+        "durationSeconds": 0,
+        "startSeconds": 0,
+        "tags": [
+          "habits"
+        ],
+        "why": "The Atomic Habits audiobook. Start at the opening chapter.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab6766630000db5b43d3293222816f8305c3eaaa",
+        "verified": true,
+        "oembedTitle": "Atomic Habits"
+      },
+      {
+        "uri": "spotify:episode:4G3H4RE7qHwJtJcIXlu9us",
+        "url": "https://open.spotify.com/episode/4G3H4RE7qHwJtJcIXlu9us",
+        "type": "episode",
+        "title": "Ep 255 - Wednesday Wisdom – The Power of a Practice Buddy",
+        "creator": "The Mental Golf Show",
+        "duration": "8 min",
+        "durationSeconds": 480,
+        "startSeconds": 0,
+        "tags": [
+          "habits"
+        ],
+        "why": "A short episode on the power of a practice buddy.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fde19180769edbc9d536ecc2b",
+        "verified": true,
+        "oembedTitle": "Ep 255 - Wednesday Wisdom – The Power of a Practice Buddy"
+      },
+      {
+        "uri": "spotify:episode:4o0kddQCIaANo4UXrqmMIJ",
+        "url": "https://open.spotify.com/episode/4o0kddQCIaANo4UXrqmMIJ",
+        "type": "episode",
+        "title": "S3 Ep. 128: Winter Is Coming: How to Stay Consistent When It's Dark and Cold at 5PM",
+        "creator": "The Mental Golf Show",
+        "duration": "4 min",
+        "durationSeconds": 240,
+        "startSeconds": 0,
+        "tags": [
+          "habits",
+          "resilience"
+        ],
+        "why": "How to stay consistent when conditions change.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab6772ab000015be9e389a7d501c5f607a5b5293",
+        "verified": true,
+        "oembedTitle": "S3 Ep. 128: Winter Is Coming: How to Stay Consistent When It's Dark and Cold at 5PM"
+      },
+      {
+        "uri": "spotify:track:60nZcImufyMA1MKQY3dcCH",
+        "url": "https://open.spotify.com/track/60nZcImufyMA1MKQY3dcCH",
+        "type": "track",
+        "title": "Happy - From \"Despicable Me 2\"",
+        "creator": "Pharrell Williams",
+        "duration": "3 min",
+        "durationSeconds": 233,
+        "tags": [
+          "gratitude",
+          "habits",
+          "self-validation"
+        ],
+        "why": "A light song for a gratitude or habit card.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e89d2c2a3db129062b3b4e4f",
+        "verified": true,
+        "oembedTitle": "Happy - From \"Despicable Me 2\""
+      },
+      {
+        "uri": "spotify:playlist:37i9dQZF1DWZeKCadgRdKQ",
+        "url": "https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ",
+        "type": "playlist",
+        "title": "Deep Focus",
+        "creator": "Spotify",
+        "duration": "Playlist",
+        "durationSeconds": 0,
+        "tags": [
+          "focus",
+          "commitment",
+          "tournament",
+          "habits"
+        ],
+        "why": "Focus playlist for a present-moment or commitment card.",
+        "artwork": "https://i.scdn.co/image/ab67706f000000026020f2f6476db518ef747da4",
+        "verified": true,
+        "oembedTitle": "Deep Focus"
+      }
+    ],
+    "gym": [
+      {
+        "uri": "spotify:episode:2secEgEe0f2fXHhcbK44Hw",
+        "url": "https://open.spotify.com/episode/2secEgEe0f2fXHhcbK44Hw",
+        "type": "episode",
+        "title": "#70 - Strength Training Guide For Golfers (Part 1)",
+        "creator": "Fit For Golf",
+        "duration": "29 min",
+        "durationSeconds": 1740,
+        "startSeconds": 0,
+        "tags": [
+          "gym"
+        ],
+        "why": "A golf strength episode for a gym day. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1ff39ee8b00bfa67890230a2f6",
+        "verified": true,
+        "oembedTitle": "#70 - Strength Training Guide For Golfers (Part 1)"
+      },
+      {
+        "uri": "spotify:episode:2QR6EAUP1Gm0kampsqTf4w",
+        "url": "https://open.spotify.com/episode/2QR6EAUP1Gm0kampsqTf4w",
+        "type": "episode",
+        "title": "093: Six Years of Speed Training with Dr. Sasho MacKenzie",
+        "creator": "The Mental Golf Show",
+        "duration": "31 min",
+        "durationSeconds": 1860,
+        "startSeconds": 0,
+        "tags": [
+          "gym"
+        ],
+        "why": "Speed training for golf. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f9bdb1e84c9098cbf0cebec18",
+        "verified": true,
+        "oembedTitle": "093: Six Years of Speed Training with Dr. Sasho MacKenzie"
+      },
+      {
+        "uri": "spotify:episode:2Dvt4FrVoFJf2u4dhJPnWT",
+        "url": "https://open.spotify.com/episode/2Dvt4FrVoFJf2u4dhJPnWT",
+        "type": "episode",
+        "title": "121: The Golfer's Guide to Core Training (You're Probably Doing It Wrong)",
+        "creator": "Fairway Performance Podcast",
+        "duration": "4 min",
+        "durationSeconds": 240,
+        "startSeconds": 0,
+        "tags": [
+          "gym"
+        ],
+        "why": "Core training that transfers to the golf swing.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1fcea12a536f65c8d959599856",
+        "verified": true,
+        "oembedTitle": "121: The Golfer's Guide to Core Training (You're Probably Doing It Wrong)"
+      },
+      {
+        "uri": "spotify:episode:2RJA4G8JCRDh648GOY4jZl",
+        "url": "https://open.spotify.com/episode/2RJA4G8JCRDh648GOY4jZl",
+        "type": "episode",
+        "title": "272: Matt Myers - How to Make Golf Fitness Stupid Easy (Q1 2026)",
+        "creator": "The Mental Golf Show",
+        "duration": "38 min",
+        "durationSeconds": 2280,
+        "startSeconds": 0,
+        "tags": [
+          "gym"
+        ],
+        "why": "A practical golf fitness episode for a gym day. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "272: Matt Myers - How to Make Golf Fitness Stupid Easy (Q1 2026)"
+      },
+      {
+        "uri": "spotify:episode:0JAnGtWDEkfS3cV7d6jVEm",
+        "url": "https://open.spotify.com/episode/0JAnGtWDEkfS3cV7d6jVEm",
+        "type": "episode",
+        "title": "3 - Jarrett Phillips on Strength Training for Golf and having a Growth Mindset",
+        "creator": "Driven Golf Podcast",
+        "duration": "34 min",
+        "durationSeconds": 2040,
+        "startSeconds": 0,
+        "tags": [
+          "gym"
+        ],
+        "why": "Strength training for golf and a growth mindset. Start at the beginning.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1ffc4d0473bd6979fe37a7c7d2",
+        "verified": true,
+        "oembedTitle": "3 - Jarrett Phillips on Strength Training for Golf and having a Growth Mindset"
+      },
+      {
+        "uri": "spotify:episode:6oFseELgFYz4KomOXIAb8A",
+        "url": "https://open.spotify.com/episode/6oFseELgFYz4KomOXIAb8A",
+        "type": "episode",
+        "title": "Chris Greene: Conjugate Training, Football Speed, Hip Strength & Building Better Athletes",
+        "creator": "Chris Greene",
+        "duration": "13 min",
+        "durationSeconds": 780,
+        "startSeconds": 0,
+        "tags": [
+          "gym"
+        ],
+        "why": "Strength and speed work for building a better athlete.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fe9dd2feeab08d5ec56c7f043",
+        "verified": true,
+        "oembedTitle": "Chris Greene: Conjugate Training, Football Speed, Hip Strength & Building Better Athletes"
+      },
+      {
+        "uri": "spotify:track:2HHtWyy5CgaQbC7XSoOb0e",
+        "url": "https://open.spotify.com/track/2HHtWyy5CgaQbC7XSoOb0e",
+        "type": "track",
+        "title": "Eye of the Tiger",
+        "creator": "Survivor",
+        "duration": "4 min",
+        "durationSeconds": 245,
+        "tags": [
+          "gym",
+          "energy"
+        ],
+        "why": "A steady pump-up song before the first working set.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024e2755e7a96ec5e062c76aac",
+        "verified": true,
+        "oembedTitle": "Eye of the Tiger"
+      },
+      {
+        "uri": "spotify:track:7MJQ9Nfxzh8LPZ9e9u68Fq",
+        "url": "https://open.spotify.com/track/7MJQ9Nfxzh8LPZ9e9u68Fq",
+        "type": "track",
+        "title": "Lose Yourself",
+        "creator": "Eminem",
+        "duration": "5 min",
+        "durationSeconds": 326,
+        "tags": [
+          "gym",
+          "energy",
+          "preround",
+          "closing"
+        ],
+        "why": "High-energy track for the gym or the walk to the first tee.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023f66b5b49ccea004a5ef0db2",
+        "verified": true,
+        "oembedTitle": "Lose Yourself"
+      },
+      {
+        "uri": "spotify:track:0pqnGHJpmpxLKifKRmU6WP",
+        "url": "https://open.spotify.com/track/0pqnGHJpmpxLKifKRmU6WP",
+        "type": "track",
+        "title": "Believer",
+        "creator": "Imagine Dragons",
+        "duration": "3 min",
+        "durationSeconds": 204,
+        "tags": [
+          "gym",
+          "energy",
+          "mental-toughness"
+        ],
+        "why": "Driving tempo for the working sets.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e025675e83f707f1d7271e5cf8a",
+        "verified": true,
+        "oembedTitle": "Believer"
+      }
+    ],
+    "preround": [
+      {
+        "uri": "spotify:episode:6zULsMAh2Mv8qKWVUkRHdj",
+        "url": "https://open.spotify.com/episode/6zULsMAh2Mv8qKWVUkRHdj",
+        "type": "episode",
+        "title": "Day 6 - The Calm Before the Gold: Mental Preparation for the Gymnastics All-Around Final | The Game Inside The Games",
+        "creator": "Finding Mastery",
+        "duration": "22 min",
+        "durationSeconds": 1320,
+        "startSeconds": 0,
+        "tags": [
+          "tournament",
+          "mental-toughness",
+          "preround"
+        ],
+        "why": "Mental preparation before a high-stakes performance.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1ff8e5dd94d8d67e911ff0befb",
+        "verified": true,
+        "oembedTitle": "Day 6 - The Calm Before the Gold: Mental Preparation for the Gymnastics All-Around Final | The Game Inside The Games"
+      },
+      {
+        "uri": "spotify:episode:29xFe4dWZD4nZkXFJYM5Xy",
+        "url": "https://open.spotify.com/episode/29xFe4dWZD4nZkXFJYM5Xy",
+        "type": "episode",
+        "title": "EP#50 The Pre-Shot Routine — building rituals for consistency⛳🧠🎙️",
+        "creator": "Positive Golf Mindset",
+        "duration": "19 min",
+        "durationSeconds": 1140,
+        "startSeconds": 0,
+        "tags": [
+          "tournament",
+          "habits",
+          "commitment",
+          "preround"
+        ],
+        "why": "Building a repeatable pre-shot routine.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f5e09ec718fb8aa60fb9ce5ec",
+        "verified": true,
+        "oembedTitle": "EP#50 The Pre-Shot Routine — building rituals for consistency⛳🧠🎙️"
+      },
+      {
+        "uri": "spotify:episode:0eKNFBOBsc0vHqYJDznDTG",
+        "url": "https://open.spotify.com/episode/0eKNFBOBsc0vHqYJDznDTG",
+        "type": "episode",
+        "title": "218: How to Play Better Tournament Golf",
+        "creator": "The Mental Golf Show",
+        "duration": "11 min",
+        "durationSeconds": 660,
+        "startSeconds": 0,
+        "tags": [
+          "tournament",
+          "preround",
+          "closing"
+        ],
+        "why": "How to access skill in tournament golf.",
+        "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "218: How to Play Better Tournament Golf"
+      },
+      {
+        "uri": "spotify:episode:0sVKv6sE38rJKkiQwolZmF",
+        "url": "https://open.spotify.com/episode/0sVKv6sE38rJKkiQwolZmF",
+        "type": "episode",
+        "title": "293: Deep Dive Into How Josh Prepares for a Golf Tournament",
+        "creator": "The Mental Golf Show",
+        "duration": "28 min",
+        "durationSeconds": 1680,
+        "startSeconds": 0,
+        "tags": [
+          "tournament",
+          "preround",
+          "habits"
+        ],
+        "why": "How a mental coach prepares for a tournament. Start at the beginning.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+        "verified": true,
+        "oembedTitle": "293: Deep Dive Into How Josh Prepares for a Golf Tournament"
+      },
+      {
+        "uri": "spotify:track:7MJQ9Nfxzh8LPZ9e9u68Fq",
+        "url": "https://open.spotify.com/track/7MJQ9Nfxzh8LPZ9e9u68Fq",
+        "type": "track",
+        "title": "Lose Yourself",
+        "creator": "Eminem",
+        "duration": "5 min",
+        "durationSeconds": 326,
+        "tags": [
+          "gym",
+          "energy",
+          "preround",
+          "closing"
+        ],
+        "why": "High-energy track for the gym or the walk to the first tee.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023f66b5b49ccea004a5ef0db2",
+        "verified": true,
+        "oembedTitle": "Lose Yourself"
+      },
+      {
+        "uri": "spotify:track:7wMq5n8mYSKlQIGECKUgTX",
+        "url": "https://open.spotify.com/track/7wMq5n8mYSKlQIGECKUgTX",
+        "type": "track",
+        "title": "Hall of Fame (feat. will.i.am)",
+        "creator": "The Script",
+        "duration": "3 min",
+        "durationSeconds": 202,
+        "tags": [
+          "closing",
+          "mental-toughness",
+          "preround"
+        ],
+        "why": "A competitive song for closing and pre-round energy.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e022e3049fef96abebf336b7366",
+        "verified": true,
+        "oembedTitle": "Hall of Fame (feat. will.i.am)"
+      },
+      {
+        "uri": "spotify:track:5ChkMS8OtdzJeqyybCc9R5",
+        "url": "https://open.spotify.com/track/5ChkMS8OtdzJeqyybCc9R5",
+        "type": "track",
+        "title": "Billie Jean",
+        "creator": "Michael Jackson",
+        "duration": "4 min",
+        "durationSeconds": 294,
+        "tags": [
+          "preround",
+          "energy",
+          "tournament"
+        ],
+        "why": "Walk-up energy before the first tee shot.",
+        "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024121faee8df82c526cbab2be",
+        "verified": true,
+        "oembedTitle": "Billie Jean"
+      }
+    ]
+  },
+  "tracks": [
+    {
+      "id": "2HHtWyy5CgaQbC7XSoOb0e",
+      "uri": "spotify:track:2HHtWyy5CgaQbC7XSoOb0e",
+      "url": "https://open.spotify.com/track/2HHtWyy5CgaQbC7XSoOb0e",
+      "title": "Eye of the Tiger",
+      "artist": "Survivor",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024e2755e7a96ec5e062c76aac",
+      "bucket": "gym",
+      "source": "Spotify"
+    },
+    {
+      "id": "7MJQ9Nfxzh8LPZ9e9u68Fq",
+      "uri": "spotify:track:7MJQ9Nfxzh8LPZ9e9u68Fq",
+      "url": "https://open.spotify.com/track/7MJQ9Nfxzh8LPZ9e9u68Fq",
+      "title": "Lose Yourself",
+      "artist": "Eminem",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e023f66b5b49ccea004a5ef0db2",
+      "bucket": "gym",
+      "source": "Spotify"
+    },
+    {
+      "id": "0pqnGHJpmpxLKifKRmU6WP",
+      "uri": "spotify:track:0pqnGHJpmpxLKifKRmU6WP",
+      "url": "https://open.spotify.com/track/0pqnGHJpmpxLKifKRmU6WP",
+      "title": "Believer",
+      "artist": "Imagine Dragons",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e025675e83f707f1d7271e5cf8a",
+      "bucket": "gym",
+      "source": "Spotify"
+    },
+    {
+      "id": "57bgtoPSgt236HzfBOd8kj",
+      "uri": "spotify:track:57bgtoPSgt236HzfBOd8kj",
+      "url": "https://open.spotify.com/track/57bgtoPSgt236HzfBOd8kj",
+      "title": "Thunderstruck",
+      "artist": "AC/DC",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e029a9b1cc067e4460da04adce2",
+      "bucket": "gym",
+      "source": "Spotify"
+    },
+    {
+      "id": "0TDLuuLlV54CkRRUOahJb4",
+      "uri": "spotify:track:0TDLuuLlV54CkRRUOahJb4",
+      "url": "https://open.spotify.com/track/0TDLuuLlV54CkRRUOahJb4",
+      "title": "Titanium (feat. Sia)",
+      "artist": "David Guetta",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e0263bf1cd36632031eb3081cb0",
+      "bucket": "gym",
+      "source": "Spotify"
+    },
+    {
+      "id": "62dfjIOvQXX7XGj9Zc6UkO",
+      "uri": "spotify:track:62dfjIOvQXX7XGj9Zc6UkO",
+      "url": "https://open.spotify.com/track/62dfjIOvQXX7XGj9Zc6UkO",
+      "title": "Stronger",
+      "artist": "Kanye West",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02a0be00010c10d98ba940bccc",
+      "bucket": "gym",
+      "source": "Spotify"
+    },
+    {
+      "id": "2vOymVk9Y21PqXdxpcUbD9",
+      "uri": "spotify:track:2vOymVk9Y21PqXdxpcUbD9",
+      "url": "https://open.spotify.com/track/2vOymVk9Y21PqXdxpcUbD9",
+      "title": "Fight Song",
+      "artist": "Rachel Platten",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab6742d3000052b76a7caefa6839da31277b1a97",
+      "bucket": "practice",
+      "source": "Spotify"
+    },
+    {
+      "id": "3XSczvk4MRteOw4Yx3lqMU",
+      "uri": "spotify:track:3XSczvk4MRteOw4Yx3lqMU",
+      "url": "https://open.spotify.com/track/3XSczvk4MRteOw4Yx3lqMU",
+      "title": "Roar",
+      "artist": "Katy Perry",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0271c06d9d1bb7309f4128a7bf",
+      "bucket": "practice",
+      "source": "Spotify"
+    },
+    {
+      "id": "2OlRMsKSn8aZQw1rR1Mo5W",
+      "uri": "spotify:track:2OlRMsKSn8aZQw1rR1Mo5W",
+      "url": "https://open.spotify.com/track/2OlRMsKSn8aZQw1rR1Mo5W",
+      "title": "Brave",
+      "artist": "Sara Bareilles",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02529c0e04e1267733aefc94f3",
+      "bucket": "practice",
+      "source": "Spotify"
+    },
+    {
+      "id": "7wMq5n8mYSKlQIGECKUgTX",
+      "uri": "spotify:track:7wMq5n8mYSKlQIGECKUgTX",
+      "url": "https://open.spotify.com/track/7wMq5n8mYSKlQIGECKUgTX",
+      "title": "Hall of Fame (feat. will.i.am)",
+      "artist": "The Script",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e022e3049fef96abebf336b7366",
+      "bucket": "preround",
+      "source": "Spotify"
+    },
+    {
+      "id": "5ChkMS8OtdzJeqyybCc9R5",
+      "uri": "spotify:track:5ChkMS8OtdzJeqyybCc9R5",
+      "url": "https://open.spotify.com/track/5ChkMS8OtdzJeqyybCc9R5",
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024121faee8df82c526cbab2be",
+      "bucket": "preround",
+      "source": "Spotify"
+    },
+    {
+      "id": "3n3Ppam7vgaVa1iaRUc9Lp",
+      "uri": "spotify:track:3n3Ppam7vgaVa1iaRUc9Lp",
+      "url": "https://open.spotify.com/track/3n3Ppam7vgaVa1iaRUc9Lp",
+      "title": "Mr. Brightside",
+      "artist": "The Killers",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e029c284a6855f4945dc5a3cd73",
+      "bucket": "preround",
+      "source": "Spotify"
+    },
+    {
+      "id": "2Fxmhks0bxGSBdJ92vM42m",
+      "uri": "spotify:track:2Fxmhks0bxGSBdJ92vM42m",
+      "url": "https://open.spotify.com/track/2Fxmhks0bxGSBdJ92vM42m",
+      "title": "bad guy",
+      "artist": "Billie Eilish",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e0250a3147b4edd7701a876c6ce",
+      "bucket": "preround",
+      "source": "Spotify"
+    },
+    {
+      "id": "47ZWr1Nb0PUgmKgyg5JkgO",
+      "uri": "spotify:track:47ZWr1Nb0PUgmKgyg5JkgO",
+      "url": "https://open.spotify.com/track/47ZWr1Nb0PUgmKgyg5JkgO",
+      "title": "River Flows In You - Original",
+      "artist": "Yiruma",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e02aa25a237b7734a5497a809f3",
+      "bucket": "recovery",
+      "source": "Spotify"
+    },
+    {
+      "id": "0vA4z5twByYaDW5LzdmdI3",
+      "uri": "spotify:track:0vA4z5twByYaDW5LzdmdI3",
+      "url": "https://open.spotify.com/track/0vA4z5twByYaDW5LzdmdI3",
+      "title": "Clair de Lune, L. 75",
+      "artist": "Claude Debussy",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02febeb16b1860870e20a3535c",
+      "bucket": "recovery",
+      "source": "Spotify"
+    },
+    {
+      "id": "6kkwzB6hXLIONkEk9JciA6",
+      "uri": "spotify:track:6kkwzB6hXLIONkEk9JciA6",
+      "url": "https://open.spotify.com/track/6kkwzB6hXLIONkEk9JciA6",
+      "title": "Weightless",
+      "artist": "Marconi Union",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f399efa20097105e9db88560",
+      "bucket": "recovery",
+      "source": "Spotify"
+    },
+    {
+      "id": "35KiiILklye1JRRctaLUb4",
+      "uri": "spotify:track:35KiiILklye1JRRctaLUb4",
+      "url": "https://open.spotify.com/track/35KiiILklye1JRRctaLUb4",
+      "title": "Holocene",
+      "artist": "Bon Iver",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e024b6b1547455bbecb9f6bba64",
+      "bucket": "recovery",
+      "source": "Spotify"
+    },
+    {
+      "id": "60nZcImufyMA1MKQY3dcCH",
+      "uri": "spotify:track:60nZcImufyMA1MKQY3dcCH",
+      "url": "https://open.spotify.com/track/60nZcImufyMA1MKQY3dcCH",
+      "title": "Happy - From \"Despicable Me 2\"",
+      "artist": "Pharrell Williams",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02e89d2c2a3db129062b3b4e4f",
+      "bucket": "practice",
+      "source": "Spotify"
+    }
+  ],
+  "playlists": {
+    "gym": {
+      "uri": "spotify:playlist:37i9dQZF1DX76Wlfdnj7AP",
+      "url": "https://open.spotify.com/playlist/37i9dQZF1DX76Wlfdnj7AP",
+      "type": "playlist",
+      "title": "Beast Mode",
+      "creator": "Spotify",
+      "duration": "Playlist",
+      "durationSeconds": 0,
+      "tags": [
+        "gym",
+        "energy"
+      ],
+      "why": "Gym playlist when a single pump-up song was used recently.",
+      "artwork": "https://i.scdn.co/image/ab67706f00000002f367481f06b565250cc7b139",
+      "verified": true,
+      "oembedTitle": "Beast Mode"
+    },
+    "confidence": {
+      "uri": "spotify:playlist:37i9dQZF1DX4fpCWaHOned",
+      "url": "https://open.spotify.com/playlist/37i9dQZF1DX4fpCWaHOned",
+      "type": "playlist",
+      "title": "Confidence Boost",
+      "creator": "Spotify",
+      "duration": "Playlist",
+      "durationSeconds": 0,
+      "tags": [
+        "confidence",
+        "self-belief",
+        "preround",
+        "closing",
+        "courage"
+      ],
+      "why": "Confidence playlist as the music option for a belief card.",
+      "artwork": "https://i.scdn.co/image/ab67706f000000027c3fb6b72402c7980d78fc9d",
+      "verified": true,
+      "oembedTitle": "Confidence Boost"
+    },
+    "focus": {
+      "uri": "spotify:playlist:37i9dQZF1DWZeKCadgRdKQ",
+      "url": "https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ",
+      "type": "playlist",
+      "title": "Deep Focus",
+      "creator": "Spotify",
+      "duration": "Playlist",
+      "durationSeconds": 0,
+      "tags": [
+        "focus",
+        "commitment",
+        "tournament",
+        "habits"
+      ],
+      "why": "Focus playlist for a present-moment or commitment card.",
+      "artwork": "https://i.scdn.co/image/ab67706f000000026020f2f6476db518ef747da4",
+      "verified": true,
+      "oembedTitle": "Deep Focus"
+    },
+    "recovery": {
+      "uri": "spotify:playlist:37i9dQZF1DX4sWSpwq3LiO",
+      "url": "https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO",
+      "type": "playlist",
+      "title": "Peaceful Piano",
+      "creator": "Spotify",
+      "duration": "Playlist",
+      "durationSeconds": 0,
+      "tags": [
+        "recovery",
+        "sleep",
+        "calm",
+        "adaptability",
+        "gratitude"
+      ],
+      "why": "Calm piano playlist for recovery or sleep.",
+      "artwork": "https://i.scdn.co/image/ab67706f0000000270e1fb7db7b45809d6a80377",
+      "verified": true,
+      "oembedTitle": "Peaceful Piano"
+    }
+  },
+  "episodes": {
+    "1Z52pNHggbBEqmjk6o4DaC": {
+      "uri": "spotify:episode:1Z52pNHggbBEqmjk6o4DaC",
+      "url": "https://open.spotify.com/episode/1Z52pNHggbBEqmjk6o4DaC",
+      "title": "Building Confidence on the Course [Episode 21]",
+      "show": "The Golf Mindset",
+      "artist": "The Golf Mindset",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1fe6e1779170475b01b818cbdf",
+      "duration": "27 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "6POZdOsLu2ct6J1k4eRc74": {
+      "uri": "spotify:episode:6POZdOsLu2ct6J1k4eRc74",
+      "url": "https://open.spotify.com/episode/6POZdOsLu2ct6J1k4eRc74",
+      "title": "306: Karl Morris - Why Golfers Struggle to Build True Confidence",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "duration": "53 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "4WdimfT38YezkDb7NjM9iv": {
+      "uri": "spotify:episode:4WdimfT38YezkDb7NjM9iv",
+      "url": "https://open.spotify.com/episode/4WdimfT38YezkDb7NjM9iv",
+      "title": "284: Jeff Troesch - Great Golf Requires Imbalance, Confidence is Overrated, and How to Think Like a Better Golfer",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "duration": "15 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "1FBh90T8qeb73uU2VGbndF": {
+      "uri": "spotify:episode:1FBh90T8qeb73uU2VGbndF",
+      "url": "https://open.spotify.com/episode/1FBh90T8qeb73uU2VGbndF",
+      "title": "237: Jon Schram - Clutch, Flow, and Golf Confidence vs. Delusion",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "duration": "9 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "0KtW9sucuWNRvw7h20r4gA": {
+      "uri": "spotify:episode:0KtW9sucuWNRvw7h20r4gA",
+      "url": "https://open.spotify.com/episode/0KtW9sucuWNRvw7h20r4gA",
+      "title": "314: The Ultimate Guide to Practicing Well (and Build Real Confidence)",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "duration": "4 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "5qTw8Lh6LtCiktagxKvmML": {
+      "uri": "spotify:episode:5qTw8Lh6LtCiktagxKvmML",
+      "url": "https://open.spotify.com/episode/5qTw8Lh6LtCiktagxKvmML",
+      "title": "#46: Dr. Nate Zinsser - Choosing A Confident Mind",
+      "show": "Counseling and Functional Fitness",
+      "artist": "Counseling and Functional Fitness",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1fd54b3880762517ff2ce1dd8f",
+      "duration": "31 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "7JmvCDkAmqFn6dN4sJtfim": {
+      "uri": "spotify:episode:7JmvCDkAmqFn6dN4sJtfim",
+      "url": "https://open.spotify.com/episode/7JmvCDkAmqFn6dN4sJtfim",
+      "title": "298: Michael Leonard - Why Scared Golfers Never Break Through",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1faa61add447f8c7d49a7e72b5",
+      "duration": "5 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "6i4LSc9ylSh1UzsxNNwYQF": {
+      "uri": "spotify:episode:6i4LSc9ylSh1UzsxNNwYQF",
+      "url": "https://open.spotify.com/episode/6i4LSc9ylSh1UzsxNNwYQF",
+      "title": "214: How to Commit to a Golf Shot",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "duration": "10 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "5raaJy56sqkMyKf9eyb4HK": {
+      "uri": "spotify:episode:5raaJy56sqkMyKf9eyb4HK",
+      "url": "https://open.spotify.com/episode/5raaJy56sqkMyKf9eyb4HK",
+      "title": "206: How to Quickly Refocus On the Course",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "duration": "31 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "3xqrPCesn8Soal1MsMyzyM": {
+      "uri": "spotify:episode:3xqrPCesn8Soal1MsMyzyM",
+      "url": "https://open.spotify.com/episode/3xqrPCesn8Soal1MsMyzyM",
+      "title": "316: How Do You Stop Having a Million Swing Thoughts Over the Ball?",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "duration": "26 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "7gWsqWOCYy0k7pw4KcAVTp": {
+      "uri": "spotify:episode:7gWsqWOCYy0k7pw4KcAVTp",
+      "url": "https://open.spotify.com/episode/7gWsqWOCYy0k7pw4KcAVTp",
+      "title": "#516: LFG - FIND FOCUS AGAIN",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fa221e82cce159081f0b8e7ca",
+      "duration": "7 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "62LlVurL2ldQqFJWHufPbM": {
+      "uri": "spotify:episode:62LlVurL2ldQqFJWHufPbM",
+      "url": "https://open.spotify.com/episode/62LlVurL2ldQqFJWHufPbM",
+      "title": "The MAGIC of just OBSERVING your BREATHING – JS Legare #393",
+      "show": "Mind Caddie",
+      "artist": "Mind Caddie",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fee04a3ebcd58e78774e121b3",
+      "duration": "47 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "0XwdceRgUN4DGO8IhyonJQ": {
+      "uri": "spotify:episode:0XwdceRgUN4DGO8IhyonJQ",
+      "url": "https://open.spotify.com/episode/0XwdceRgUN4DGO8IhyonJQ",
+      "title": "210: Karl Morris (part 2) - The Power of Gratitude in Golf",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "duration": "39 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "7vptFDpuJkcuMb5ADkmVMe": {
+      "uri": "spotify:episode:7vptFDpuJkcuMb5ADkmVMe",
+      "url": "https://open.spotify.com/episode/7vptFDpuJkcuMb5ADkmVMe",
+      "title": "Dr. Joe Dispenza | Before Bed Gratitude – Guided Meditation For Healing & Abundance",
+      "show": "Inner Light",
+      "artist": "Inner Light",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fed8a5be31002e6bc70632e76",
+      "duration": "16 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "02bGnxrExpIka3xeG7utKa": {
+      "uri": "spotify:episode:02bGnxrExpIka3xeG7utKa",
+      "url": "https://open.spotify.com/episode/02bGnxrExpIka3xeG7utKa",
+      "title": "Guided Gratitude Sleep Meditation - 10 minutes",
+      "show": "Calm Mind Mindfulness Meditations",
+      "artist": "Calm Mind Mindfulness Meditations",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fd46252b2fc427fa94102d2e8",
+      "duration": "10 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "5hbgGGIGaUL32BKxUmh76U": {
+      "uri": "spotify:episode:5hbgGGIGaUL32BKxUmh76U",
+      "url": "https://open.spotify.com/episode/5hbgGGIGaUL32BKxUmh76U",
+      "title": "Happiness Break: A 10-Minute Guided Practice, with Dacher Keltner",
+      "show": "The Science of Happiness",
+      "artist": "The Science of Happiness",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f6fa373f75e5e2d0d0b87e4eb",
+      "duration": "9 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "5ZZyxE5QRSmrQQI0xJWcDm": {
+      "uri": "spotify:episode:5ZZyxE5QRSmrQQI0xJWcDm",
+      "url": "https://open.spotify.com/episode/5ZZyxE5QRSmrQQI0xJWcDm",
+      "title": "The Psychology of Sleep | Dr Michael Breus - The Sleep Doctor",
+      "show": "Finding Mastery",
+      "artist": "Finding Mastery",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab6772ab000015be1927a4f606c8fc3b1f43ec99",
+      "duration": "58 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "6mTbPr632OASZHZqsyXS2h": {
+      "uri": "spotify:episode:6mTbPr632OASZHZqsyXS2h",
+      "url": "https://open.spotify.com/episode/6mTbPr632OASZHZqsyXS2h",
+      "title": "Fix Your Sleep: The 5 Mistakes Wrecking Your Recovery",
+      "show": "Live Lean TV",
+      "artist": "Live Lean TV",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fd4649bf3d2ceaa51a73f30b6",
+      "duration": "10 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "4KZaTWL2NmBCiknUCCVZwn": {
+      "uri": "spotify:episode:4KZaTWL2NmBCiknUCCVZwn",
+      "url": "https://open.spotify.com/episode/4KZaTWL2NmBCiknUCCVZwn",
+      "title": "20-Minute Guided Deep Sleep Meditation and Body Scan",
+      "show": "Sadhana",
+      "artist": "Sadhana",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f825b5c8c143cc01ab072b374",
+      "duration": "20 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "3fGhcMCYZ9Ki0ebi8QwFcN": {
+      "uri": "spotify:episode:3fGhcMCYZ9Ki0ebi8QwFcN",
+      "url": "https://open.spotify.com/episode/3fGhcMCYZ9Ki0ebi8QwFcN",
+      "title": "15 Minute NSDR for Sleep- Ease Into Sleep Yoga Nidra Meditation",
+      "show": "Intentionology",
+      "artist": "Intentionology",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f2a3a3f465b2ed611717e71f3",
+      "duration": "10 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "0g1IEjBwGotbLaWJgWdaRA": {
+      "uri": "spotify:episode:0g1IEjBwGotbLaWJgWdaRA",
+      "url": "https://open.spotify.com/episode/0g1IEjBwGotbLaWJgWdaRA",
+      "title": "The Psychology of Resilience | Derek Hough - From The Vault",
+      "show": "Finding Mastery",
+      "artist": "Finding Mastery",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab6772ab000015be3fbfd533f7d1ff99d6fe5c14",
+      "duration": "26 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "20CMi6xUeTwcjQYTwlHxcT": {
+      "uri": "spotify:episode:20CMi6xUeTwcjQYTwlHxcT",
+      "url": "https://open.spotify.com/episode/20CMi6xUeTwcjQYTwlHxcT",
+      "title": "318: How to Stop One Bad Shot From Becoming Three Bad Holes",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "duration": "23 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "3fdc8If0VCWkiO5zQjQTlF": {
+      "uri": "spotify:episode:3fdc8If0VCWkiO5zQjQTlF",
+      "url": "https://open.spotify.com/episode/3fdc8If0VCWkiO5zQjQTlF",
+      "title": "307: The Feel Fix: What to Do When Your Round Starts Going Bad",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "duration": "22 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "2S7yrej5louhHrLWD4rTEF": {
+      "uri": "spotify:episode:2S7yrej5louhHrLWD4rTEF",
+      "url": "https://open.spotify.com/episode/2S7yrej5louhHrLWD4rTEF",
+      "title": "245: Jim Waldron - Guaranteed Yips Cure, Radical Acceptance, Willingness to Suffer, and Eliminating Fear",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "duration": "13 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "3ZMRRIJHLBV3zyOGLmu21S": {
+      "uri": "spotify:episode:3ZMRRIJHLBV3zyOGLmu21S",
+      "url": "https://open.spotify.com/episode/3ZMRRIJHLBV3zyOGLmu21S",
+      "title": "274: How to Play Fearless Golf",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "duration": "22 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "2lwaC2D7qYhJaO2SwIXm9W": {
+      "uri": "spotify:episode:2lwaC2D7qYhJaO2SwIXm9W",
+      "url": "https://open.spotify.com/episode/2lwaC2D7qYhJaO2SwIXm9W",
+      "title": "304: Jim Waldron - Stop Fighting Your Thoughts: A Better Way to Play Under Pressure",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "duration": "20 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "5VOE3TBW6rLH3yl9JBKaut": {
+      "uri": "spotify:episode:5VOE3TBW6rLH3yl9JBKaut",
+      "url": "https://open.spotify.com/episode/5VOE3TBW6rLH3yl9JBKaut",
+      "title": "232. WHY YOUR BEST GOLF DISAPPEARS UNDER PRESSURE",
+      "show": "The Golfing Mind",
+      "artist": "The Golfing Mind",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1fe394e04c3311439c5810d4e7",
+      "duration": "35 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "6zULsMAh2Mv8qKWVUkRHdj": {
+      "uri": "spotify:episode:6zULsMAh2Mv8qKWVUkRHdj",
+      "url": "https://open.spotify.com/episode/6zULsMAh2Mv8qKWVUkRHdj",
+      "title": "Day 6 - The Calm Before the Gold: Mental Preparation for the Gymnastics All-Around Final | The Game Inside The Games",
+      "show": "Finding Mastery",
+      "artist": "Finding Mastery",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1ff8e5dd94d8d67e911ff0befb",
+      "duration": "22 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "29xFe4dWZD4nZkXFJYM5Xy": {
+      "uri": "spotify:episode:29xFe4dWZD4nZkXFJYM5Xy",
+      "url": "https://open.spotify.com/episode/29xFe4dWZD4nZkXFJYM5Xy",
+      "title": "EP#50 The Pre-Shot Routine — building rituals for consistency⛳🧠🎙️",
+      "show": "Positive Golf Mindset",
+      "artist": "Positive Golf Mindset",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f5e09ec718fb8aa60fb9ce5ec",
+      "duration": "19 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "0eKNFBOBsc0vHqYJDznDTG": {
+      "uri": "spotify:episode:0eKNFBOBsc0vHqYJDznDTG",
+      "url": "https://open.spotify.com/episode/0eKNFBOBsc0vHqYJDznDTG",
+      "title": "218: How to Play Better Tournament Golf",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "duration": "11 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "0sVKv6sE38rJKkiQwolZmF": {
+      "uri": "spotify:episode:0sVKv6sE38rJKkiQwolZmF",
+      "url": "https://open.spotify.com/episode/0sVKv6sE38rJKkiQwolZmF",
+      "title": "293: Deep Dive Into How Josh Prepares for a Golf Tournament",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "duration": "28 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "3pRpLhzgwlv9Z8rkC9Z1H4": {
+      "uri": "spotify:episode:3pRpLhzgwlv9Z8rkC9Z1H4",
+      "url": "https://open.spotify.com/episode/3pRpLhzgwlv9Z8rkC9Z1H4",
+      "title": "\"Finish Like a Boss\" How to Play Golf Without Fear or Confusion with Greg Jones",
+      "show": "Greg Jones",
+      "artist": "Greg Jones",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f5401cff7cf280f2fec04c52c",
+      "duration": "57 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "2m68JedcVXdVdAN2d5xs9V": {
+      "uri": "spotify:episode:2m68JedcVXdVdAN2d5xs9V",
+      "url": "https://open.spotify.com/episode/2m68JedcVXdVdAN2d5xs9V",
+      "title": "231. THE UNCERTAINTY ADVANTAGE: WHY NOT KNOWING CAN MAKE YOU A BETTER GOLFER.",
+      "show": "The Golfing Mind",
+      "artist": "The Golfing Mind",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fe394e04c3311439c5810d4e7",
+      "duration": "35 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "778EhucBopwuG0FTaGn1AQ": {
+      "uri": "spotify:episode:778EhucBopwuG0FTaGn1AQ",
+      "url": "https://open.spotify.com/episode/778EhucBopwuG0FTaGn1AQ",
+      "title": "223: Gary Christian - Stop Getting in Your Own Way",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "duration": "59 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "4G3H4RE7qHwJtJcIXlu9us": {
+      "uri": "spotify:episode:4G3H4RE7qHwJtJcIXlu9us",
+      "url": "https://open.spotify.com/episode/4G3H4RE7qHwJtJcIXlu9us",
+      "title": "Ep 255 - Wednesday Wisdom – The Power of a Practice Buddy",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fde19180769edbc9d536ecc2b",
+      "duration": "8 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "4o0kddQCIaANo4UXrqmMIJ": {
+      "uri": "spotify:episode:4o0kddQCIaANo4UXrqmMIJ",
+      "url": "https://open.spotify.com/episode/4o0kddQCIaANo4UXrqmMIJ",
+      "title": "S3 Ep. 128: Winter Is Coming: How to Stay Consistent When It's Dark and Cold at 5PM",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab6772ab000015be9e389a7d501c5f607a5b5293",
+      "duration": "4 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "2secEgEe0f2fXHhcbK44Hw": {
+      "uri": "spotify:episode:2secEgEe0f2fXHhcbK44Hw",
+      "url": "https://open.spotify.com/episode/2secEgEe0f2fXHhcbK44Hw",
+      "title": "#70 - Strength Training Guide For Golfers (Part 1)",
+      "show": "Fit For Golf",
+      "artist": "Fit For Golf",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1ff39ee8b00bfa67890230a2f6",
+      "duration": "29 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "2QR6EAUP1Gm0kampsqTf4w": {
+      "uri": "spotify:episode:2QR6EAUP1Gm0kampsqTf4w",
+      "url": "https://open.spotify.com/episode/2QR6EAUP1Gm0kampsqTf4w",
+      "title": "093: Six Years of Speed Training with Dr. Sasho MacKenzie",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f9bdb1e84c9098cbf0cebec18",
+      "duration": "31 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "2Dvt4FrVoFJf2u4dhJPnWT": {
+      "uri": "spotify:episode:2Dvt4FrVoFJf2u4dhJPnWT",
+      "url": "https://open.spotify.com/episode/2Dvt4FrVoFJf2u4dhJPnWT",
+      "title": "121: The Golfer's Guide to Core Training (You're Probably Doing It Wrong)",
+      "show": "Fairway Performance Podcast",
+      "artist": "Fairway Performance Podcast",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1fcea12a536f65c8d959599856",
+      "duration": "4 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "2RJA4G8JCRDh648GOY4jZl": {
+      "uri": "spotify:episode:2RJA4G8JCRDh648GOY4jZl",
+      "url": "https://open.spotify.com/episode/2RJA4G8JCRDh648GOY4jZl",
+      "title": "272: Matt Myers - How to Make Golf Fitness Stupid Easy (Q1 2026)",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "duration": "38 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "0JAnGtWDEkfS3cV7d6jVEm": {
+      "uri": "spotify:episode:0JAnGtWDEkfS3cV7d6jVEm",
+      "url": "https://open.spotify.com/episode/0JAnGtWDEkfS3cV7d6jVEm",
+      "title": "3 - Jarrett Phillips on Strength Training for Golf and having a Growth Mindset",
+      "show": "Driven Golf Podcast",
+      "artist": "Driven Golf Podcast",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1ffc4d0473bd6979fe37a7c7d2",
+      "duration": "34 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "6oFseELgFYz4KomOXIAb8A": {
+      "uri": "spotify:episode:6oFseELgFYz4KomOXIAb8A",
+      "url": "https://open.spotify.com/episode/6oFseELgFYz4KomOXIAb8A",
+      "title": "Chris Greene: Conjugate Training, Football Speed, Hip Strength & Building Better Athletes",
+      "show": "Chris Greene",
+      "artist": "Chris Greene",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fe9dd2feeab08d5ec56c7f043",
+      "duration": "13 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "0b2DDF0BaHnGFFkkliaSn6": {
+      "uri": "spotify:episode:0b2DDF0BaHnGFFkkliaSn6",
+      "url": "https://open.spotify.com/episode/0b2DDF0BaHnGFFkkliaSn6",
+      "title": "Stop Chasing “I’ll Be Happy When”: Golf’s Most Dangerous Illusion w/ Karl Morris",
+      "show": "Karl Morris",
+      "artist": "Karl Morris",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f67fa2d06b1f2edc0b1bc209f",
+      "duration": "10 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "7m2XMaZNGTB3rGejznDjVY": {
+      "uri": "spotify:episode:7m2XMaZNGTB3rGejznDjVY",
+      "url": "https://open.spotify.com/episode/7m2XMaZNGTB3rGejznDjVY",
+      "title": "How Long Do You Stay Mad at Yourself – On or Off the Golf Course?",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-ak.spotifycdn.com/image/ab67656300005f1f519d4928c66c9f459ae108aa",
+      "duration": "13 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "6tYwYjup6KZ4Na43CUT7HV": {
+      "uri": "spotify:episode:6tYwYjup6KZ4Na43CUT7HV",
+      "url": "https://open.spotify.com/episode/6tYwYjup6KZ4Na43CUT7HV",
+      "title": "#499: LFG - LEARN TO LOVE GOLF AGAIN",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fa221e82cce159081f0b8e7ca",
+      "duration": "13 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "4b9Weet4Dan7vhEtve9amp": {
+      "uri": "spotify:episode:4b9Weet4Dan7vhEtve9amp",
+      "url": "https://open.spotify.com/episode/4b9Weet4Dan7vhEtve9amp",
+      "title": "Think better to play better - an exclusive from a world class Sports Psychologist, Martin Perry",
+      "show": "The Only Way Is Golf",
+      "artist": "The Only Way Is Golf",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1fe8093f7d80a266bcd90d4fb5",
+      "duration": "58 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "34VoCQlTVnpYZT4kWWGFhK": {
+      "uri": "spotify:episode:34VoCQlTVnpYZT4kWWGFhK",
+      "url": "https://open.spotify.com/episode/34VoCQlTVnpYZT4kWWGFhK",
+      "title": "A New Approach to Golf Psychology w/ Jared Tendler",
+      "show": "The Sweet Spot",
+      "artist": "The Sweet Spot",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f67fa2d06b1f2edc0b1bc209f",
+      "duration": "28 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "4Ddv7c3zyl2mtJ7HeDbdzY": {
+      "uri": "spotify:episode:4Ddv7c3zyl2mtJ7HeDbdzY",
+      "url": "https://open.spotify.com/episode/4Ddv7c3zyl2mtJ7HeDbdzY",
+      "title": "Why Your Worst Golf Is 90% Mental w/ Jared Tendler",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f67fa2d06b1f2edc0b1bc209f",
+      "duration": "10 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    },
+    "0Ruo6XrCsysdvIUub2m5Xa": {
+      "uri": "spotify:episode:0Ruo6XrCsysdvIUub2m5Xa",
+      "url": "https://open.spotify.com/episode/0Ruo6XrCsysdvIUub2m5Xa",
+      "title": "249: How to Play Golf Like Scottie Scheffler",
+      "show": "The Mental Golf Show",
+      "artist": "The Mental Golf Show",
+      "artwork": "https://image-cdn-fa.spotifycdn.com/image/ab67656300005f1f1bcda06c60de3c9a910eabdc",
+      "duration": "26 min",
+      "source": "Spotify",
+      "kind": "podcast"
+    }
+  }
+}

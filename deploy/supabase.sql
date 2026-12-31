@@ -53,11 +53,101 @@ create table if not exists goal_completions (
   action_id integer,
   card_id integer,
   note text,
-  completed_at text not null
+  completed_at text not null,
+  action_title text,
+  planned_start text,
+  planned_end text,
+  values_json text,
+  timezone text
+);
+
+alter table feed_cards add column if not exists planned_start text;
+alter table feed_cards add column if not exists planned_end text;
+alter table feed_cards add column if not exists swapped integer not null default 0;
+alter table goal_completions add column if not exists action_title text;
+alter table goal_completions add column if not exists planned_start text;
+alter table goal_completions add column if not exists planned_end text;
+alter table goal_completions add column if not exists values_json text;
+alter table goal_completions add column if not exists timezone text;
+
+create table if not exists daily_plans (
+  date text primary key,
+  payload text not null,
+  created_at text not null
+);
+
+create table if not exists plan_swaps (
+  id integer primary key,
+  card_id integer,
+  date text not null,
+  from_what text,
+  to_what text,
+  swapped_at text not null
 );
 
 create table if not exists content_cache (
   key text primary key,
   fetched_at text not null,
   payload text not null
+);
+
+create table if not exists feed_stream (
+  date text not null,
+  idx integer not null,
+  slot_id text not null,
+  kind text not null,
+  card_id integer,
+  filler_id text,
+  pillar text,
+  banner text,
+  locked integer not null default 0,
+  primary key (date, idx)
+);
+
+create table if not exists card_skips (
+  date text not null,
+  card_id integer not null,
+  skips integer not null default 0,
+  locked integer not null default 0,
+  pending_return integer not null default 0,
+  primary key (date, card_id)
+);
+
+create table if not exists skip_appearances (
+  date text not null,
+  slot_id text not null,
+  card_id integer not null,
+  primary key (date, slot_id)
+);
+
+create table if not exists filler_seen (
+  filler_id text not null,
+  date text not null,
+  primary key (filler_id, date)
+);
+
+create table if not exists filler_xp (
+  date text not null,
+  slot_id text not null,
+  primary key (date, slot_id)
+);
+
+create table if not exists player_state (
+  id integer primary key,
+  xp integer not null default 0,
+  level integer not null default 1,
+  combo real not null default 1,
+  streak integer not null default 0,
+  last_streak_date text not null default '',
+  cards_since_skip integer not null default 0
+);
+
+create table if not exists daily_quests (
+  date text not null,
+  quest_id text not null,
+  title text not null,
+  target integer not null,
+  progress integer not null default 0,
+  done integer not null default 0,
+  primary key (date, quest_id)
 );
