@@ -122,6 +122,7 @@ const FORMATS = {
   Confidence: [
     listen("Today's confidence episode", "confidence"),
     listen("A walk-up song", "song"),
+    { id: "visualize", widget: "visualize", mode: "inapp", kind: "reflection", headline: "See the first tee shot", how: "Step through the picture, the rehearsal, and the start line.", steps: ["See the target and the safe miss", "Feel the rehearsal swing", "Hear the start line", "Commit"] },
   ],
   "Self-validation": [
     { id: "reframe", widget: "reframe", mode: "inapp", kind: "reflection", headline: "Rewrite one golf thought", how: "Type the negative thought, then the cue you will use over the ball." },

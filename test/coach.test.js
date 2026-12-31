@@ -169,6 +169,59 @@ test("a rolling week covers all 66 elements and keeps duplicate titles on differ
   db.close();
 });
 
+test("listen elements have verified Spotify options and selection does not repeat within 7 days", async () => {
+  const catalog = JSON.parse(fs.readFileSync(new URL("../content/spotify.json", import.meta.url), "utf8"));
+  const elements = [
+    "Confidence", "Self-belief", "Self-validation", "Courage and acceptance", "Resilience", "Mental toughness",
+    "Focus and present moment awareness", "Commitment and trust", "Faith and gratitude", "Recovery", "Sleep",
+    "Adaptability", "Closing and winning", "Tournament routines", "Habits and character", "gym", "preround",
+  ];
+  for (const element of elements) {
+    const items = catalog.elements[element] || [];
+    assert.equal(items.length >= 6, true, element);
+    assert.equal(items.every((item) => item.verified && item.uri && item.title && item.creator && item.why), true, element);
+    assert.equal(items.some((item) => item.type === "episode" || item.type === "audiobook" || item.type === "chapter"), true, element);
+    assert.equal(items.some((item) => item.type === "track" || item.type === "playlist"), true, element);
+  }
+  const { db } = tempDb();
+  const seen = [];
+  for (let i = 0; i < 8; i += 1) {
+    const date = `2026-06-${String(i + 1).padStart(2, "0")}`;
+    applyDailyPlan(db, date);
+    const uris = db.prepare("SELECT payload FROM feed_cards WHERE date = ?").all(date)
+      .map((row) => JSON.parse(row.payload).uri)
+      .filter(Boolean);
+    for (const uri of uris) {
+      const prior = seen.filter((row) => row.uri === uri && row.date >= `2026-06-${String(Math.max(1, i - 6)).padStart(2, "0")}` && row.date < date);
+      assert.equal(prior.length, 0, `${uri} repeated within 7 days`);
+      seen.push({ date, uri });
+    }
+  }
+  db.close();
+});
+
+test("Spotify appears on about one in six or seven action posts and never on consecutive posts", async () => {
+  const { db } = tempDb();
+  for (let i = 0; i < 7; i += 1) {
+    const date = `2026-06-${String(i + 1).padStart(2, "0")}`;
+    const plan = buildDailyPlan(db, date);
+    const flags = plan.cards.map((card) => Boolean(card.prescription.uri));
+    const share = flags.filter(Boolean).length / flags.length;
+    assert.equal(share >= 0.1 && share <= 0.22, true, `${date} share ${share}`);
+    for (let index = 1; index < flags.length; index += 1) {
+      assert.equal(flags[index] && flags[index - 1], false, `${date} consecutive Spotify posts`);
+    }
+    const elements = plan.cards.filter((card) => card.prescription.uri).map((card) => card.elements[0].title);
+    assert.equal(new Set(elements).size, elements.length, date);
+    const gymPumps = plan.cards.filter((card) => card.key === "gym" && card.prescription.pumpTitle);
+    const gymDay = plan.cards.some((card) => card.key === "gym");
+    assert.equal(gymPumps.length, gymDay ? 1 : 0, date);
+    const otherGymMusic = plan.cards.filter((card) => card.key !== "gym" && card.prescription.pumpTitle);
+    assert.equal(otherGymMusic.length, 0, date);
+  }
+  db.close();
+});
+
 test("every element has two fitting formats and no card renders an empty widget", async () => {
   const { formatsFor } = await import("../server/element-formats.js");
   const { stageMarkup, surfaceIsFilled } = await import("../server/public/card-surface.js");

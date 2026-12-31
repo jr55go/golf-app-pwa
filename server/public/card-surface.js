@@ -22,7 +22,7 @@ export function stageMarkup(card, view = {}) {
   if (payload.mode === "listen" || widget === "listen") {
     return `<div class="stage music-stage" data-widget="listen">
       ${payload.artwork ? `<img class="music-art" src="${escapeHtml(payload.artwork)}" alt="" />` : `<div class="music-art" data-widget="art"></div>`}
-      <div class="music-meta"><h2>${escapeHtml(headline)}</h2><p>${escapeHtml(payload.show || payload.artist || "")}</p></div>
+      <div class="music-meta"><h2>${escapeHtml(headline)}</h2><p>${escapeHtml(payload.show || payload.artist || "")}</p><p>${escapeHtml([payload.spotifyType === "episode" ? "Podcast" : payload.spotifyType === "audiobook" || payload.spotifyType === "chapter" ? "Audiobook chapter" : payload.spotifyType ? "Song" : "", payload.duration || ""].filter(Boolean).join(" · "))}</p><p>${escapeHtml(payload.listenWhy || "")}</p></div>
       <button class="play" data-play="${id}" type="button" aria-label="Play">▶</button>
       ${payload.url ? `<a class="open-spotify-btn" href="${escapeHtml(payload.url)}" target="_blank" rel="noreferrer">Open in Spotify</a>` : `<p class="note">Open the episode in Spotify.</p>`}
     </div>`;
@@ -74,7 +74,7 @@ export function stageMarkup(card, view = {}) {
   }
   if (widget === "sets") {
     const sets = view.reps?.[id] || 0;
-    return `<div class="stage" data-widget="sets"><p class="prompt">${escapeHtml(headline)}</p>${ring(sets, payload.target || 4, `${sets} sets`)}<div class="timer-actions"><button data-rep="${id}" data-add="-1" type="button">−</button><button data-rep="${id}" data-add="1" type="button">+</button></div></div>`;
+    return `<div class="stage" data-widget="sets"><p class="prompt">${escapeHtml(headline)}</p>${ring(sets, payload.target || 4, `${sets} sets`)}<div class="timer-actions"><button data-rep="${id}" data-add="-1" type="button">−</button><button data-rep="${id}" data-add="1" type="button">+</button></div>${payload.pumpTitle ? `<p class="note">${escapeHtml(payload.spotifyType === "episode" ? "Podcast" : "Song")} · ${escapeHtml(payload.pumpTitle)} · ${escapeHtml(payload.pumpArtist || "")}${payload.duration ? ` · ${escapeHtml(payload.duration)}` : ""}</p><p class="note">${escapeHtml(payload.listenWhy || "")}</p><button class="play" data-play="${id}" type="button" aria-label="Play pump-up song">▶</button>${payload.url ? `<a class="open-spotify-btn" href="${escapeHtml(payload.url)}" target="_blank" rel="noreferrer">Open in Spotify</a>` : ""}` : ""}</div>`;
   }
   if (widget === "timer") {
     const total = payload.seconds || 180;

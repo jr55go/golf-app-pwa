@@ -10,6 +10,7 @@ import {
   buildSessions,
 } from "./plan.js";
 import { RULES_FACTS, formatsFor } from "./element-formats.js";
+import { pickSpotifyItem, recentSpotifyUris, typeLabel } from "./spotify-select.js";
 
 const WEEKDAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
 const DUPLICATE_TITLES = new Set([
@@ -1089,34 +1090,109 @@ function placeCards(cards, sessions) {
   return placed;
 }
 
-function attachMusic(cards, date) {
-  const used = new Set();
+function clearSpotify(card) {
+  const rx = card.prescription;
+  rx.pumpTitle = "";
+  rx.pumpArtist = "";
+  rx.uri = "";
+  rx.url = card.prescription.imageUrl ? rx.url : "";
+  rx.artwork = "";
+  rx.playlistUri = "";
+  rx.playlistTitle = "";
+  rx.spotifyType = "";
+  rx.listenWhy = "";
+}
+
+function applyListenItem(card, item) {
+  const rx = card.prescription;
+  rx.mode = "listen";
+  rx.kind = "music";
+  rx.widget = "listen";
+  rx.formatId = "listen";
+  rx.title = item.title;
+  rx.artist = item.creator;
+  rx.show = item.creator;
+  rx.uri = item.uri;
+  rx.url = item.url;
+  rx.artwork = item.artwork || "";
+  rx.duration = item.duration || "";
+  rx.durationSeconds = item.durationSeconds || 0;
+  rx.spotifyType = item.type;
+  rx.listenWhy = item.why;
+  rx.source = "Spotify";
+  rx.headline = item.title;
+  rx.what = item.title;
+  rx.how = `${typeLabel(item.type)}${item.duration ? ` · ${item.duration}` : ""}. ${item.why}`;
+  rx.caption = item.why;
+}
+
+function spotifySlots(cards, gymDay) {
+  const target = Math.max(1, Math.round(cards.length * 0.15));
+  const chosen = [];
+  const usedElements = new Set();
+  const gymIndex = gymDay ? cards.findIndex((card) => card.key === "gym") : -1;
+  if (gymIndex >= 0) {
+    chosen.push(gymIndex);
+    usedElements.add(cards[gymIndex].elements[0].title);
+  }
+  const eligible = cards
+    .map((card, index) => ({ card, index }))
+    .filter(({ card, index }) => {
+      const title = card.elements[0].title;
+      if (index === gymIndex) return false;
+      return Boolean(LISTEN.elements?.[title]);
+    });
+  for (const { card, index } of eligible) {
+    if (chosen.length >= target) break;
+    const title = card.elements[0].title;
+    if (usedElements.has(title)) continue;
+    if (chosen.some((picked) => Math.abs(picked - index) === 1)) continue;
+    chosen.push(index);
+    usedElements.add(title);
+  }
+  return new Set(chosen);
+}
+
+function attachMusic(cards, date, db) {
+  const used = recentSpotifyUris(db, date);
+  const gymDay = cards.some((card) => card.key === "gym");
+  const slots = spotifySlots(cards, gymDay);
   cards.forEach((card, index) => {
-    const bucket = card.prescription.musicBucket;
-    if (!bucket || card.prescription.mode === "listen") return;
-    const pool = (LISTEN.tracks || []).filter((row) => row.bucket === bucket);
-    const track = pool.length ? pool[(dayIndex(date) + index) % pool.length] : null;
-    const playlist = bucket === "gym" ? LISTEN.playlists?.gym : bucket === "practice" ? LISTEN.playlists?.focus : bucket === "recovery" ? LISTEN.playlists?.recovery : LISTEN.playlists?.confidence;
-    if (track && !used.has(track.uri)) used.add(track.uri);
-    const chosen = track || playlist;
-    if (!chosen) return;
-    card.prescription.pumpTitle = track?.title || "";
-    card.prescription.pumpArtist = track?.artist || "";
-    card.prescription.uri = track?.uri || playlist?.uri || "";
-    card.prescription.url = track?.url || playlist?.url || "";
-    card.prescription.artwork = track?.artwork || playlist?.artwork || "";
-    card.prescription.title = track?.title || playlist?.title || "";
-    card.prescription.artist = track?.artist || "Spotify";
-    card.prescription.playlistUri = playlist?.uri || "";
-    card.prescription.playlistTitle = playlist?.title || "";
-    card.prescription.source = "Spotify";
-    card.prescription.musicWhy = bucket === "gym"
-      ? "Pump-up track during the gym session."
-      : bucket === "practice"
-        ? "Focus music during the practice block."
-        : bucket === "recovery"
-          ? "Calm music for the cool-down or wind-down."
-          : "Walk-up energy before the first tee.";
+    clearSpotify(card);
+    if (!slots.has(index)) {
+      if (card.prescription.widget === "listen" || card.prescription.mode === "listen") {
+        const formats = formatsFor(card.elements[0].title).filter((item) => item.widget !== "listen");
+        if (formats[0]) {
+          card.prescription.widget = formats[0].widget;
+          card.prescription.mode = formats[0].mode;
+          card.prescription.kind = formats[0].kind;
+          card.prescription.how = formats[0].how || card.prescription.how;
+          if (formats[0].headline) card.prescription.headline = formats[0].headline;
+        }
+      }
+      return;
+    }
+    if (card.key === "gym") {
+      const item = pickSpotifyItem("gym", { action: card.prescription.what, moment: "gym", used, salt: index });
+      if (!item) return;
+      used.add(item.uri);
+      card.prescription.pumpTitle = item.title;
+      card.prescription.pumpArtist = item.creator;
+      card.prescription.uri = item.uri;
+      card.prescription.url = item.url;
+      card.prescription.artwork = item.artwork || "";
+      card.prescription.spotifyType = item.type;
+      card.prescription.listenWhy = item.why;
+      card.prescription.duration = item.duration || "";
+      card.prescription.source = "Spotify";
+      return;
+    }
+    const title = card.elements[0].title;
+    const element = LISTEN.elements?.[title] ? title : title;
+    const item = pickSpotifyItem(element, { action: card.prescription.what, moment: card.session, used, salt: index });
+    if (!item) return;
+    used.add(item.uri);
+    applyListenItem(card, item);
   });
 }
 
@@ -1245,7 +1321,7 @@ export function buildAssignedPlan(db, date) {
     card.prescription.when = card.when;
     card.prescription.startMin = card.startMin;
     card.prescription.durationMin = card.durationMin;
-    card.prescription.planVersion = 7;
+    card.prescription.planVersion = 8;
     applyElementFormat(card, date);
     card.prescription.label = String(card.elements[0].title || "").toUpperCase();
     card.prescription.pillar = card.elements[0].pillar;
@@ -1255,10 +1331,7 @@ export function buildAssignedPlan(db, date) {
     card.prescription.domain = card.session;
     card.prescription.during = card.place === "during";
   }
-  attachMusic(placed, date);
-  for (const card of placed) {
-    if (card.prescription.mode === "listen") applyListenFormat(card, date);
-  }
+  attachMusic(placed, date, db);
   return { date, taper, sessions, cards: placed, week, assigned: placed.length };
 }
 
