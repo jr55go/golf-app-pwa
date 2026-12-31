@@ -105,3 +105,48 @@ test("the Python curator builds a feed from mocked APIs and does not listen on a
   }
   check.close();
 });
+
+test("the curator caps runtime, survives 429s, and writes partial results", async () => {
+  const server = http.createServer((req, res) => {
+    if (req.url?.startsWith("/slow")) {
+      return;
+    }
+    res.statusCode = 429;
+    res.setHeader("Retry-After", "120");
+    res.end("slow down");
+  });
+  const port = await listen(server);
+  const base = `http://127.0.0.1:${port}`;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "keep-curator-cap-"));
+  const db = openDatabase(dir);
+  db.close();
+
+  const started = Date.now();
+  const result = await runCurator(dir, {
+    ...process.env,
+    TZ: "America/Phoenix",
+    KEEP_NOW: "2026-06-01T16:00:00-07:00",
+    KEEP_CURATOR_MAX_SECONDS: "3",
+    KEEP_TRIVIA_URL: `${base}/slow`,
+    KEEP_LICHESS_DAILY_URL: `${base}/429`,
+    KEEP_LICHESS_NEXT_URL: `${base}/429`,
+    KEEP_NASA_URL: `${base}/429`,
+    KEEP_OPENVERSE_URL: `${base}/429`,
+    KEEP_MUSICBRAINZ_URL: `${base}/429`,
+    KEEP_SPOTIFY_OEMBED_URL: `${base}/429`,
+    SPOTIFY_API_KEY: "",
+    SPOTIFY_CLIENT_ID: "",
+    SPOTIFY_CLIENT_SECRET: "",
+  });
+  const elapsed = Date.now() - started;
+  server.close();
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(elapsed < 8000, true, `curator ran ${elapsed}ms`);
+  assert.match(result.stdout, /curator wrote \d+ cards/);
+
+  const check = openDatabase(dir);
+  const cards = check.prepare("SELECT COUNT(*) AS n FROM feed_cards WHERE date = '2026-06-01'").get().n;
+  assert.equal(cards, 66);
+  check.close();
+});
+

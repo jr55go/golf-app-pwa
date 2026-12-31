@@ -1,4 +1,4 @@
-const CACHE = "keep-shell-v15";
+const CACHE = "keep-shell-v16";
 const SHELL = [
   "/",
   "/index.html",
@@ -23,10 +23,23 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+function isAppShell(url) {
+  return url.pathname === "/" || url.pathname === "/index.html" || url.pathname === "/app.js";
+}
+
 self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET") return;
   if (url.pathname.startsWith("/api/")) {
+    event.respondWith(
+      fetch(event.request).catch(() => new Response(JSON.stringify({ error: "Offline" }), {
+        status: 503,
+        headers: { "Content-Type": "application/json" },
+      }))
+    );
+    return;
+  }
+  if (isAppShell(url)) {
     event.respondWith(
       fetch(event.request)
         .then((res) => {
@@ -34,7 +47,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE).then((cache) => cache.put(event.request, copy));
           return res;
         })
-        .catch(() => caches.match(event.request).then((cached) => cached || new Response(JSON.stringify({ error: "Offline" }), { status: 503, headers: { "Content-Type": "application/json" } })))
+        .catch(() => caches.match(event.request).then((cached) => cached || caches.match("/index.html")))
     );
     return;
   }

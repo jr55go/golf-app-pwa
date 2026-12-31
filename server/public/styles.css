@@ -433,7 +433,8 @@ html[data-theme="light"] .panel .icon-btn, html[data-theme="light"] .topbar .ico
 .skel-line.short { bottom: 26px; right: 140px; }
 @keyframes shine { to { background-position: -200% 0; } }
 
-.empty { height: 100dvh; display: grid; place-content: center; padding: 24px; text-align: center; }
+.empty { height: 100dvh; display: grid; place-content: center; padding: 24px; text-align: center; gap: 12px; }
+.empty button { margin-top: 8px; padding: 10px 18px; border-radius: 999px; background: var(--chip); }
 @media (prefers-reduced-motion: reduce) {
   .feed { scroll-behavior: auto; }
   .post.leaving, .burst, .rail .glyph.done { animation: none; }

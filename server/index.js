@@ -80,8 +80,11 @@ app.post("/api/elements/:id/developed", wrap(async (req) => {
 }));
 app.get("/api/history", wrap(() => historyView(db)));
 app.get("/api/spotify/status", wrap(async () => {
-  await refreshSoloistStatus(dataDir);
-  return spotifyStatus();
+  if (process.env.KEEP_SOLOIST !== "1") return spotifyStatus();
+  return Promise.race([
+    refreshSoloistStatus(dataDir),
+    new Promise((resolve) => setTimeout(() => resolve(spotifyStatus()), 1500)),
+  ]);
 }));
 app.post("/api/spotify/play", wrap(async (req) => soloistPlay(req.body?.uri || "")));
 app.post("/api/spotify/pause", wrap(async () => soloistPause()));

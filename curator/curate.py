@@ -23,6 +23,23 @@ from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 UA = "KeepHarada/1.0 (personal development PWA)"
+STARTED = time.monotonic()
+MAX_SECONDS = float(os.environ.get("KEEP_CURATOR_MAX_SECONDS") or 120)
+
+
+def remaining() -> float:
+    return MAX_SECONDS - (time.monotonic() - STARTED)
+
+
+def timed_out() -> bool:
+    return remaining() <= 0
+
+
+def sleep_capped(seconds: float) -> None:
+    left = remaining()
+    if left <= 0 or seconds <= 0:
+        return
+    time.sleep(min(seconds, left))
 
 FALLBACK = {
     "trivia": [
@@ -42,10 +59,13 @@ def env_url(name: str, default: str) -> str:
 
 def get_json(url: str, headers: dict | None = None, data: bytes | None = None):
     last_error = None
-    for attempt in range(5):
+    for attempt in range(3):
+        if timed_out():
+            raise TimeoutError("curator runtime cap reached")
+        timeout = max(0.5, min(8.0, remaining()))
         req = urllib.request.Request(url, data=data, headers={"Accept": "application/json", "User-Agent": UA, **(headers or {})})
         try:
-            with urllib.request.urlopen(req, timeout=8) as res:
+            with urllib.request.urlopen(req, timeout=timeout) as res:
                 return json.loads(res.read().decode("utf-8"))
         except urllib.error.HTTPError as err:
             last_error = err
@@ -55,18 +75,17 @@ def get_json(url: str, headers: dict | None = None, data: bytes | None = None):
                     retry_seconds = float(retry_after) if retry_after else 0
                 except ValueError:
                     retry_seconds = 0
-                if retry_seconds > 30:
+                if retry_seconds > 30 or attempt == 2 or timed_out():
                     raise
-                if attempt < 4:
-                    wait = min(retry_seconds, 8) if retry_seconds else 0.6 * (attempt + 1)
-                    time.sleep(wait)
-                    continue
+                wait = min(retry_seconds, 4) if retry_seconds else 0.6 * (attempt + 1)
+                sleep_capped(wait)
+                continue
             raise
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as err:
             last_error = err
-            if attempt == 4:
+            if attempt == 2 or timed_out():
                 raise
-            time.sleep(0.4 * (attempt + 1))
+            sleep_capped(0.4 * (attempt + 1))
     raise last_error
 
 
@@ -152,7 +171,7 @@ def fetch_trivia():
             data = get_json(url)
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError):
             if "127.0.0.1" not in url and "localhost" not in url:
-                time.sleep(5)
+                sleep_capped(5)
             continue
         for row in data.get("results") or []:
             choices = list(row.get("incorrect_answers") or []) + [row.get("correct_answer")]
@@ -164,7 +183,9 @@ def fetch_trivia():
                 "source": "Open Trivia DB",
             })
         if "127.0.0.1" not in url and "localhost" not in url:
-            time.sleep(5)
+            sleep_capped(5)
+        if timed_out():
+            break
     return rows
 
 
@@ -301,7 +322,9 @@ def image_for_query(query: str):
             if found:
                 return found[0]
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError):
-            time.sleep(0.6 * (attempt + 1))
+            sleep_capped(0.6 * (attempt + 1))
+        if timed_out():
+            break
     return None
 
 
@@ -311,10 +334,12 @@ def fetch_images(db: sqlite3.Connection):
     by_element = {}
     for title in titles:
         query = IMAGE_QUERIES.get(title) or title
+        if timed_out():
+            break
         if query not in by_query:
             by_query[query] = image_for_query(query)
             if not os.environ.get("KEEP_OPENVERSE_URL"):
-                time.sleep(0.8)
+                sleep_capped(0.8)
         if by_query[query]:
             by_element[title] = by_query[query]
     return {"day": target_date(local_now()), "byElement": by_element}
@@ -383,7 +408,9 @@ def fetch_music():
             release = (row.get("releases") or [{}])[0]
             uri = spotify_from_musicbrainz(row.get("id") or "")
             if not os.environ.get("KEEP_MUSICBRAINZ_URL"):
-                time.sleep(1.1)
+                sleep_capped(1.1)
+            if timed_out():
+                break
             artwork = f"https://coverartarchive.org/release/{release.get('id')}/front-250" if release.get("id") else ""
             url = spotify_url_from_uri(uri) if uri else "https://open.spotify.com/search/" + urllib.parse.quote(f"{row.get('title')} {artist}")
             if uri:
@@ -427,7 +454,7 @@ def maybe_local_model(prompt: str) -> str | None:
         body = json.dumps({"messages": [{"role": "user", "content": prompt}], "max_tokens": 120}).encode()
     req = urllib.request.Request(url, data=body, headers={"Content-Type": "application/json", "User-Agent": UA})
     try:
-        with urllib.request.urlopen(req, timeout=8) as res:
+        with urllib.request.urlopen(req, timeout=max(0.5, min(8.0, remaining() or 0.5))) as res:
             payload = json.loads(res.read().decode("utf-8"))
         return payload.get("response") or (((payload.get("choices") or [{}])[0].get("message") or {}).get("content"))
     except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError, IndexError):
@@ -523,16 +550,28 @@ def load_content(db: sqlite3.Connection) -> dict:
         if cached and cache_fresh(db, key) and not (key == "images" and len((cached or {}).get("byElement") or {}) < 12):
             out[key] = cached
             continue
+        if timed_out():
+            out[key] = cached or FALLBACK[key]
+            continue
         try:
             payload = fetcher()
             usable = bool((payload or {}).get("byElement")) if key == "images" else bool(payload)
             if usable:
                 cache_put(db, key, payload)
+                db.commit()
                 out[key] = payload
                 continue
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, KeyError, IndexError):
             pass
-        out[key] = cached or FALLBACK[key]
+        if key == "images" and cached and (cached.get("byElement") or {}):
+            out[key] = cached
+        else:
+            out[key] = cached or FALLBACK[key]
+        if timed_out():
+            for rest in jobs:
+                if rest not in out:
+                    out[rest] = cache_get(db, rest) or FALLBACK[rest]
+            break
     if not out.get("music"):
         out["music"] = [
             {**item, "album": "", "artwork": "", "pillar": pillar, "source": "Spotify"}
@@ -608,29 +647,73 @@ def payload_for(kind: str, content: dict, index: int, goal: str, pillar: str = "
 
 def write_feed(db: sqlite3.Connection, date: str, content: dict) -> int:
     existing = db.execute("SELECT date FROM feed_days WHERE date = ?", (date,)).fetchone()
-    if existing:
-        return 0
     ranked = ranked_elements(db)
-    model_note = maybe_local_model(
-        "Rank these Harada goals for tomorrow using only the given titles. Return the titles, most important first: "
-        + "; ".join(item[4] for item in ranked[:12])
-    )
-    if model_note:
-        order = [part.strip() for part in re.split(r"[\n;]", model_note) if part.strip()]
-        ranked.sort(key=lambda item: order.index(item[4]) if item[4] in order else 999)
-    db.execute(
-        "INSERT INTO feed_days (date, created_at, refresh_count) VALUES (?, ?, 0)",
-        (date, datetime.now(timezone.utc).isoformat()),
-    )
-    for index, item in enumerate(ranked):
-        element_id, goal, pillar = item[3], item[4], item[5]
-        kind = kind_for(goal, index)
-        payload = payload_for(kind, content, index, goal, pillar)
-        db.execute(
-            "INSERT INTO feed_cards (date, element_id, position, kind, payload, status) VALUES (?, ?, ?, ?, ?, 'active')",
-            (date, element_id, index, payload["kind"], json.dumps(payload)),
+    if not timed_out():
+        model_note = maybe_local_model(
+            "Rank these Harada goals for tomorrow using only the given titles. Return the titles, most important first: "
+            + "; ".join(item[4] for item in ranked[:12])
         )
-    return len(ranked)
+        if model_note:
+            order = [part.strip() for part in re.split(r"[\n;]", model_note) if part.strip()]
+            ranked.sort(key=lambda item: order.index(item[4]) if item[4] in order else 999)
+    if not existing:
+        db.execute(
+            "INSERT INTO feed_days (date, created_at, refresh_count) VALUES (?, ?, 0)",
+            (date, datetime.now(timezone.utc).isoformat()),
+        )
+        for index, item in enumerate(ranked):
+            element_id, goal, pillar = item[3], item[4], item[5]
+            kind = kind_for(goal, index)
+            payload = payload_for(kind, content, index, goal, pillar)
+            db.execute(
+                "INSERT INTO feed_cards (date, element_id, position, kind, payload, status) VALUES (?, ?, ?, ?, ?, 'active')",
+                (date, element_id, index, payload["kind"], json.dumps(payload)),
+            )
+        return len(ranked)
+    updated = 0
+    cards = db.execute(
+        "SELECT id, element_id, position FROM feed_cards WHERE date = ? AND status = 'active'",
+        (date,),
+    ).fetchall()
+    titles = {item[3]: (item[4], item[5]) for item in ranked}
+    for card_id, element_id, position in cards:
+        goal, pillar = titles.get(element_id, ("", ""))
+        if not goal:
+            row = db.execute(
+                "SELECT e.title, p.name FROM elements e JOIN pillars p ON p.id = e.pillar_id WHERE e.id = ?",
+                (element_id,),
+            ).fetchone()
+            if not row:
+                continue
+            goal, pillar = row
+        kind = kind_for(goal, position)
+        payload = payload_for(kind, content, position, goal, pillar)
+        db.execute(
+            "UPDATE feed_cards SET kind = ?, payload = ? WHERE id = ?",
+            (payload["kind"], json.dumps(payload), card_id),
+        )
+        updated += 1
+    return updated
+
+
+def acquire_lock(data_dir: str):
+    path = os.path.join(data_dir, "curator.lock")
+    try:
+        fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        os.write(fd, str(os.getpid()).encode())
+        return fd, path
+    except FileExistsError:
+        try:
+            with open(path, encoding="utf-8") as handle:
+                pid = int((handle.read() or "0").strip() or "0")
+            os.kill(pid, 0)
+            return None, path
+        except (OSError, ValueError):
+            try:
+                os.remove(path)
+            except OSError:
+                return None, path
+            return acquire_lock(data_dir)
 
 
 def main() -> int:
@@ -641,18 +724,31 @@ def main() -> int:
     db_path = os.path.join(data_dir, "keep.sqlite")
     if not os.path.exists(db_path):
         return 0
-    db = sqlite3.connect(db_path)
-    ensure_tables(db)
-    tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
-    if "elements" not in tables or "goal_completions" not in tables:
-        db.close()
+    fd, lock = acquire_lock(data_dir)
+    if fd is None:
+        print("curator already running")
         return 0
-    content = load_content(db)
-    written = write_feed(db, target_date(local_now()), content)
-    db.commit()
-    db.close()
-    print(f"curator wrote {written} cards")
-    return 0
+    db = sqlite3.connect(db_path)
+    try:
+        ensure_tables(db)
+        tables = {row[0] for row in db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")}
+        if "elements" not in tables or "goal_completions" not in tables:
+            return 0
+        content = load_content(db)
+        written = write_feed(db, target_date(local_now()), content)
+        db.commit()
+        print(f"curator wrote {written} cards")
+        return 0
+    finally:
+        db.close()
+        try:
+            os.close(fd)
+        except OSError:
+            pass
+        try:
+            os.remove(lock)
+        except OSError:
+            pass
 
 
 if __name__ == "__main__":

@@ -1,14 +1,17 @@
-import { spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
+import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { now } from "./clock.js";
 import { getSetting } from "./db.js";
 import { dateInZone } from "./time.js";
-import { assignKinds, isCuriosity, payloadFor, rankElements, refreshContentCache } from "./curator.js";
-import { CENTRAL_GOAL, kindFor } from "./harada.js";
-import { refreshSoloistStatus, spotifyStatus } from "./soloist.js";
+import { assignKinds, payloadFor, rankElements, refreshContentCache } from "./curator.js";
+import { CENTRAL_GOAL } from "./harada.js";
+import { spotifyStatus } from "./soloist.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+let curatorChild = null;
 
 export function httpError(status, message) {
   const err = new Error(message);
@@ -40,56 +43,57 @@ function cardFromRow(db, row) {
   };
 }
 
-function runPythonCurator(dataDir) {
-  if (process.env.KEEP_CURATOR_OFFLINE === "1") return;
+function lockPath(dataDir) {
+  return path.join(dataDir, "curator.lock");
+}
+
+function pidAlive(pid) {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function curatorBusy(dataDir) {
+  if (curatorChild && curatorChild.exitCode === null) return true;
+  const file = lockPath(dataDir);
+  if (!fs.existsSync(file)) return false;
+  const pid = Number(fs.readFileSync(file, "utf8").trim());
+  if (pidAlive(pid)) return true;
+  try {
+    fs.unlinkSync(file);
+  } catch {
+    // A concurrent curator may already have replaced the stale lock.
+  }
+  return false;
+}
+
+export function kickCurator(dataDir) {
+  if (process.env.KEEP_CURATOR_OFFLINE === "1" || process.env.KEEP_SKIP_CURATOR === "1") return;
+  if (curatorBusy(dataDir)) return;
   const script = path.join(ROOT, "curator", "curate.py");
-  spawnSync("python3", [script, dataDir], {
-    timeout: 300000,
+  const child = spawn("python3", [script, dataDir], {
     env: process.env,
     stdio: "ignore",
+    detached: true,
+  });
+  child.unref();
+  curatorChild = child;
+  child.on("exit", () => {
+    if (curatorChild === child) curatorChild = null;
   });
 }
 
-function cardNeedsContent(card, element) {
-  const payload = JSON.parse(card.payload);
-  if (payload.source === "NASA" && !isCuriosity(element?.title || "")) return true;
-  if (card.kind === "science" && !isCuriosity(element?.title || "")) return true;
-  if (card.kind === "music" && !payload.uri) return true;
-  if (["science", "music", "chess", "image"].includes(card.kind) && (!payload.source || payload.source === "Keep") && payload.layout !== "type") return true;
-  return card.kind === "reflection" && /^What would a committed rep/.test(payload.prompt || "");
+async function cachedContent(db) {
+  return refreshContentCache(db, { offline: true });
 }
 
-async function refillFallbackCards(db) {
-  if (process.env.KEEP_CURATOR_OFFLINE === "1") return;
-  const date = todayDate(db);
-  const cards = db.prepare("SELECT * FROM feed_cards WHERE date = ? AND status = 'active'").all(date);
-  const elements = new Map(cards.map((card) => [card.id, db.prepare("SELECT id, title, pillar_id FROM elements WHERE id = ?").get(card.element_id)]));
-  if (!cards.some((card) => cardNeedsContent(card, elements.get(card.id)))) return;
-  const content = await refreshContentCache(db);
-  const update = db.prepare("UPDATE feed_cards SET kind = ?, payload = ? WHERE id = ?");
-  cards.forEach((card, index) => {
-    const elementRow = elements.get(card.id);
-    if (!cardNeedsContent(card, elementRow)) return;
-    const pillar = elementRow ? db.prepare("SELECT name FROM pillars WHERE id = ?").get(elementRow.pillar_id) : null;
-    const element = elementRow ? { ...elementRow, pillar: pillar?.name || "" } : null;
-    if (!element) return;
-    const kind = kindFor(element.title, index);
-    const payload = payloadFor(kind, content, index, element);
-    if (payload.source === "Keep" && kind !== "reflection" && kind !== "challenge" && payload.layout !== "type") return;
-    update.run(payload.kind, JSON.stringify(payload), card.id);
-  });
-}
-
-export async function ensureTodayFeed(db, dataDir) {
-  const date = todayDate(db);
-  const existing = db.prepare("SELECT date FROM feed_days WHERE date = ?").get(date);
-  if (existing) {
-    await refillFallbackCards(db);
-    return date;
-  }
-  runPythonCurator(dataDir);
-  if (db.prepare("SELECT date FROM feed_days WHERE date = ?").get(date)) return date;
-  const content = await refreshContentCache(db);
+async function buildFeedFromCache(db, date) {
+  if (db.prepare("SELECT date FROM feed_days WHERE date = ?").get(date)) return;
+  const content = await cachedContent(db);
   const ranked = assignKinds(rankElements(db));
   db.prepare("INSERT INTO feed_days (date, created_at, refresh_count) VALUES (?, ?, 0)").run(date, new Date().toISOString());
   const insert = db.prepare(`
@@ -100,6 +104,15 @@ export async function ensureTodayFeed(db, dataDir) {
     const payload = payloadFor(element.kind, content, index, element);
     insert.run(date, element.id, index, payload.kind, JSON.stringify(payload));
   });
+}
+
+export async function ensureTodayFeed(db, dataDir) {
+  const date = todayDate(db);
+  const existing = db.prepare("SELECT date FROM feed_days WHERE date = ?").get(date);
+  if (!existing) {
+    await buildFeedFromCache(db, date);
+    kickCurator(dataDir);
+  }
   return date;
 }
 
@@ -127,7 +140,6 @@ export function feedView(db) {
 
 export async function bootstrap(db, dataDir) {
   await ensureTodayFeed(db, dataDir);
-  await refreshSoloistStatus(dataDir);
   return {
     feed: feedView(db),
     map: mapView(db),

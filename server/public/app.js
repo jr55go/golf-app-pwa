@@ -37,15 +37,75 @@ function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
 }
 
+async function apiOnce(path, options = {}) {
+  const timeout = options.timeout ?? 10000;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  try {
+    const res = await fetch(path, {
+      method: options.method || "GET",
+      headers: options.body ? { "Content-Type": "application/json" } : undefined,
+      body: options.body ? JSON.stringify(options.body) : undefined,
+      signal: controller.signal,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "Request failed");
+    return data;
+  } catch (err) {
+    if (err?.name === "AbortError") throw new Error("Load timed out");
+    throw err;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function api(path, options = {}) {
-  const res = await fetch(path, {
-    method: options.method || "GET",
-    headers: options.body ? { "Content-Type": "application/json" } : undefined,
-    body: options.body ? JSON.stringify(options.body) : undefined,
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.error || "Request failed");
-  return data;
+  try {
+    return await apiOnce(path, options);
+  } catch (err) {
+    if (options.retry === false) throw err;
+    return apiOnce(path, options);
+  }
+}
+
+function showSkeletons() {
+  feedEl.innerHTML = `
+    <article class="post skeleton" aria-hidden="true">
+      <div class="skel-media"></div>
+      <div class="skel-line"></div>
+      <div class="skel-line short"></div>
+    </article>`;
+}
+
+function showLoadError(message) {
+  feedEl.innerHTML = `
+    <section class="empty">
+      <h2>Can’t load Keep</h2>
+      <p>${escapeHtml(message || "Load failed")}</p>
+      <button id="retry-load" type="button">Retry</button>
+    </section>`;
+  feedEl.querySelector("#retry-load").onclick = () => loadApp();
+}
+
+async function loadSpotifyStatus() {
+  if (!state.data) return;
+  try {
+    state.data.spotify = await api("/api/spotify/status", { timeout: 2000, retry: false });
+    renderFeed();
+  } catch {
+    // Keep the cached Spotify status from bootstrap.
+  }
+}
+
+async function loadApp() {
+  showSkeletons();
+  try {
+    state.data = await api("/api/bootstrap");
+    renderFeed();
+    loadSpotifyStatus();
+  } catch (err) {
+    showLoadError(err.message);
+  }
 }
 
 function applyTheme(theme) {
@@ -489,6 +549,7 @@ async function reloadIfNewDay() {
   state.selected = {};
   state.chess = {};
   renderFeed();
+  loadSpotifyStatus();
 }
 
 document.addEventListener("visibilitychange", () => {
@@ -499,9 +560,4 @@ setInterval(tickTimers, 1000);
 
 applyTheme();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
-api("/api/bootstrap").then((data) => {
-  state.data = data;
-  renderFeed();
-}).catch((err) => {
-  feedEl.innerHTML = `<section class="empty"><h2>Can’t load Keep</h2><p>${escapeHtml(err.message)}</p></section>`;
-});
+loadApp();
